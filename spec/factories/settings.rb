@@ -1,0 +1,9 @@
+FactoryBot.define do
+  factory :setting do
+    email_footer { "MyString" }
+    email_header { "MyString" }
+    email_signature { "MyText" }
+    email_template 
+    sender_address { "MyString" }
+  end
+end

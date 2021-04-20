@@ -1,0 +1,23 @@
+<tr id="<%= email_template.sortable_id %>"
+    data-form-url="<%= edit_polymorphic_path([email_template]) %>">
+  <!-- table columns here  -->
+  <td class="text-left modal-btn modal-edit">
+    <%= email_template.name %>
+
+  </td>
+  <td class="text-left modal-btn modal-edit">
+    <%= email_template.template_type&.titleize %>
+
+  </td>
+
+  <% if can?(:update, email_template) %>
+    <td class="minimal">
+      <%= link_to '<i class="fas fa-pencil-alt" aria-hidden="true"></i>'.html_safe,
+                  edit_polymorphic_path([email_template]), class: 'index-link' %>
+    </td>
+  <% end %>
+
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+
+</tr>

@@ -1,0 +1,45 @@
+
+
+<!-- fieldset code here -->  <div class="row mb20">
+    <!-- fields go here --><div class="col-lg-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+      <div class='input'>
+        <%= label_tag 'Name', 'Name:' %>
+        <div class="form-control read-only text-left">
+          <%= application.name %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-lg-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+      <div class='input'>
+        <%= label_tag 'Sidekiq Status', 'Sidekiq Status:' %>
+        <div class="form-control read-only text-left">
+          <%= application.sidekiq_status %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-lg-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+      <div class='input'>
+        <%= label_tag 'Watchdog Token', 'Watchdog Token:' %>
+        <div class="form-control read-only text-left">
+          <%= application.watchdog_token %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+
+
+<!-- action list start -->
+<!-- action list end -->

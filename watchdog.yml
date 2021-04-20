@@ -1,0 +1,5719 @@
+---
+:encrypted_id: Z50OZg==--kNsiCcmu1SsMAdcA--nxQmzgnatBO0hILP1aRsHA==
+:name: Watchdog
+:description: System to monitor other app worker processes
+:public_side: false
+:devise_selection: user
+:theme:
+- Bootstrap4
+:created_at: 2021
+:menu_type: top_navigation
+:screen_size: ''
+:login_background: 
+:site_logo: 
+:login_box_image: 
+:email_template_feature: true
+:released_to_production_on: ''
+:manage_all: true
+:communication_record: true
+:default_to_email: errors@mindvision.com.au
+:chat_support_feature: false
+:custom_gems: ''
+:custom_js_references: ''
+:custom_css_references: ''
+:multi_tenancy_object: 
+:api_enable: false
+:help_menu: true
+:models:
+- :title: application
+  :description: Name of external application
+  :resource: true
+  :pure_admin: true
+  :quick_edit: true
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: references
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1039
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: references
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1041
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: Name
+    :code: ''
+    :column: true
+    :type: string
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: ''
+    :return_display_format: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1042
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sidekiq_status
+    :description: status of sidekiq worker
+    :code: ''
+    :column: true
+    :type: enum
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: sidekiq_status
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: ''
+    :return_display_format: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1043
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum:
+      :name: Sidekiq Status
+      :description: ''
+      :values:
+      - :name: started
+        :description: ''
+        :enum_label: STARTED
+        :methods: []
+        :sort: 873
+        :group: ''
+      :methods: []
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: references
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1040
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: watchdog_token
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: watchdog_token
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1044
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: workers
+    :description: Worker Object Collections
+    :code: 
+    :column: false
+    :type: objects_collection
+    :model: application
+    :choices: 
+    :as_sort: false
+    :original_name: worker
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: has_many
+    :api_input: false
+    :api_output: false
+    :sort_order: 1054
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: application
+    :child_model: worker
+    :relation: has_many
+    :optional: false
+    :name: 
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: name
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: sidekiq_status
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: enum
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: ''
+    :data_attributes: ''
+    :fieldset_title: 
+    :enum_type: Sidekiq Status
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: watchdog_token
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns:
+  - :link: 
+    :method_record: name
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 783
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: ''
+  - :link: 
+    :method_record: sidekiq_status
+    :type: enum
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 784
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: Sidekiq Status
+    :method_record_type: enum
+    :scope_option: ''
+    :sort_option: ''
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: ''
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: sidekiq_status
+    :type: enum
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: watchdog_token
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models: []
+  :sortable: false
+  :nested_form_ids: []
+  :to_s_alias: name
+  :parent_models: []
+  :allow_create: true
+  :full_edit_page: false
+  :total_sort_option: ''
+  :quick_edit_type: modal
+  :include_show_screen: true
+  :children_models:
+  - :parent_model: application
+    :model: worker
+    :shallow: false
+    :sort_option: 
+    :icon: ''
+    :title: Workers
+    :expand: false
+    :has_filters: false
+    :allow_create: false
+    :rows_limit: 25
+    :copy_button: false
+    :list_type: list
+    :csv_button: false
+    :excel_button: false
+    :pdf_button: false
+    :print_button: false
+    :hide_icon: false
+    :sort: 302
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: ''
+  :action_buttons: []
+  :icon: ''
+  :hierarchy_sort_column: 
+  :hierarchy_structure: false
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: true
+  :support_model: false
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: worker
+  :description: Workers
+  :resource: true
+  :pure_admin: true
+  :quick_edit: true
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: application
+    :description: Application Reference
+    :code: 
+    :column: true
+    :type: references
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: application
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: belongs_to
+    :api_input: false
+    :api_output: false
+    :sort_order: 1048
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: applications
+    :description: Application Reference
+    :code: 
+    :column: true
+    :type: references
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: application
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: belongs_to
+    :api_input: false
+    :api_output: false
+    :sort_order: 1055
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: arguments
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: arguments
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1050
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1045
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1047
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: last_run
+    :description: 
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: last_run
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1051
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1049
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: next_run
+    :description: 
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: next_run
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1052
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: status
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: status
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1053
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1046
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: worker
+    :child_model: application
+    :relation: belongs_to
+    :optional: false
+    :name: 
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: application
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: Application
+    :collection: 
+    :method_record_type: references
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: name
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: arguments
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: last_run
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: datetime
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: next_run
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: datetime
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 5
+    :method_record: status
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 6
+    :method_record: applications
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: Application
+    :collection: 
+    :method_record_type: references
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: application
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: arguments
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: last_run
+    :type: datetime
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: next_run
+    :type: datetime
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: status
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: applications
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 6
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models:
+  - :parent_model: application
+    :model: worker
+    :shallow: false
+    :sort_option: 
+    :icon: ''
+    :title: Workers
+    :expand: false
+    :has_filters: false
+    :allow_create: false
+    :rows_limit: 25
+    :copy_button: false
+    :list_type: list
+    :csv_button: false
+    :excel_button: false
+    :pdf_button: false
+    :print_button: false
+    :hide_icon: false
+    :sort: 302
+  :sortable: false
+  :nested_form_ids: []
+  :to_s_alias: 
+  :parent_models:
+  - application
+  :allow_create: true
+  :full_edit_page: false
+  :total_sort_option: ''
+  :quick_edit_type: modal
+  :include_show_screen: true
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: ''
+  :action_buttons: []
+  :icon: ''
+  :hierarchy_sort_column: 
+  :hierarchy_structure: false
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: false
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: user
+  :description: User
+  :resource: true
+  :pure_admin: true
+  :quick_edit: true
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: references
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1032
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: references
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1034
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: email
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: email
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1037
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: first_name
+    :description: User first name
+    :code: ''
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: true
+    :original_name: first_name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: ''
+    :return_display_format: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1035
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: last_name
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: last_name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1036
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: password
+    :description: 
+    :code: 
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: password
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1038
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: role
+    :description: User role
+    :code: ''
+    :column: true
+    :type: enum
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: role
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: ''
+    :return_display_format: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1180
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum:
+      :name: Role
+      :description: Permission role
+      :values:
+      - :name: Super User
+        :description: ''
+        :enum_label: ''
+        :methods: []
+        :sort: 882
+        :group: ''
+      :methods: []
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: references
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1033
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships: []
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: first_name
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: last_name
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: email
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: password
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: role
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: enum
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: Role
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: first_name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: last_name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: email
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: password
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: role
+    :type: enum
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: ''
+    :custom_code: 
+  :nested_models: []
+  :sortable: false
+  :nested_form_ids: []
+  :to_s_alias: first_name
+  :parent_models: []
+  :allow_create: true
+  :full_edit_page: false
+  :total_sort_option: ''
+  :quick_edit_type: modal
+  :include_show_screen: true
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: first_name
+  :collapsible_default: ''
+  :action_buttons: []
+  :icon: ''
+  :hierarchy_sort_column: 
+  :hierarchy_structure: false
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: false
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: setting
+  :description: Project Level Settings
+  :resource: true
+  :pure_admin: true
+  :quick_edit: false
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 835
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 837
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: email_footer
+    :description: Footer in emails
+    :code: 
+    :column: true
+    :type: image
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: email_footer
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 839
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader:
+      :name: Signature
+      :description: 
+      :whitelist: jpg, jpeg, png
+      :types: []
+      :list_screen_image_size: ''
+      :show_screen_image_size: ''
+      :public: false
+  - :name: email_header
+    :description: Header on emails
+    :code: 
+    :column: true
+    :type: image
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: email_header
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 838
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader:
+      :name: Signature
+      :description: 
+      :whitelist: jpg, jpeg, png
+      :types: []
+      :list_screen_image_size: ''
+      :show_screen_image_size: ''
+      :public: false
+  - :name: email_signature
+    :description: Signature in emails
+    :code: 
+    :column: true
+    :type: text
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: email_signature
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 840
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader:
+      :name: Signature
+      :description: 
+      :whitelist: jpg, jpeg, png
+      :types: []
+      :list_screen_image_size: ''
+      :show_screen_image_size: ''
+      :public: false
+  - :name: email_template
+    :description: Email Template Reference
+    :code: 
+    :column: true
+    :type: references
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: email_template
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: belongs_to
+    :api_input: false
+    :api_output: false
+    :sort_order: 842
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sender_address
+    :description: Email Sender Address
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: sender_address
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 841
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader:
+      :name: Signature
+      :description: 
+      :whitelist: jpg, jpeg, png
+      :types: []
+      :list_screen_image_size: ''
+      :show_screen_image_size: ''
+      :public: false
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: string
+    :model: setting
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 836
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: setting
+    :child_model: email_template
+    :relation: belongs_to
+    :optional: true
+    :name: Email Verification
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  - :parent_model: setting
+    :child_model: email_template
+    :relation: belongs_to
+    :optional: true
+    :name: Lost Password Email
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: email_header
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: image
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: ''
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: email_footer
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: image
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: ''
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: email_signature
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: sender_address
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: email_template
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: Email Template
+    :collection: 
+    :method_record_type: references
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: email_header
+    :type: image
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: ''
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: email_footer
+    :type: image
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: ''
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: email_signature
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: sender_address
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: email_template
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models: []
+  :sortable: 
+  :nested_form_ids: []
+  :to_s_alias: 
+  :parent_models: []
+  :allow_create: false
+  :full_edit_page: true
+  :total_sort_option: ''
+  :quick_edit_type: none
+  :include_show_screen: false
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: 
+  :action_buttons: []
+  :icon: 
+  :hierarchy_sort_column: 
+  :hierarchy_structure: 
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: true
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: email_template
+  :description: Email Template Feature Model
+  :resource: true
+  :pure_admin: true
+  :quick_edit: true
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: active
+    :description: status of template
+    :code: 
+    :column: true
+    :type: boolean
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: active
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 'true'
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 850
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: active_template
+    :description: Show active template only
+    :code: " where(active: true)"
+    :column: false
+    :type: scope_method
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: active_template
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 853
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: content
+    :description: content of template
+    :code: 
+    :column: true
+    :type: text
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: content
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 848
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 832
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 834
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: description
+    :description: Describes what is this email template for?
+    :code: 
+    :column: true
+    :type: text
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: description
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 846
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: filter_active
+    :description: Filter based on active status
+    :code: 'where(active: status)'
+    :column: false
+    :type: scope_method
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: filter_active
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 852
+    :technical_description: 
+    :method_validations: []
+    :method_params:
+    - :param_type: Boolean
+      :name: status
+      :description: status param
+      :sort: 
+      :default_value: 
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: filter_search
+    :description: Filter to search using keyword
+    :code: 'where(''name ILIKE :keyword'', keyword: "%#{keyword}%")'
+    :column: false
+    :type: scope_method
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: filter_search
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 851
+    :technical_description: 
+    :method_validations: []
+    :method_params:
+    - :param_type: String
+      :name: keyword
+      :description: keyword param
+      :sort: 
+      :default_value: 
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: from_email
+    :description: From Email Address. Use default email if blank
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: from_email
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 844
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: name of template
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 843
+    :technical_description: 
+    :method_validations:
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sort_order
+    :description: Sort record for draggable sort table
+    :code: 
+    :column: true
+    :type: integer
+    :model: email_template
+    :choices: 
+    :as_sort: true
+    :original_name: sort_order
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: subject
+    :description: Email Subject
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: subject
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 845
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: template_type
+    :description: type of template
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: template_type
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 849
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: token
+    :description: token of template
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: token
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 847
+    :technical_description: 
+    :method_validations:
+    - :validation_type: uniqueness
+      :validation_param: 'conditions: -> { where(active: true) }'
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: string
+    :model: email_template
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 833
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships: []
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: sort_order
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: integer
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: name
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: from_email
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: subject
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: description
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 5
+    :method_record: token
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 6
+    :method_record: content
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 7
+    :method_record: template_type
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 8
+    :method_record: active
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: boolean
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: sort_order
+    :type: integer
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: from_email
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: subject
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: description
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: token
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: content
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 6
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: template_type
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 7
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: active
+    :type: boolean
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 8
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models: []
+  :sortable: true
+  :nested_form_ids: []
+  :to_s_alias: token
+  :parent_models: []
+  :allow_create: true
+  :full_edit_page: true
+  :total_sort_option: ''
+  :quick_edit_type: modal
+  :include_show_screen: true
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: sort_order
+  :collapsible_default: 
+  :action_buttons: []
+  :icon: 
+  :hierarchy_sort_column: 
+  :hierarchy_structure: 
+  :is_email_template: true
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: false
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: help_text
+  :description: |-
+    Help Texts are used throughout the system so users with appropriate
+        privileges can write documentation based on controller actions for other users.
+  :resource: true
+  :pure_admin: true
+  :quick_edit: false
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: active
+    :description: Denotes if the Help should be shown or not
+    :code: 
+    :column: true
+    :type: boolean
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: active
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 'true'
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 828
+    :technical_description: 
+    :method_validations:
+    - :validation_type: inclusion
+      :validation_param: 'in: [true, false]'
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: by_status
+    :description: Scope that filters {HelpText} records by active status.
+    :code: 'where(active: status)'
+    :column: false
+    :type: scope_method
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: by_status
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 830
+    :technical_description: 
+    :method_validations: []
+    :method_params:
+    - :param_type: Boolean
+      :name: status
+      :description: status boolean
+      :sort: 
+      :default_value: 
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: children
+    :description: Help Text Object Collections
+    :code: 
+    :column: false
+    :type: objects_collection
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: help_text
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: has_many
+    :api_input: false
+    :api_output: false
+    :sort_order: 824
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: content
+    :description: |-
+      The content to be displayed detailing the help,
+       RTE to include images/video for better explanation
+    :code: 
+    :column: true
+    :type: text
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: content
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 827
+    :technical_description: 
+    :method_validations:
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 820
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 822
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: help_text
+    :description: Help Text Reference
+    :code: 
+    :column: true
+    :type: references
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: help_text
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: belongs_to
+    :api_input: false
+    :api_output: false
+    :sort_order: 823
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: name of help text
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 825
+    :technical_description: 
+    :method_validations:
+    - :validation_type: length
+      :validation_param: 'maximum: 80'
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: parameterize_token
+    :description: Ensures the token is valid in a URL string by parameterizing it
+    :code: self.token = self.token.parameterize
+    :column: false
+    :type: instance_method
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: parameterize_token
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: after_save
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 831
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: token
+    :description: help token
+    :code: 
+    :column: true
+    :type: text
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: token
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 826
+    :technical_description: 
+    :method_validations:
+    - :validation_type: uniqueness
+      :validation_param: 'conditions: -> { where(active: true) }, case_sensitive:
+        true'
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: top_level
+    :description: Scope that returns {HelpText} records with no parent.
+    :code: 'where(parent_id: nil)'
+    :column: false
+    :type: scope_method
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: top_level
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 829
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: string
+    :model: help_text
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 821
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: help_text
+    :child_model: help_text
+    :relation: has_many
+    :optional: false
+    :name: Children
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  - :parent_model: help_text
+    :child_model: help_text
+    :relation: belongs_to
+    :optional: true
+    :name: Parent
+    :dependant: 
+    :through_relation: 
+    :additional_params: ", foreign_key: 'parent_id'"
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: help_text
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: Help Text
+    :collection: 
+    :method_record_type: references
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: name
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: token
+    :width: '6'
+    :label: 
+    :hint: |-
+      This is an identifier for the page the help relates to, if the help has
+      been created from within the page then leave the token unchanged. Otherwise make it an identifier
+       of some sort.
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: content
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: active
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: boolean
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: help_text
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: token
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: content
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: active
+    :type: boolean
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models: []
+  :sortable: 
+  :nested_form_ids: []
+  :to_s_alias: name
+  :parent_models: []
+  :allow_create: false
+  :full_edit_page: false
+  :total_sort_option: ''
+  :quick_edit_type: none
+  :include_show_screen: false
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: 
+  :action_buttons: []
+  :icon: 
+  :hierarchy_sort_column: 
+  :hierarchy_structure: false
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: true
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+- :title: communication_record
+  :description: Communication Record Model
+  :resource: true
+  :pure_admin: true
+  :quick_edit: false
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: body
+    :description: Body content
+    :code: 
+    :column: true
+    :type: text
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: body
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 812
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: communication_recordable_id
+    :description: Communication Recordable polymorphic id
+    :code: 
+    :column: true
+    :type: integer
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: communication_recordable_id
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 815
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: communication_recordable_type
+    :description: Communication Recordable polymorphic type
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: communication_recordable_type
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 816
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 806
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 808
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: from
+    :description: From details
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: from
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 810
+    :technical_description: 
+    :method_validations:
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: received?
+    :description: Get the received status of the communication record as a boolean
+    :code: self.received_at.present?
+    :column: false
+    :type: instance_method
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: received?
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 818
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: received_at
+    :description: Received At details
+    :code: 
+    :column: true
+    :type: datetime
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: received_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 814
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sent?
+    :description: Get the sent status of the communication record as a boolean
+    :code: self.sent_at.present? || self.received_at.present?
+    :column: false
+    :type: instance_method
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: sent?
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 819
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sent_at
+    :description: Sent At details
+    :code: 
+    :column: true
+    :type: datetime
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: sent_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 813
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: status
+    :description: Get the status of the communication record as a symbol
+    :code: |2
+                        return :received if self.received?
+                        return :sent if self.sent?
+                        return :unsent
+    :column: false
+    :type: instance_method
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: status
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 817
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: subject
+    :description: Subject details
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: subject
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 811
+    :technical_description: 
+    :method_validations:
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: to
+    :description: To details
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: to
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 809
+    :technical_description: 
+    :method_validations:
+    - :validation_type: presence
+      :validation_param: 
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: string
+    :model: communication_record
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format: 
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 807
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: communication_record
+    :child_model: 
+    :relation: belongs_to_polymorphic
+    :optional: false
+    :name: Communication Recordable
+    :dependant: 
+    :through_relation: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 
+    :sort: 0
+    :method_record: to
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 1
+    :method_record: from
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 2
+    :method_record: subject
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 3
+    :method_record: body
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: text
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 4
+    :method_record: sent_at
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: datetime
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 5
+    :method_record: received_at
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: datetime
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 6
+    :method_record: communication_recordable_id
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: integer
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  - :row: 
+    :sort: 7
+    :method_record: communication_recordable_type
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: ''
+    :sort_option: ''
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :custom_code: 
+  :table_columns: []
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: to
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: from
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: subject
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: body
+    :type: text
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: sent_at
+    :type: datetime
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: received_at
+    :type: datetime
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: communication_recordable_id
+    :type: integer
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 6
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: communication_recordable_type
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 7
+    :image_size: 
+    :tab_title: 
+    :display_identifier: ''
+    :display_format: 
+    :custom_code: 
+  :nested_models: []
+  :sortable: 
+  :nested_form_ids: []
+  :to_s_alias: 
+  :parent_models: []
+  :allow_create: false
+  :full_edit_page: false
+  :total_sort_option: ''
+  :quick_edit_type: none
+  :include_show_screen: false
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: 
+  :action_buttons: []
+  :icon: 
+  :hierarchy_sort_column: 
+  :hierarchy_structure: 
+  :is_email_template: false
+  :alternate_lists: []
+  :list_filters: []
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: false
+  :support_model: true
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+:controller_records:
+- :title: worker
+  :admin: 
+  :description: Controller for {Worker}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: application
+  :admin: 
+  :description: Controller for {Application}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: user
+  :admin: 
+  :description: Controller for {User}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: setting
+  :admin: 
+  :description: Controller for {Setting}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: email_template
+  :admin: 
+  :description: Controller for {EmailTemplate}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: communication_record
+  :admin: 
+  :description: Controller for {CommunicationRecord}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+- :title: help_text
+  :admin: 
+  :description: Controller for {HelpText}
+  :quick_edit: true
+  :project_id: 72
+  :action_records:
+  - :name: save_help_modal_attributes
+    :has_view: 
+    :description: Saves modal size, position and pinned status
+    :code: |2-
+
+                attributes = $redis.get("help_modal_store_#{current_user.id}")&.gsub("=>", ":")
+                current_attributes = JSON.parse(attributes) unless attributes.blank?
+                accepted_params = %w[width height left top pinned]
+                saved_attributes = attributes.present? ? current_attributes.merge!(params.permit(accepted_params)) : params.permit(accepted_params)
+                $redis.set("help_modal_store_#{current_user.id}", saved_attributes)
+    :view_format: 
+    :view_content: 
+    :action_type: post
+    :resource: collection
+    :input_parameters: 
+    :api_action: false
+    :comment: 
+    :method_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+:menus:
+- :id: 1302
+  :name: Application
+  :path: applications
+  :custom_path: 
+  :description: Menu for Application
+  :position: 
+  :icon: ''
+  :parent: 
+  :children?: false
+  :model: Application
+  :params: 
+- :id: 1281
+  :name: Communication Record
+  :path: communication records
+  :custom_path: 
+  :description: Menu for Communication Record
+  :position: 
+  :icon: 
+  :parent: 
+  :children?: false
+  :model: CommunicationRecord
+  :params: 
+- :id: 1283
+  :name: Email Template
+  :path: email templates
+  :custom_path: 
+  :description: Menu for Email Template
+  :position: 
+  :icon: 
+  :parent: 
+  :children?: false
+  :model: EmailTemplate
+  :params: 
+- :id: 1282
+  :name: Help Text
+  :path: help texts
+  :custom_path: 
+  :description: Menu for Help Text
+  :position: 
+  :icon: 
+  :parent: 
+  :children?: false
+  :model: HelpText
+  :params: 
+- :id: 1284
+  :name: Setting
+  :path: settings
+  :custom_path: 
+  :description: Menu for Setting
+  :position: 
+  :icon: 
+  :parent: 
+  :children?: false
+  :model: Setting
+  :params: 
+- :id: 1301
+  :name: User
+  :path: users
+  :custom_path: 
+  :description: Menu for User
+  :position: 
+  :icon: ''
+  :parent: 
+  :children?: false
+  :model: User
+  :params: 
+- :id: 1303
+  :name: Worker
+  :path: workers
+  :custom_path: 
+  :description: Menu for Worker
+  :position: 
+  :icon: ''
+  :parent: 
+  :children?: false
+  :model: Worker
+  :params: 
+:placeholders: []
+:project_changes: []
+:tokens_models: []

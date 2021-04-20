@@ -1,0 +1,80 @@
+<div class="content-wrapper">
+  <div class="site-header">
+    <div class="site-header-inner navbar">
+      <div class="header-left">
+        <div class="header-left-inner">
+          <div class="logo">
+            <%= link_to '', root_path, class: 'menu-logo' %>
+          </div>
+        </div>
+        <div class="top-navbar">
+          <ul class="top-nav">
+            <% if can?(:read, Application)  %>
+  <li class="<%= is_active_controller('Application') %>">
+    <%= link_to applications_path do %>
+      Application
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, CommunicationRecord)  %>
+  <li class="<%= is_active_controller('Communication Record') %>">
+    <%= link_to communication_records_path do %>
+      Communication Record
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, EmailTemplate)  %>
+  <li class="<%= is_active_controller('Email Template') %>">
+    <%= link_to email_templates_path do %>
+      Email Template
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, HelpText)  %>
+  <li class="<%= is_active_controller('Help Text') %>">
+    <%= link_to help_texts_path do %>
+      Help Text
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, Setting)  %>
+  <li class="<%= is_active_controller('Setting') %>">
+    <%= link_to settings_path do %>
+      Setting
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, User)  %>
+  <li class="<%= is_active_controller('User') %>">
+    <%= link_to users_path do %>
+      User
+    <% end %>
+  </li>
+<% end %>
+<% if can?(:read, Worker)  %>
+  <li class="<%= is_active_controller('Worker') %>">
+    <%= link_to workers_path do %>
+      Worker
+    <% end %>
+  </li>
+<% end %>
+<!-- nav menu here -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="header-right">
+        
+        <%= link_to destroy_user_session_path, class: 'user-name', method: :delete do %>
+        [<%= current_user.to_s %>] Log Out
+        <% end %>
+        
+        <%= link_to '#', class: 'help-menu-link icon-help', title: 'Help' do %>
+          <i class="fas fa-question-circle"></i>
+        <% end %>
+        
+        
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<% if @xls_button || @csv_button || @copy_button || @pdf_button || @print_button %>
+  <div class="more-option">
+    <div class="btn-group">
+      <button type="button" class="btn btn-more dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      </button>
+      <div class="dropdown-menu dropdown-menu-right" style="">
+        <% if @xls_button %>
+          <%= button_to 'To XLS', xls, class: 'dropdown-item' %>
+        <% end %>
+
+        <% if @csv_button %>
+          <%= button_to 'To CSV', csv, class: 'dropdown-item' %>
+        <% end %>
+
+        <% if @copy_button %>
+          <%= button_to 'Copy', '#', class: 'dropdown-item' %>
+        <% end %>
+
+        <% if @pdf_button %>
+          <%= button_to 'To PDF', '#', class: 'dropdown-item' %>
+        <% end %>
+
+        <% if @print_button %>
+          <a class="dropdown-item print-btn-js" data-table="<%= "#{table_name}-table" %>">
+            Print
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

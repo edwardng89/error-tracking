@@ -1,0 +1,106 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  <div class="row mb20">
+    <!-- fields go here -->
+
+<div class="col-sm-6">
+  <div class="form-group selectdiv">
+    <div class="control-wrapper">
+      <%= f.association :application, collection: select_list(Application.all,
+                                         f.object.application, 'references', 'to_s'),
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: applications_path,
+                    selection_length: Application.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 50 }
+          } %>
+    </div>
+  </div>
+</div>
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :name,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :arguments,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :last_run, as: :string,
+                  input_html: { class: ' form-control ', type: 'date' } %>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :next_run, as: :string,
+                  input_html: { class: ' form-control ', type: 'date' } %>
+            </div>
+          </div>
+        </div>
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :status,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+<div class="col-sm-6">
+  <div class="form-group selectdiv">
+    <div class="control-wrapper">
+      <%= f.association :applications, collection: select_list(Application.all,
+                                         f.object.applications, 'references', 'to_s'),
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: applications_path,
+                    selection_length: Application.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 50 }
+          } %>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+      <!-- nested form code here -->
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

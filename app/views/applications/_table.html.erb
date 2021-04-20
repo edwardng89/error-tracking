@@ -1,0 +1,87 @@
+<% if @main_list_screen %>
+  <!-- screen reference start -->
+<% end %>
+<div class="page-content">
+  <!-- content box -->
+  <div class="ibox">
+    <div class="ibox-header">
+      <div class="ibox-title">
+        <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
+      </div>
+      <div class="ibox-buttons">
+        
+        <div class="ibox-tools">
+          
+            <% if can?(:create, Application) && @allow_create %>
+              
+              
+              <%= link_to '#', class: 'btn btn-add-new
+            modal-btn',
+                          data: {
+                            'form-url' => new_polymorphic_path([:application]),
+                            
+                   } do %>
+          + Add New
+          <% end %>
+          
+          <% end %>
+        </div>
+        
+        <% if @show_buttons %>
+          <%= render partial: 'shared/mvi_control_buttons',
+                     locals: { path: applications_path, table_name: 'applications',
+              xls: applications_path(format: :xls),
+              csv: applications_path(format: :csv) } %>
+        <% end %>
+      </div>
+    </div>
+    <div class="ibox-body">
+      <div class="ibox-filters">
+        <div class="filters-inner mb20">
+          <div class="row">
+            <!-- Filter base start -->
+            <!-- Filter base end -->
+          </div>
+        </div>
+      </div>
+      <div class="ibox-content pb20">
+        <div class="table-responsive">
+          <table class="table table-sm  table-striped table-hover  "
+          
+          
+          id="quick-edit-application-table"
+          >
+          <thead>
+          <tr>
+            <!-- table headings here -->
+              <th class="text-left">Name</th>
+              <th class="text-left">Sidekiq Status</th>
+            
+              <% if can?(:read, Application) %>
+                <th class="minimal"></th>
+              <% end %>
+            
+              </tr>
+              </thead>
+              
+              <tbody >
+              
+              
+              
+              <%= render @applications %> 
+              
+              <!-- total row start -->
+              <!-- total row end -->
+              </tbody>
+              </table>
+              <div class="page-entry">
+                <%= page_entries_info(@applications) %>
+              </div>
+
+              <%= paginate(@applications, remote: true) %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /- content box -->
+</div>

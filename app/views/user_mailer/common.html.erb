@@ -1,0 +1,8 @@
+<% if @template.template_type == 'template_editor' %>
+  <% content = @template.mosaico_project&.html %>
+<% else %>
+  <% content = @template.content %>
+<% end %>
+<%# FIXME: Dirty hack below to adjust tokens, need to work out how to not require object prefix in liquid %>
+<% template = Liquid::Template.parse(content&.gsub(/\{\{(\w*)\}\}/, '')) %>
+<%= template.render('user' => @user).html_safe %>

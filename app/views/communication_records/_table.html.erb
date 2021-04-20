@@ -1,0 +1,21 @@
+<table class="table table-striped table-bordered">
+  <thead>
+  <tr>
+    <th>Title</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @communication_records.each do |communication_record| %>
+    <tr>
+      <td>
+        <%= communication_record %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<nav class="clear-fix">
+  <%= page_entries_info(@communication_records) %>
+  <%= paginate(@communication_records, remote: true) %>
+</nav>

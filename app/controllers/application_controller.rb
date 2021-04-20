@@ -1,2 +1,152 @@
 class ApplicationController < ActionController::Base
+  include LabelHelper
+  include ApplicationHelper
+
+  protect_from_forgery with: :exception, prepend: true # with: anything will do, note `prepend: true`!
+  check_authorization unless: :devise_controller?
+  before_action :authenticate_user!
+  before_action :configure_permitted_parameters, if: :devise_controller?
+
+  before_action :set_help_token
+
+  before_action { @quick_edit = true }
+
+  before_action { @presigner = Aws::S3::Presigner.new }
+
+  before_action do
+    Rack::MiniProfiler.authorize_request if current_user && can?(:manage, :all)
+  end
+
+  # NOTE: Uncomment this if mvi deployment is used
+  # Set the last_accessed for auto shutdown tracking
+  # before_action do
+  #   MviDeployment::System.set_last_accessed if Rails.env.production?
+  # end
+
+  rescue_from CanCan::AccessDenied do |exception|
+    redirect_to root_url, alert: exception.message
+  end
+
+  before_action :set_base_crumb,
+                :set_controller_crumb,
+                unless: :devise_controller?
+
+  def destroy_common(record, path = nil)
+    if record.destroy
+      success_text =
+        "#{record.class.model_name.human} was successfully removed."
+      if path.present? && !request.xhr?
+        flash[:notice] = success_text
+        redirect_to path
+      else
+        render json: ['notice', success_text], status: :ok
+      end
+    else
+      if path.present? && !request.xhr?
+        flash[:error] = record.errors.full_messages.join('<br />'.html_safe)
+        redirect_to path
+      else
+        render json: { 'error': record.errors.full_messages.to_sentence },
+               status: :unprocessable_entity
+      end
+    end
+  end
+
+  private
+
+  ##
+  # Set the current help token based on the action name and grab associated attributes such as help
+  # window dimensions, position and pinned status
+  def set_help_token
+    return unless current_user.present?
+    @help_token =
+      "#{controller_name}_#{action_name.sub(/new|create|update/, 'edit')}"
+    attributes =
+      $redis.get("help_modal_store_#{current_user.id}")&.gsub('=>', ':')
+    @help_modal_attributes = attributes.present? ? JSON.parse(attributes) : []
+  end
+
+  ##
+  # Set a store for a controller action
+  # @param store_name (String)
+  def fetch_store(store_name, extra_ignored_params = nil)
+    action_cache = $redis.get(store_name)
+    if action_cache.present?
+      action_cache = JSON.parse($redis.get(store_name).gsub('=>', ':'))
+      params.merge!(action_cache.merge!(params.dup.to_unsafe_h))
+    end
+    params[:page] = 1 if params[:page].blank?
+    ignored_params = %w[controller action sort query format]
+    ignored_params += extra_ignored_params if extra_ignored_params.present?
+    valid_params =
+      Hash[
+        scopes_configuration.map do |n|
+          ["#{n[1][:as]}", ''] unless ignored_params.include?("#{n[1][:as]}")
+        end
+      ]
+    saved_params =
+      params.dup.to_unsafe_h.delete_if { |k, v| !valid_params.include? k }
+    $redis.set(store_name, saved_params)
+  end
+
+  # There is always a Home crumb
+  # FIXME: Need control over this in Tempest as it may be referred to as Home or Dashboard or something else
+  def set_base_crumb
+    add_crumb controller_label('dashboard'), '/admin'
+  end
+
+  # If the controller has an index action, we can automagically generate a crumb
+  def set_controller_crumb
+    if controller_name != 'home' and
+         respond_to?("#{controller_name}_index_path")
+      add_crumb controller_label, send("#{controller_name}_index_path")
+    elsif controller_name != 'home' and respond_to?("#{controller_name}_path")
+      add_crumb controller_label, send("#{controller_name}_path")
+    end
+  end
+
+  # CRUD actions have standard crumbs that we can magic into existance
+  def self.crud_crumbs(actions = [])
+    actions.each do |crud_action|
+      crumb_method = "crumb_for_#{crud_action}".to_sym
+
+      before_action crumb_method, only: [crud_action.to_sym]
+    end
+  end
+
+  def crumb_for_index
+    name = controller_name.humanize.titleize.pluralize
+    add_crumb "All #{name}"
+  end
+
+  def crumb_for_new
+    name = controller_name.humanize.titleize.singularize
+    add_crumb "New #{name}"
+  end
+
+  def crumb_for_edit
+    object = send(controller_name.singularize)
+    add_crumb "Edit #{object.name}"
+  end
+
+  def crumb_for_show
+    object = send(controller_name.singularize)
+    add_crumb "#{object.name}"
+  end
+
+  def s3_url(key)
+    @presigner.presigned_url(
+      :get_object,
+      bucket: ENV['S3_BUCKET'], key: key, expires_in: 60.minute.to_i
+    ).to_s
+  end
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(
+      :sign_up,
+      keys: %i[first_name last_name email password password_confirmation role]
+    )
+  end
 end

@@ -1,0 +1,73 @@
+<!-- screen reference start -->
+<%= simple_form_for [@email_template], validate: true, html: { class: 'form-horizontal' } do |f| %>
+  <div class="ibox float-e-margins mvi-form-content">
+    <div class="ibox-title" data-hook="portlet-bar-container">
+      <span><%= render 'shared/title' %></span>
+      <%= link_to email_templates_path, class: 'btn btn-close pull-right' do %>
+        Back
+      <% end %>
+      <%= button_tag(type: 'submit', class: 'btn btn-action pull-right') do %>
+        Save
+      <% end %>
+      <% unless @email_template.new_record? %>
+        <%= link_to polymorphic_path([@email_template]), method: 'delete',
+                    class: 'btn btn-with-confirm pull-right',
+                    data: { confirm: 'Are you sure you want to remove this record?' } do %>
+          Delete
+        <% end %>
+
+        <% if @email_template.template_type == 'template_editor' %>
+          <%= link_to mosaico_editor_admin_email_template_path(@email_template),
+                      class: 'btn btn-close pull-right',
+                      data: { confirm: 'Warning any unsaved changes will be lost' } do %>
+            Edit mosaico Template
+          <% end %>
+        <% end %>
+        <button type="button" class='btn btn-close pull-right'
+                data-toggle='modal' data-target='#individual-email'>
+          Send Individual Email…
+        </button>
+
+        <%= link_to copy_template_email_template_path(@email_template), method: :post,
+                    class: 'btn btn-close pull-right' do %>
+          Copy
+        <% end %>
+      <% end %>
+    </div>
+    <div class='ibox-content' data-hook="page-content-container">
+      <%= render partial: 'fields', locals: { f: f } %>
+    </div>
+  </div>
+<% end %>
+
+<div class="modal fade" id="individual-email" tabindex="-1" role="dialog"
+     aria-labelledby="individual-email" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="individual-email-label">Send Individual Email</h5>
+      </div>
+      <div class="modal-body">
+        <% if @email_template.persisted? %>
+          <%= form_tag(send_individual_email_template_path(@email_template)) do %>
+            <%= label_tag :subject, 'Subject' %>
+            <%= text_field_tag :subject, '' %>
+            <br/>
+            <%= label_tag :email_addresses, 'Email Addresses', class: 'tag-hint' %>
+            <%= text_field_tag :email_addresses, '', placeholder: 'test@test.com.au, example@test.com.au',
+                               class: 'm-wrap span12' %>
+            <%= label_tag :email_addresses,
+                          'Enter email(s) here separated by a comma to send to entered address(es) instead',
+                          class: 'tag-hint' %>
+            <br/>
+            </div>
+
+            <div class="modal-footer">
+              <%= submit_tag 'Send Email(s)', class: 'btn green' %>
+              <button type="button" class="btn yellow" data-dismiss="modal">Close</button>
+            </div>
+          <% end %>
+        <% end %>
+        </div>
+  </div>
+</div>

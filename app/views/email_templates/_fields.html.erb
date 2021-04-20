@@ -1,0 +1,74 @@
+<div class="wrapper wrapper-content mvi-form-wrapper">
+  <div class="ibox">
+    <div class="mvi-form-fields">
+      <!-- fieldset code here -->
+      <div class="row">
+        <!-- fields go here -->
+        <div class="col-sm-4">
+          <div class="form-group">
+            <%= f.input :name, label: 'Name', input_html: {class: 'form-control'} %>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <%= f.input :from_email, label: 'From Email',
+                        hint: 'Use default email if blank', input_html: {class: 'form-control'} %>
+          </div>
+        </div>
+
+        <div class="col-sm-3">
+          <div class="form-group">
+            <%= f.input :subject, label: 'Subject', hint: 'Leave blank if unused',
+                        input_html: {class: 'form-control'} %>
+          </div>
+        </div>
+
+        <div class="col-sm-1">
+          <div class="form-group">
+            <%= f.input :active, label: 'Active', wrapper: :checkbox,
+                        as: :boolean, boolean_style: :inline,
+                        input_html: {class: 'form-control text-left' } %>
+          </div>
+        </div>
+        <% if f.object.new_record? %>
+          <div class="col-sm-3">
+            <div class="form-group selectdiv">
+              <%= f.input :template_type, as: :select,
+                          collection: [['Template Editor', 'template_editor'], ['Simple Editor', 'simple_editor']],
+                          include_blank: false,
+                          input_html: {class: 'select2 form-control'} %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <% if f.object.persisted? && f.object.template_type != 'template_editor' %>
+        <div class="row">
+          <% list = template_token([]) %>
+          <!-- fields go here -->
+          <div class="col-sm-<%= list.present? ? '9' : '12' %>">
+            <div class="form-group">
+              <%= f.input :content, label: 'Content',
+                          input_html: {class: 'form-control'} do %>
+                <%= f.cktext_area :content %>
+              <% end %>
+            </div>
+          </div>
+          <% if list.present? %>
+            <div class="col-sm-3">
+              <div class="form-group">
+                <div class="input">
+                  <%= f.label :available_tokens %>
+                  <div class="form-control token-list">
+                    <%= list.html_safe %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <!-- nested form code here -->
+    </div>
+  </div>
+</div>

@@ -1,4 +1,111 @@
 source 'https://rubygems.org'
+# HTML code formatter (*.html, *.erb)
+gem 'htmlbeautifier'
+# Ruby code formatter (*.rb)
+gem 'prettier'
+gem 'sidekiq-scheduler'
+gem 'ckeditor', '~> 4.2.0'
+gem 'carrierwave'
+gem 'fog-aws'
+gem 'mini_magick'
+gem 'dropzonejs-rails'
+gem 'carrierwave'
+gem 'fog-aws'
+gem 'mini_magick'
+gem 'mosaico', '~> 1.0', github: 'vidishaweddy/mosaico-rails', branch: 'master'
+gem 'devise'
+gem 'devise_invitable'
+gem 'devise_zxcvbn'
+gem 'cancancan'
+gem 'classy_enum'
+gem 'database_cleaner'
+gem 'rspec-rails'
+gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
+gem 'factory_bot_rails'
+gem 'simple_form'
+gem 'nested_form'
+gem 'has_scope'
+gem 'faker'
+gem 'activerecord-userstamp', github: 'lowjoel/activerecord-userstamp', branch: 'master'
+gem 'paranoia', '~> 2.2'
+gem 'sidekiq', '< 6.0'
+gem 'jquery-turbolinks'
+gem 'draper'
+gem 'rails_sortable' #TODO situational
+gem 'phonelib'
+# gem 'fog-aws' # Was getting a duplicate in Elite
+gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
+gem 'spinjs-rails' #TODO change to CDN
+gem 'momentjs-rails' #TODO change to CDN
+gem 'crummy', github: 'blaknite/crummy', branch: 'master'
+
+##
+# allows for better handling of messages in validations
+gem 'dynamic_form'
+
+# Excel
+gem 'axlsx', github: 'randym/axlsx', branch: 'master'
+
+##
+# pagination & styling
+# Kaminari needs to be on this specific version as the new version ignores custom SQL fetch with grouping
+# The result is Kaminari tries to compile the custom fetch and an error shows up
+# due to missing id during grouping on main object
+# EXAMPLE: id must appear in the GROUP BY clause or be used in an aggregate function on list with sub total
+gem 'kaminari', '~> 1.1.0'
+gem 'mvi_kaminari_ext', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_kaminari_extentions', branch: 'rails5'
+
+group :development, :test do
+  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'rails-controller-testing'
+end
+
+group :development do
+  gem "letter_opener"
+  gem 'xray-rails'
+end
+
+group :production, :preview do
+  gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-5'
+
+  # Graylog for production server logs
+  gem 'gelf'
+  gem 'lograge'
+end
+
+gem 'ruby-progressbar'
+
+##
+# Required for boolean label handling
+gem 'human_attributes', git: 'https://github.com/mindvision/human_attributes.git', branch: 'master'
+
+##
+# For inline editing
+gem 'bootstrap-editable-rails'
+
+##
+# For memory profiling on html page
+# FIXME: Set to version 1.1.x as the 2.0 causing stack level too deep on HTTP Request
+gem 'rack-mini-profiler', '~> 1.1.0'
+
+##
+# For snippet overriding
+gem 'deface'
+
+##
+# For redis related storage
+gem 'redis'
+gem 'redis-namespace'
+
+# Use CoffeeScript for .coffee assets and views
+gem 'coffee-rails', '~> 4.2'
+
+# Used for accessing private S3 buckets
+gem 'aws-sdk-s3'
+gem 'client_side_validations-simple_form'
+# To read config/application.yml for environment variables
+gem 'figaro'
+gem 'client_side_validations'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '2.6.5'
@@ -54,4 +161,5 @@ end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
-gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
+# gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
+gem 'mvi-tempest-builder', path: '~/src/lib/mvi_tempest_builder'

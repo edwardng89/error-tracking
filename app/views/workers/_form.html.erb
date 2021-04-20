@@ -1,0 +1,28 @@
+<!-- screen reference start -->
+<%= simple_form_for [@application, @worker], validate: true, html: { class: 'form-horizontal' } do |f| %>
+  <div class="ibox float-e-margins mvi-form-content">
+    <div class="ibox-header">
+      <div class="ibox-title">
+        <h3><%= render 'shared/title' %></h3>
+      </div>
+      <div class="ibox-buttons">
+        <% unless @worker.new_record? %>
+          <%= link_to polymorphic_path([@worker]), method: 'delete',
+                      class: 'btn btn-delete btn-with-confirm',
+                      data: { confirm: 'Are you sure you want to remove this record?' } do %>
+            Delete
+          <% end %>
+        <% end %>
+        <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
+          Save
+        <% end %>
+        <%= link_to workers_path, class: 'btn btn-back' do %>
+          Back
+        <% end %>
+        </div>
+    </div>
+    <div class='ibox-content' data-hook="page-content-container">
+      <%= render partial: 'fields', locals: { f: f } %>
+    </div>
+  </div>
+<% end %>

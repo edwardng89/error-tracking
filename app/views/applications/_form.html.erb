@@ -1,0 +1,36 @@
+<!-- screen reference start -->
+<%= simple_form_for [@application], validate: true, html: { class: 'form-horizontal' } do |f| %>
+  <div class="ibox float-e-margins mvi-form-content">
+    <div class="ibox-header">
+      <div class="ibox-title">
+        <h3><%= render 'shared/title' %></h3>
+      </div>
+      <div class="ibox-buttons">
+        <% unless @application.new_record? %>
+          <%= link_to polymorphic_path([@application]), method: 'delete',
+                      class: 'btn btn-delete btn-with-confirm',
+                      data: { confirm: 'Are you sure you want to remove this record?' } do %>
+            Delete
+          <% end %>
+        <% end %>
+        <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
+          Save
+        <% end %>
+        <%= link_to applications_path, class: 'btn btn-back' do %>
+          Back
+        <% end %>
+        <%= link_to 'Show View', '#',
+                    class: 'btn btn-view single-show-edit',
+                    data: {'form-url': polymorphic_path([@application])} %>
+        </div>
+    </div>
+    <div class='ibox-content' data-hook="page-content-container">
+      <%= render partial: 'fields', locals: { f: f } %>
+    </div>
+  </div>
+<% end %>              <% if @application.persisted? %>
+                <%= render partial: 'nested_list' %>
+              <% end %>
+<div class='portlet-container' data-hook="child-list-container">
+  <%= portlet '', source: application_workers_path(@application), expand: true %>
+</div>

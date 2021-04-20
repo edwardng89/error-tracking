@@ -1,0 +1,21 @@
+<table class="table table-striped table-bordered">
+  <thead>
+  <tr>
+    <th>Title</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @help_texts.each do |help_text| %>
+    <tr>
+      <td>
+        <%= help_text %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<nav class="clear-fix">
+  <%= page_entries_info(@help_texts) %>
+  <%= paginate(@help_texts, remote: true) %>
+</nav>

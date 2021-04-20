@@ -1,0 +1,38 @@
+<tr  
+    >
+  <!-- table columns here  -->
+
+
+  <% if can?(:update, user) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([user]) %>
+  <% elsif can?(:read, user)  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack fa-lg">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([user]) %>
+  <% end %>
+  <td class="minimal">
+    
+    <%= link_to(full_icon.html_safe, form_path, title: 'Show user', class: 'index-link') %>
+    
+
+    
+      
+      <% if can?(:update, user) %>
+          <%= link_to icon.html_safe, '#', title: 'Edit user',
+            class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name } %>
+      <% end %>
+      
+    
+  </td>
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  
+
+</tr>
+
+

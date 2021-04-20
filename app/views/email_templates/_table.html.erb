@@ -1,0 +1,73 @@
+<% if @main_list_screen %>
+  <!-- screen reference start -->
+<% end %>
+<div class="col-md-12 wrapper wrapper-content fadeInRight white-bg">
+  <div class="ibox float-e-margins">
+    <div class="ibox-title">
+      <span><%= @title %></span>
+      <div class="ibox-tools">
+        <% if can?(:create, EmailTemplate) && @allow_create %>
+
+          <%= link_to '#', class: 'btn btn-add-new modal-btn',
+                      data: {
+                        'form-url' => new_polymorphic_path([:email_template]),
+                      } do %>
+            Add New
+          <% end %>
+
+        <% end %>
+      </div>
+
+
+    </div>
+
+    <div class="ibox-content">
+      <div class="filter-button-control">
+        <!-- Filter base start -->
+        <%= filters_for polymorphic_path([EmailTemplate]), remote: true do |filter| %>
+          <!-- Filter list start -->
+          <%= filter.on :search, label: 'Search' %>
+          <%= filter.on :active_status, label: 'Status', options: options_for_select(
+            [[EmailTemplate.new(active: true).human_active, true],
+             [EmailTemplate.new(active: false).human_active, false]],
+            params[:active_status] || 'true'), input_html: {prompt: 'All'} %>
+          <!-- Filter list end -->
+        <% end %>
+        <!-- Filter base end -->
+      </div>
+
+      <div class="table-responsive table-email_template-responsive">
+        <table class="table table-bordered  table-striped table-hover "
+               id="quick-edit-email_template-table"
+        >
+          <thead>
+          <tr>
+            <!-- table headings here -->
+            <th class="text-left">Name</th>
+            <th class="text-left">Template Type</th>
+
+            <% if can?(:update, EmailTemplate) %>
+              <th class="minimal"></th>
+            <% end %>
+
+
+          </tr>
+          </thead>
+          <tbody class="sortable">
+
+
+          <%= render @email_templates %>
+
+          <!-- total row start -->
+          <!-- total row end -->
+          </tbody>
+        </table>
+      </div>
+      <div class="page-entry">
+        <%= page_entries_info(@email_templates) %>
+      </div>
+
+      <%= paginate(@email_templates, remote: true) %>
+    </div>
+  </div>
+</div>

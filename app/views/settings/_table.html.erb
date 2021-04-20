@@ -1,0 +1,21 @@
+<table class="table table-striped table-bordered">
+  <thead>
+  <tr>
+    <th>Title</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @settings.each do |setting| %>
+    <tr>
+      <td>
+        <%= setting %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<nav class="clear-fix">
+  <%= page_entries_info(@settings) %>
+  <%= paginate(@settings, remote: true) %>
+</nav>
