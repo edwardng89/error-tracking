@@ -8,7 +8,7 @@
       <!-- fieldset code here -->  <div class="row mb20">
     <!-- fields go here -->
 
-  
+
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
@@ -17,7 +17,7 @@
             </div>
           </div>
         </div>
-  
+
 
 
 <div class="col-sm-6">
@@ -26,15 +26,15 @@
 
       <%= label_tag 'Sidekiq Status' %>
       <div class="read-only">
-        <%= application.sidekiq_status.respond_to?(:text) ? application.sidekiq_status.text :
-                application.sidekiq_status.to_s %>
+        <%= project.sidekiq_status.respond_to?(:text) ? project.sidekiq_status.text :
+                project.sidekiq_status.to_s %>
       </div>
     </div>
   </div>
 </div>
 
 
-  
+
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
@@ -43,7 +43,7 @@
             </div>
           </div>
         </div>
-  
+
 
   </div>
 

@@ -10,22 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_20_055922) do
+ActiveRecord::Schema.define(version: 2021_10_29_011054) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
-
-  create_table "applications", force: :cascade do |t|
-    t.integer "creator_id"
-    t.integer "updater_id"
-    t.integer "deleter_id"
-    t.datetime "deleted_at"
-    t.string "name"
-    t.string "sidekiq_status"
-    t.string "watchdog_token"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
 
   create_table "communication_records", force: :cascade do |t|
     t.integer "creator_id"
@@ -100,6 +88,20 @@ ActiveRecord::Schema.define(version: 2021_04_20_055922) do
     t.index ["email_template_id"], name: "index_mosaico_projects_on_email_template_id"
   end
 
+  create_table "projects", force: :cascade do |t|
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.integer "deleter_id"
+    t.datetime "deleted_at"
+    t.string "name"
+    t.string "sidekiq_status"
+    t.string "watchdog_token"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "status_url"
+    t.boolean "active"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.integer "creator_id"
     t.integer "updater_id"
@@ -150,8 +152,7 @@ ActiveRecord::Schema.define(version: 2021_04_20_055922) do
     t.integer "updater_id"
     t.integer "deleter_id"
     t.datetime "deleted_at"
-    t.bigint "application_id"
-    t.integer "applications_id"
+    t.bigint "project_id"
     t.string "arguments"
     t.datetime "last_run"
     t.string "name"
@@ -159,10 +160,10 @@ ActiveRecord::Schema.define(version: 2021_04_20_055922) do
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["application_id"], name: "index_workers_on_application_id"
+    t.index ["project_id"], name: "index_workers_on_project_id"
   end
 
   add_foreign_key "help_texts", "help_texts"
   add_foreign_key "settings", "email_templates"
-  add_foreign_key "workers", "applications"
+  add_foreign_key "workers", "projects"
 end

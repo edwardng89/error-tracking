@@ -9,29 +9,29 @@
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
       <div class="ibox-buttons">
-        
+
         <div class="ibox-tools">
-          
-            <% if can?(:create, Application) && @allow_create %>
-              
-              
+
+            <% if can?(:create, Project) && @allow_create %>
+
+
               <%= link_to '#', class: 'btn btn-add-new
             modal-btn',
                           data: {
-                            'form-url' => new_polymorphic_path([:application]),
-                            
+                            'form-url' => new_polymorphic_path([:project]),
+
                    } do %>
           + Add New
           <% end %>
-          
+
           <% end %>
         </div>
-        
+
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: applications_path, table_name: 'applications',
-              xls: applications_path(format: :xls),
-              csv: applications_path(format: :csv) } %>
+                     locals: { path: projects_path, table_name: 'projects',
+              xls: projects_path(format: :xls),
+              csv: projects_path(format: :csv) } %>
         <% end %>
       </div>
     </div>
@@ -47,8 +47,8 @@
       <div class="ibox-content pb20">
         <div class="table-responsive">
           <table class="table table-sm  table-striped table-hover  "
-          
-          
+
+
           id="quick-edit-application-table"
           >
           <thead>
@@ -56,29 +56,29 @@
             <!-- table headings here -->
               <th class="text-left">Name</th>
               <th class="text-left">Sidekiq Status</th>
-            
-              <% if can?(:read, Application) %>
+
+              <% if can?(:read, Project) %>
                 <th class="minimal"></th>
               <% end %>
-            
+
               </tr>
               </thead>
-              
+
               <tbody >
-              
-              
-              
-              <%= render @applications %> 
-              
+
+
+
+              <%= render @projects %>
+
               <!-- total row start -->
               <!-- total row end -->
               </tbody>
               </table>
               <div class="page-entry">
-                <%= page_entries_info(@applications) %>
+                <%= page_entries_info(@projects) %>
               </div>
 
-              <%= paginate(@applications, remote: true) %>
+              <%= paginate(@projects, remote: true) %>
         </div>
       </div>
     </div>

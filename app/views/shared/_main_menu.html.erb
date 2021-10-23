@@ -9,10 +9,10 @@
         </div>
         <div class="top-navbar">
           <ul class="top-nav">
-            <% if can?(:read, Application)  %>
+            <% if can?(:read, Project)  %>
   <li class="<%= is_active_controller('Application') %>">
-    <%= link_to applications_path do %>
-      Application
+    <%= link_to projects_path do %>
+      Project
     <% end %>
   </li>
 <% end %>
@@ -64,16 +64,16 @@
       </div>
 
       <div class="header-right">
-        
+
         <%= link_to destroy_user_session_path, class: 'user-name', method: :delete do %>
         [<%= current_user.to_s %>] Log Out
         <% end %>
-        
+
         <%= link_to '#', class: 'help-menu-link icon-help', title: 'Help' do %>
           <i class="fas fa-question-circle"></i>
         <% end %>
-        
-        
+
+
       </div>
     </div>
   </div>

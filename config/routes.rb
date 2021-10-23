@@ -22,9 +22,9 @@ root to: 'dashboard#index'
   end
 
   resources :workers
-  resources :applications do
- resources :workers 
-end
+  resources :projects do
+    resources :workers
+  end
 
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 end

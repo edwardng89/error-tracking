@@ -1,5 +1,5 @@
-<%= simple_form_for [@application], remote: true, authenticity_token: true, validate: true,
-                    html: { class: "form-horizontal #{ 'edit-form' if @application.persisted? }" },
+<%= simple_form_for [@project], remote: true, authenticity_token: true, validate: true,
+                    html: { class: "form-horizontal #{ 'edit-form' if @project.persisted? }" },
                     data: { 'table-id': '#quick-edit-application-table' } do |f| %>
   <div class="ibox float-e-margins mvi-form-content">
     <div class="ibox-header">
@@ -13,8 +13,8 @@
         <%= link_to '#', class: 'btn btn-save modal-submit' do %>
           Save
         <% end %>
-        <% unless @application.new_record? %>
-          <%= link_to polymorphic_path([@application]), method: 'delete',
+        <% unless @project.new_record? %>
+          <%= link_to polymorphic_path([@project]), method: 'delete',
               class: 'btn btn-delete modal-delete', remote: true,
                 data: { confirm: 'Are you sure you want to remove this record?', dismiss: 'modal' } do %>
           Delete

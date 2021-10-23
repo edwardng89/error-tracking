@@ -1,7 +1,7 @@
 ##
-# Controller for {Application}
-class ApplicationsController < ApplicationController
-  decorates_assigned :applications, :application
+# Controller for {Project}
+class ProjectsController < ApplicationController
+  decorates_assigned :projects, :project
 
   has_scope :reverse_order, type: :boolean
   load_and_authorize_resource
@@ -10,12 +10,12 @@ class ApplicationsController < ApplicationController
 
   def index
     index_setup
-    @title = 'Applications'
+    @title = 'Projects'
 
-    @applications = apply_scopes(@applications)
-    respond_with(@applications) do |format|
+    @projects = apply_scopes(@projects)
+    respond_with(@projects) do |format|
       format.html do
-        @applications = @applications.page(params[:page]).per(@default_limit)
+        @projects = @projects.page(params[:page]).per(@default_limit)
         # index html group content starts here
         # index html group content ends here
         render partial: 'table' if request.xhr?
@@ -24,7 +24,7 @@ class ApplicationsController < ApplicationController
         unless params[:text_output].to_s.include?('select2-code-identifier')
           return nil
         end
-        @applications = Application.all.query(params[:query])
+        @projects = Project.all.query(params[:query])
         text_output =
           if (
                params[:text_output].to_s.include?('delete') ||
@@ -35,20 +35,20 @@ class ApplicationsController < ApplicationController
             params[:text_output].to_s.gsub('select2-code-identifier', '')
           end
         identifier = text_output.presence || 'to_s'
-        @applications =
-          @applications.map do |obj|
+        @projects =
+          @projects.map do |obj|
             { 'id': obj.id, 'text': obj&.decorate&.send(identifier) }
           end
-        render json: @applications.compact
+        render json: @projects.compact
       end
       # -- index_formats_starts --
-      format.xls { render xls: @applications }
+      format.xls { render xls: @projects }
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @application
+    @title = @project
 
     if request.xhr?
       if params[:single_show_edit]
@@ -60,21 +60,21 @@ class ApplicationsController < ApplicationController
   end
 
   def new
-    @title = 'New Application'
+    @title = 'New Project'
     render partial: 'quick_edit_form' if request.xhr?
   end
 
   def create
-    @title = "Edit #{@application}"
+    @title = "Edit #{@project}"
 
     respond_to do |format|
-      if @application.save(application_params)
+      if @project.save(project_params)
         format.html do
           if request.xhr?
-            render partial: @application, status: 200
+            render partial: @project, status: 200
           else
-            redirect_to [@application],
-                        notice: 'Application was successfully created.'
+            redirect_to [@project],
+                        notice: 'Project was successfully created.'
           end
         end
       else
@@ -82,7 +82,7 @@ class ApplicationsController < ApplicationController
           if request.xhr?
             render partial: 'quick_edit_form', status: 422
           else
-            @title = 'New Application'
+            @title = 'New Project'
             render action: :new
           end
         end
@@ -91,7 +91,7 @@ class ApplicationsController < ApplicationController
   end
 
   def edit
-    @title = "Edit #{@application}"
+    @title = "Edit #{@project}"
     @alt_list = params[:alt_list]
     if request.xhr?
       if params[:single_show_edit]
@@ -103,24 +103,24 @@ class ApplicationsController < ApplicationController
   end
 
   def update
-    @title = "Edit #{@application}"
+    @title = "Edit #{@project}"
 
     respond_to do |format|
-      if @application.update(application_params)
+      if @project.update(project_params)
         format.html do
           if request.xhr?
             row_partial =
-              if application_params[:alt_list].present?
-                application_params[:alt_list]
+              if project_params[:alt_list].present?
+                project_params[:alt_list]
               else
-                'application'
+                'project'
               end
             render partial: row_partial,
-                   locals: { "#{row_partial}": @application },
+                   locals: { "#{row_partial}": @project },
                    status: 200
           else
-            redirect_to [@application],
-                        notice: 'Application was successfully updated.'
+            redirect_to [@project],
+                        notice: 'Project was successfully updated.'
           end
         end
         format.json { head :no_content }
@@ -129,12 +129,12 @@ class ApplicationsController < ApplicationController
           if request.xhr?
             render partial: 'quick_edit_form', status: 422
           else
-            @title = "Edit #{@application}"
+            @title = "Edit #{@project}"
             render action: :edit
           end
         end
         format.json do
-          render json: @application.errors.full_messages.join(', '),
+          render json: @project.errors.full_messages.join(', '),
                  status: :unprocessable_entity
         end
       end
@@ -142,7 +142,7 @@ class ApplicationsController < ApplicationController
   end
 
   def destroy
-    destroy_common(@application)
+    destroy_common(@project)
   end
 
   # -- custom_actions_starts --
@@ -169,8 +169,8 @@ class ApplicationsController < ApplicationController
     ## nested model setup ends ##
   end
 
-  def application_params
-    params.require(:application).permit(
+  def project_params
+    params.require(:project).permit(
       :name,
       :sidekiq_status,
       :watchdog_token,

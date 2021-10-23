@@ -1,10 +1,9 @@
 ##
 # Workers
 class Worker < ApplicationRecord
-  acts_as_paranoid
   stampable optional: true
 
-  belongs_to :application
+  belongs_to :project
   # -- Scope methods start --
   scope :query,
         lambda { |query|

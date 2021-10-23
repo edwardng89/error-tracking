@@ -1,46 +1,46 @@
-<tr  
+<tr
     >
   <!-- table columns here  -->
     <td class="text-left">
-              <%= application.name %>
+              <%= project.name %>
 
     </td>
     <td class="text-left">
-              <%= application.sidekiq_status.respond_to?(:text) ? 
-                              application.sidekiq_status.text : application.sidekiq_status.to_s %>
+              <%= project.sidekiq_status.respond_to?(:text) ?
+                              project.sidekiq_status.text : project.sidekiq_status.to_s %>
 
     </td>
 
 
-  <% if can?(:update, application) %>
+  <% if can?(:update, project) %>
     <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
     <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
-    <% form_path = edit_polymorphic_path([application]) %>
-  <% elsif can?(:read, application)  %>
+    <% form_path = edit_polymorphic_path([project]) %>
+  <% elsif can?(:read, project)  %>
     <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
     <% full_icon = '
       <span class="fa-stack fa-lg">
         <i class="fa fa-search fa-stack-1x"></i>
       </span>' %>
-    <% form_path = polymorphic_path([application]) %>
+    <% form_path = polymorphic_path([project]) %>
   <% end %>
   <td class="minimal">
-    
-    <%= link_to(full_icon.html_safe, form_path, title: 'Show application', class: 'index-link') %>
-    
 
-    
-      
-      <% if can?(:update, application) %>
-          <%= link_to icon.html_safe, '#', title: 'Edit application',
+    <%= link_to(full_icon.html_safe, form_path, title: 'Show project', class: 'index-link') %>
+
+
+
+
+      <% if can?(:update, project) %>
+          <%= link_to icon.html_safe, '#', title: 'Edit project',
             class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name } %>
       <% end %>
-      
-    
+
+
   </td>
   <!-- action buttons start -->
   <!-- action buttons end -->
-  
+
 
 </tr>
 

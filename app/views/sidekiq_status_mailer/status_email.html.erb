@@ -1,0 +1,53 @@
+<style>
+  body {
+    font-family: "Courier New", Courier, monospace;
+  }
+
+  td, th {
+    border-bottom: 1px solid #ddd;
+    padding: 5px 10px;
+    text-align: left;
+  }
+
+  tr.status-ok {
+    background: palegreen;
+  }
+
+  tr.status-notok {
+    background: palevioletred;
+  }
+
+  div.project {
+    margin-bottom: 100px;
+  }
+</style>
+
+<% Project.all.each do |p| %>
+  <div class="project">
+    <p><b><%= p.name %></b> [Status as at <%= DateTime.now %> - <%= p.sidekiq_status.text %>]</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Worker Name</th>
+          <th>Arguments</th>
+          <th>Last Run</th>
+          <th>Next Run</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% p.workers.each do |w| %>
+          <tr class="status-<%= w.decorate.status.delete(' ').downcase %>">
+            <td><%= w.name %></td>
+            <td><%= w.arguments %></td>
+            <td><%= w.last_run %></td>
+            <td><%= w.next_run %></td>
+            <td><%= w.status %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

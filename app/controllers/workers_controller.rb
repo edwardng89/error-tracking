@@ -4,8 +4,8 @@ class WorkersController < ApplicationController
   decorates_assigned :workers, :worker
 
   has_scope :reverse_order, type: :boolean
-  load_and_authorize_resource :application
-  load_and_authorize_resource through: %i[application], shallow: true
+  load_and_authorize_resource :project
+  load_and_authorize_resource through: %i[project], shallow: true
 
   respond_to :html
   has_scope :query
@@ -15,7 +15,7 @@ class WorkersController < ApplicationController
     @title = 'Workers'
 
     @workers = apply_scopes(@workers)
-    @title = 'Workers' if @application
+    @title = 'Workers' if @project
     respond_with(@workers) do |format|
       format.html do
         @workers = @workers.page(params[:page]).per(@default_limit)
@@ -167,7 +167,7 @@ class WorkersController < ApplicationController
       @pdf_button || @copy_button || @csv_button || @xls_button || @print_button
 
     ## nested model setup starts ##
-    if @application
+    if @project
       @allow_create = false
       @row_limit = 25
       @allow_filter = false
