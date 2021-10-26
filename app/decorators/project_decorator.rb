@@ -22,4 +22,15 @@ class ProjectDecorator < ApplicationDecorator
     }
   end
 
+  ##
+  # Checks the status of the projects vs sidekiq git hash, sidekiq status, and worker statuses to
+  # return a consolidated status.
+  # @return [String]
+  def status
+    git_ok = application_hash == sidekiq_hash
+    sidekiq_ok = sidekiq_status == 'started'
+    workers_ok = workers.pluck(:status).uniq[0] == 'OK'
+
+    git_ok && sidekiq_ok && workers_ok ? 'ALL OK' : 'FAILING'
+  end
 end

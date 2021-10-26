@@ -100,6 +100,8 @@ ActiveRecord::Schema.define(version: 2021_10_29_011054) do
     t.datetime "updated_at", null: false
     t.string "status_url"
     t.boolean "active"
+    t.string "application_hash"
+    t.string "sidekiq_hash"
   end
 
   create_table "settings", force: :cascade do |t|

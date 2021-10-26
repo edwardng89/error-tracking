@@ -45,7 +45,8 @@ OR projects.watchdog_token ILIKE :query',
 
     json = JSON.parse(http.body_str)
 
-    update!(sidekiq_status: json['sidekiq_status'].downcase)
+    update!(application_hash: json['application_hash'], sidekiq_hash: json['sidekiq_hash'],
+      sidekiq_status: json['sidekiq_status'].downcase)
 
     workers.destroy_all
     json['worker_status'].each do |w|

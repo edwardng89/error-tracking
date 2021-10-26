@@ -24,7 +24,12 @@
 
 <% Project.all.each do |p| %>
   <div class="project">
-    <p><b><%= p.name %></b> [Status as at <%= DateTime.now %> - <%= p.sidekiq_status.text %>]</p>
+    <p>
+      <b><%= p.name %></b> [Status as at <%= DateTime.now %> - <%= p.sidekiq_status.text %>]<br>
+      Application Git: <%= p.application_hash %><br>
+      Sidekiq Git: <%= p.sidekiq_hash %><br>
+      Project Status: <%= p.decorate.status %>
+    </p>
 
     <table>
       <thead>
