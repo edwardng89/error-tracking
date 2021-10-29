@@ -3,3 +3,8 @@ communication_record:
   class: CommunicationRecordWorker
   queue: default
   description: 'Check mailer pool to update received at on sent emails'
+watchdog:
+  cron: "0 0 9 * * *"
+  class: WatchdogWorker
+  queue: default
+  description: 'Run every day at 9 am in the morning'
