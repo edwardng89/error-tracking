@@ -41,6 +41,7 @@ OR projects.watchdog_token ILIKE :query',
   def retrieve_sidekiq_worker_status
     http = Curl.get(status_url) do |http|
       http.headers['Authorization'] = "Token #{watchdog_token}"
+      http.ssl_verify_peer = false
     end
 
     json = JSON.parse(http.body_str)
