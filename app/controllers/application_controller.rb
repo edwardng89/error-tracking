@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
 
   before_action { @quick_edit = true }
 
-  before_action { @presigner = Aws::S3::Presigner.new }
+  # before_action { @presigner = Aws::S3::Presigner.new }
 
   before_action do
     Rack::MiniProfiler.authorize_request if current_user && can?(:manage, :all)
@@ -135,10 +135,10 @@ class ApplicationController < ActionController::Base
   end
 
   def s3_url(key)
-    @presigner.presigned_url(
-      :get_object,
-      bucket: ENV['S3_BUCKET'], key: key, expires_in: 60.minute.to_i
-    ).to_s
+    # @presigner.presigned_url(
+    #   :get_object,
+    #   bucket: ENV['S3_BUCKET'], key: key, expires_in: 60.minute.to_i
+    # ).to_s
   end
 
   protected
