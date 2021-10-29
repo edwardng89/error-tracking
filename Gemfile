@@ -164,3 +164,4 @@ gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
 
 gem 'curb'
+gem 'mimemagic', '= 0.4.3'
