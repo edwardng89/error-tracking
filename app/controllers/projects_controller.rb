@@ -174,6 +174,8 @@ class ProjectsController < ApplicationController
       :name,
       :sidekiq_status,
       :watchdog_token,
+      :status_url,
+      :active,
       { worker_ids: [] }
     )
   end
