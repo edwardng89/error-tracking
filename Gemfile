@@ -37,7 +37,7 @@ gem 'phonelib'
 gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
 gem 'spinjs-rails' #TODO change to CDN
 gem 'momentjs-rails' #TODO change to CDN
-gem 'crummy', github: 'blaknite/crummy', branch: 'master'
+gem 'crummy'
 
 ##
 # allows for better handling of messages in validations

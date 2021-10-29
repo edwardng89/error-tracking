@@ -1,11 +1,4 @@
 GIT
-  remote: https://github.com/blaknite/crummy.git
-  revision: 2d245c55a12392047ab3d580b37011d674a2a49d
-  branch: master
-  specs:
-    crummy (2.1.4)
-
-GIT
   remote: https://github.com/lowjoel/activerecord-userstamp.git
   revision: 752f1e30ed8a2f0b09408bcdfa2c2dad1e5523c4
   branch: master
@@ -205,6 +198,7 @@ GEM
     concurrent-ruby (1.1.8)
     connection_pool (2.2.5)
     crass (1.0.6)
+    crummy (1.8.0)
     css-rewrite (2.0.0)
       crass
       railties (>= 4.0)
@@ -574,7 +568,7 @@ DEPENDENCIES
   client_side_validations
   client_side_validations-simple_form
   coffee-rails (~> 4.2)
-  crummy!
+  crummy
   curb
   database_cleaner
   deface
@@ -637,4 +631,4 @@ RUBY VERSION
    ruby 2.6.5p114
 
 BUNDLED WITH
-   2.1.4
+   2.2.26
