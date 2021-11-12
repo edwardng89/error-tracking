@@ -42,6 +42,7 @@ OR projects.watchdog_token ILIKE :query',
     http = Curl.get(status_url) do |http|
       http.headers['Authorization'] = "Token #{watchdog_token}"
       http.ssl_verify_host = false
+      http.ssl_verify_peer = false
     end
 
     json = JSON.parse(http.body_str)
