@@ -1,5 +1,0 @@
-communication_record:
-  every: '15m'
-  class: CommunicationRecordWorker
-  queue: default
-  description: 'Check mailer pool to update received at on sent emails'
