@@ -1,1 +1,2 @@
-module PlaceholdersHelper; end
+module PlaceholdersHelper
+end

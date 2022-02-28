@@ -30,6 +30,6 @@ class UserMailer < ApplicationMailer
       sender = @template.from_email.presence || Setting.first.sender_address # Need to test this case
       mail(@user, to: @user.email, from: sender,
         subject: subject.render('user' => @user),
-        template_path: 'user_mailer', template_name: 'common', trigger: trigger)
+        template_path: 'user_mailer', template_name: 'common', trigger: trigger, reply_to: sender)
     end
 end

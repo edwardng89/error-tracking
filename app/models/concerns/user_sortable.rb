@@ -47,9 +47,8 @@ module UserSortable
               "Don't know how to use #{scope_body.class} as a scope_body"
       end
 
-      if options[:default] || self.default_sort_option.nil?
-        self.default_sort_option = name.to_s
-      end
+      self.default_sort_option = name.to_s if options[:default] ||
+        self.default_sort_option.nil?
 
       # Use merge, instead of #[]=, so we do the right thing if we're in
       # a subclass; we mustn't trample our parent's sort_scopes.
@@ -72,9 +71,8 @@ module UserSortable
         if result = instance_exec(&s)
           result.extend(RelationExt) unless RelationExt === result
           result.last_user_sort_key = name
-          if result.respond_to?(:reverse_order_value)
-            result.last_user_direction = result.reverse_order_value
-          end
+          result.last_user_direction = result.reverse_order_value if result
+            .respond_to?(:reverse_order_value)
         end
         result
       else

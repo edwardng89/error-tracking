@@ -14,7 +14,7 @@ CarrierWave.configure do |config|
     }
     config.fog_directory = ENV['S3_BUCKET']
     config.storage = :fog
-    config.fog_public = true # Allow Public access for emails and Landing page etc.
+    config.fog_public = false
   else
     config.storage = :file
     config.root = "#{Rails.root}/public"

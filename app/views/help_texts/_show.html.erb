@@ -9,3 +9,6 @@
     <%= back_button %>
   <% end %>
 <% end %>
+              <% if @help_text.persisted? %>
+                <%= render partial: 'nested_list' %>
+              <% end %>

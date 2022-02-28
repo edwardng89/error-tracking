@@ -9,7 +9,7 @@ class HelpTextsController < ApplicationController
 
   decorates_assigned :help_texts, :help_text
 
-  before_action { add_crumb 'Help Index', help_texts_path }
+  before_action { add_breadcrumb 'Help Index', help_texts_path }
 
   def index
     @help_texts = apply_scopes(@help_texts)
@@ -19,7 +19,8 @@ class HelpTextsController < ApplicationController
   def show
     unless @help_text.active
       redirect_to help_texts_path(
-                    token_to_add: @help_text.token, context: params[:context]
+                    token_to_add: @help_text.token,
+                    context: params[:context]
                   )
       return
     end
@@ -107,7 +108,8 @@ class HelpTextsController < ApplicationController
     else
       flash.now[:error] = 'Help does not yet exist in this context.'
       redirect_to help_texts_path(
-                    token_to_add: params[:id], context: params[:context]
+                    token_to_add: params[:id],
+                    context: params[:context]
                   )
     end
   end
@@ -115,13 +117,8 @@ class HelpTextsController < ApplicationController
   private
 
   def help_text_params
-    params.require(:help_text).permit(
-      :name,
-      :token,
-      :permission,
-      :content,
-      :active,
-      :parent_id
-    )
+    params
+      .require(:help_text)
+      .permit(:name, :token, :permission, :content, :active, :parent_id)
   end
 end

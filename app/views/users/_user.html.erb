@@ -1,13 +1,33 @@
 <tr  
-    >
+    
+
+    
+>
   <!-- table columns here  -->
+    <td class="text-left  ">
+              <%= user.first_name %>
+
+    </td>
+    <td class="text-left  ">
+              <%= user.last_name %>
+
+    </td>
+    <td class="text-left  ">
+              <%= user.email %>
+
+    </td>
+    <td class="text-left  ">
+              <%= user.role.respond_to?(:text) ? 
+            user.role.text : user.role.to_s %>
+
+    </td>
 
 
-  <% if can?(:update, user) %>
+  <% if can?(:update,  (user.respond_to?(:object) ? user.object : user) ) %>
     <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
     <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
     <% form_path = edit_polymorphic_path([user]) %>
-  <% elsif can?(:read, user)  %>
+  <% elsif can?(:read,  (user.respond_to?(:object) ? user.object : user) )  %>
     <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
     <% full_icon = '
       <span class="fa-stack fa-lg">
@@ -22,7 +42,7 @@
 
     
       
-      <% if can?(:update, user) %>
+      <% if can?(:update, (user.respond_to?(:object) ? user.object : user) ) %>
           <%= link_to icon.html_safe, '#', title: 'Edit user',
             class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name } %>
       <% end %>
@@ -34,5 +54,7 @@
   
 
 </tr>
+
+
 
 

@@ -11,10 +11,10 @@
  * Commented css used by commented inspinia JS. put some of these back if the JS is required
  * require bootstrap-datetimepicker
  *= require_self
- // <!-- Custom css references start -->
- // <!-- Custom css references end -->
  *= require tree
  *= require table_styling
- *= require mvi_kaminari_ext
  *= require mvi-theme
+ *= require_tree ./mvi/
+ // <!-- Custom css references start -->
+ // <!-- Custom css references end -->
  */

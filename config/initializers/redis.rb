@@ -1,1 +1,1 @@
-$redis = Redis::Namespace.new('Watchdog_store', redis: Redis.new)
+$redis = Redis::Namespace.new('watchdog_store', redis: Redis.new)

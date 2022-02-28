@@ -1,7 +1,6 @@
 ##
 # Custom Mailer to override Devise and use our Dynamic Email Templates and liquid tokens
 class CustomDeviseMailer < Devise::Mailer
-  layout :choose_layout # should come from ApplicationMailer for consistency
 
   ##
   # Devise Confirmation Instructions Override
@@ -18,14 +17,15 @@ class CustomDeviseMailer < Devise::Mailer
       subject = Liquid::Template.parse(template_subject.gsub(//, ''))
       # Sender should be a common method elsewhere, potentially Setting should fallback to mailer default too
       sender = @template.from_email.presence || Setting.first.sender_address
-      mail(@user, to: @user.email, from: sender, subject: subject.render('user' => @user),
-           template_path: 'user_mailer', template_name: 'common')
+      mail(to: @user.email, from: sender, subject: subject.render('user' => @user),
+           template_path: 'user_mailer', template_name: 'common', reply_to: Setting.first.sender_address)
     else # Otherwise revert back to using the default Devise email
       action = :confirmation_instructions
       initialize_from_record(record)
       @email = @user
-      mail(@user, to: @user.email, from: Setting.first.sender_address, subject: subject_for(action),
-           template_path: 'devise/mailer', template_name: action)
+      # FIXME cannot override mail method & devise mailer so cannot pass object and create communication records this way
+      mail(to: @user.email, from: Setting.first.sender_address, subject: subject_for(action),
+           template_path: 'devise/mailer', template_name: action, reply_to: Setting.first.sender_address)
     end
   end
 
@@ -43,14 +43,15 @@ class CustomDeviseMailer < Devise::Mailer
       template_subject = @template.subject.presence || @template.name
       subject = Liquid::Template.parse(template_subject.gsub(//, ''))
       sender = @template.from_email.presence || Setting.first.sender_address
-      mail(@user, to: @user.email, from: sender, subject: subject.render('user' => @user),
-           template_path: 'user_mailer', template_name: 'common')
+      mail(to: @user.email, from: sender, subject: subject.render('user' => @user),
+           template_path: 'user_mailer', template_name: 'common', reply_to: Setting.first.sender_address)
     else # Otherwise revert back to using the default Devise email
       action = :reset_password_instructions
       initialize_from_record(record)
       @email = @user
-      mail(@user, to: @user.email, from: Setting.first.sender_address, subject: subject_for(action),
-           template_path: 'devise/mailer', template_name: action)
+      # FIXME cannot override mail method & devise mailer so cannot pass object and create communication records this way
+      mail(to: @user.email, from: Setting.first.sender_address, subject: subject_for(action),
+           template_path: 'devise/mailer', template_name: action, reply_to: Setting.first.sender_address)
     end
   end
 end

@@ -42,7 +42,9 @@ module LabelHelper
         object,
         class: 'btn btn-mini btn-danger',
         method: :delete,
-        data: { confirm: 'Are you sure you want to delete this record?' }
+        data: {
+          confirm: 'Are you sure you want to delete this record?'
+        }
       )
     end
   end
@@ -69,9 +71,7 @@ module LabelHelper
         :i,
         '',
         class:
-          "icon-large #{
-            value ? 'icon-ok success-icon' : 'icon-remove error-icon'
-          }"
+          "icon-large #{value ? 'icon-ok success-icon' : 'icon-remove error-icon'}"
       )
     end
   end

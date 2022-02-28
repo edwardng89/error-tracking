@@ -11,7 +11,6 @@ class SettingDecorator < ApplicationDecorator
             created: created,
       created_at: created_at,
       creator: creator,
-      deleter: deleter,
       email_footer: email_footer,
       email_header: email_header,
       email_signature: email_signature,

@@ -7,7 +7,7 @@
       <div class='input'>
         <%= label_tag 'Name', 'Name:' %>
         <div class="form-control read-only text-left">
-          <%= application.name %></div>
+          <%= project.name %></div>
       </div>
     </div>
   </div>
@@ -19,7 +19,22 @@
       <div class='input'>
         <%= label_tag 'Sidekiq Status', 'Sidekiq Status:' %>
         <div class="form-control read-only text-left">
-          <%= application.sidekiq_status %></div>
+          <%= project.sidekiq_status %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+  <div class="row mb20">
+    <div class="col-lg-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+      <div class='input'>
+        <%= label_tag 'Watchdog Token', 'Watchdog Token:' %>
+        <div class="form-control read-only text-left">
+          <%= project.watchdog_token %></div>
       </div>
     </div>
   </div>
@@ -29,9 +44,24 @@
   <div class="form-group">
     <div class="control-wrapper">
       <div class='input'>
-        <%= label_tag 'Watchdog Token', 'Watchdog Token:' %>
+        <%= label_tag 'Status Url', 'Status Url:' %>
         <div class="form-control read-only text-left">
-          <%= application.watchdog_token %></div>
+          <%= project.status_url %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+  <div class="row mb20">
+    <div class="col-lg-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+      <div class='input'>
+        <%= label_tag 'Active', 'Active:' %>
+        <div class="form-control read-only text-left">
+          <%= project.active %></div>
       </div>
     </div>
   </div>

@@ -3,10 +3,10 @@
 <!--above-placeholders-->
 <div class="ibox">
   <div class="ibox-header">
-    <div class="ibox-title" data-hook="portlet-bar-container">
+    <div class="mvi-ibox-title" data-hook="portlet-bar-container">
       <h3><%= render 'shared/title' %></h3>
     </div>
-    <div class="ibox-buttons">
+    <div class="mvi-ibox-buttons">
       
       <% if can?(:update, @user) %>
         <%= link_to 'Edit', '#',
@@ -30,3 +30,6 @@
 
 
 <!--bottom-placeholders-->
+              <% if @user.persisted? %>
+                <%= render partial: 'nested_list' %>
+              <% end %>

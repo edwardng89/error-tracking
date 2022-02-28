@@ -44,6 +44,6 @@ class ApplicationMailer < ActionMailer::Base
     super(headers, &block)
 
     communication_record.update_attributes(body: message.html_part.body.decoded) if
-      communication_record && communication_record.body.blank?
+      communication_record && communication_record.body.present?
   end
 end

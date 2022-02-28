@@ -41,3 +41,17 @@
     @include tree-colours(#F8B9B7, 5);
   }
 }
+
+.unhidden-row {
+  visibility: visible;
+  transition: 0.3s;
+  transition-timing-function: ease-in;
+  opacity: 1;
+}
+
+.hidden-row {
+  opacity: 0;
+  transition: 0.3s;
+  transition-timing-function: ease-in;
+  visibility: collapse;
+}

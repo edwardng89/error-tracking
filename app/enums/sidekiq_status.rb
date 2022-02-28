@@ -1,6 +1,7 @@
 ##
 #
-class SidekiqStatus < ClassyEnum::Base; end
+class SidekiqStatus < ClassyEnum::Base
+end
 
 ##
 #
@@ -10,6 +11,8 @@ class SidekiqStatus::Started < SidekiqStatus
   end
 end
 
+##
+#
 class SidekiqStatus::Stopped < SidekiqStatus
   def text
     'STOPPED'

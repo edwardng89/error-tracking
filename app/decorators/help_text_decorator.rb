@@ -14,7 +14,6 @@ class HelpTextDecorator < ApplicationDecorator
       created: created,
       created_at: created_at,
       creator: creator,
-      deleter: deleter,
       help_text: help_text,
       token: token,
       updated: updated,

@@ -9,9 +9,7 @@
 
           <%= simple_form_for resource, as: resource_name, url: invitation_path(resource_name), html: { method: :put } do |f| %>
             <div id="flashes" class="login-flash">
-              <% if devise_error_messages!.present? %>
-                <div class="alert alert-error"><%= devise_error_messages! %></div>
-              <% end %>
+              <%= render "devise/shared/error_messages", resource: resource %>
             </div>
             <%= f.hidden_field :invitation_token %>
 

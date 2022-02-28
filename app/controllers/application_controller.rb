@@ -4,14 +4,28 @@ class ApplicationController < ActionController::Base
 
   protect_from_forgery with: :exception, prepend: true # with: anything will do, note `prepend: true`!
   check_authorization unless: :devise_controller?
+
+  skip_authorization_check only: %i[cleanup_dropzone_upload destroy_uploads]
+
   before_action :authenticate_user!
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :create_settings
+
+  ##
+  # create_settings when none exist
+  def create_settings
+    if can?(:manage, Setting)
+      Setting.create if Setting.all.first.nil?
+    end
+  end
 
   before_action :set_help_token
 
   before_action { @quick_edit = true }
 
-  # before_action { @presigner = Aws::S3::Presigner.new }
+  before_action do
+    @presigner = Aws::S3::Presigner.new if ENV['AWS_REGION'].present?
+  end
 
   before_action do
     Rack::MiniProfiler.authorize_request if current_user && can?(:manage, :all)
@@ -43,12 +57,50 @@ class ApplicationController < ActionController::Base
       end
     else
       if path.present? && !request.xhr?
-        flash[:error] = record.errors.full_messages.join('<br />'.html_safe)
+        flash[:error] = record.errors
         redirect_to path
       else
-        render json: { 'error': record.errors.full_messages.to_sentence },
-               status: :unprocessable_entity
+        render json: { 'error': record.errors }, status: :unprocessable_entity
       end
+    end
+  end
+
+  ##
+  # Deletes dropzone uploads
+  def cleanup_dropzone_upload
+    associated_class =
+      params['attribute_param']
+        .scan(/\[(.*)\]/)
+        .flatten
+        .first
+        .gsub('_attributes', '')
+
+    records =
+      (params['class_name'].titleize.tr(' ', '').constantize)
+        .find_by(id: params['record_id'])
+        .send(associated_class)
+        .map do |a|
+          if a.file.identifier ==
+               (
+                 params['record_name'].gsub(' ', '_') &&
+                   a.created_at.to_date == Date.current
+               )
+            { id: a.id, name: a.file.identifier }
+          end
+        end
+    records = records.reject(&:nil?)
+
+    success = Attachment.find(records.last[:id]).destroy
+    render json: { success: success }
+  end
+
+  ##
+  # deletes the uploaded file though dropzone & clears the display
+  def destroy_uploads
+    @file_id = params['file_id']
+    params['record_class'].constantize.find_by(id: @file_id).destroy
+    respond_to do |format|
+      format.js { render template: '/application/destroy_uploads' }
     end
   end
 
@@ -70,38 +122,37 @@ class ApplicationController < ActionController::Base
   # Set a store for a controller action
   # @param store_name (String)
   def fetch_store(store_name, extra_ignored_params = nil)
-    action_cache = $redis.get(store_name)
-    if action_cache.present?
-      action_cache = JSON.parse($redis.get(store_name).gsub('=>', ':'))
-      params.merge!(action_cache.merge!(params.dup.to_unsafe_h))
+    if params[:commit] == 'Clear'
+      $redis.set(store_name, {}.to_json)
+    else
+      action_cache = $redis.get(store_name)
+
+      if action_cache.present?
+        action_cache = JSON.parse($redis.get(store_name).gsub('=>', ':'))
+        params.merge!(action_cache.merge!(params.dup.to_unsafe_h))
+      end
+      params[:page] = 1 if params[:page].blank?
+      ignored_params = %w[controller action sort query format page]
+      ignored_params += extra_ignored_params if extra_ignored_params.present?
+      saved_params =
+        params.dup.to_unsafe_h.delete_if { |k, v| ignored_params.include? k }
+      $redis.set(store_name, saved_params.to_json)
     end
-    params[:page] = 1 if params[:page].blank?
-    ignored_params = %w[controller action sort query format]
-    ignored_params += extra_ignored_params if extra_ignored_params.present?
-    valid_params =
-      Hash[
-        scopes_configuration.map do |n|
-          ["#{n[1][:as]}", ''] unless ignored_params.include?("#{n[1][:as]}")
-        end
-      ]
-    saved_params =
-      params.dup.to_unsafe_h.delete_if { |k, v| !valid_params.include? k }
-    $redis.set(store_name, saved_params)
   end
 
   # There is always a Home crumb
   # FIXME: Need control over this in Tempest as it may be referred to as Home or Dashboard or something else
   def set_base_crumb
-    add_crumb controller_label('dashboard'), '/admin'
+    add_breadcrumb controller_label('dashboard'), '/admin'
   end
 
   # If the controller has an index action, we can automagically generate a crumb
   def set_controller_crumb
     if controller_name != 'home' and
          respond_to?("#{controller_name}_index_path")
-      add_crumb controller_label, send("#{controller_name}_index_path")
+      add_breadcrumb controller_label, send("#{controller_name}_index_path")
     elsif controller_name != 'home' and respond_to?("#{controller_name}_path")
-      add_crumb controller_label, send("#{controller_name}_path")
+      add_breadcrumb controller_label, send("#{controller_name}_path")
     end
   end
 
@@ -116,29 +167,35 @@ class ApplicationController < ActionController::Base
 
   def crumb_for_index
     name = controller_name.humanize.titleize.pluralize
-    add_crumb "All #{name}"
+    add_breadcrumb "All #{name}"
   end
 
   def crumb_for_new
     name = controller_name.humanize.titleize.singularize
-    add_crumb "New #{name}"
+    add_breadcrumb "New #{name}"
   end
 
   def crumb_for_edit
     object = send(controller_name.singularize)
-    add_crumb "Edit #{object.name}"
+    add_breadcrumb "Edit #{object.name}"
   end
 
   def crumb_for_show
     object = send(controller_name.singularize)
-    add_crumb "#{object.name}"
+    add_breadcrumb "#{object.name}"
   end
 
+  ##
+  # method to return accessible url to private files within s3
+  # @param key[String]
+  # @return [String]
   def s3_url(key)
-    # @presigner.presigned_url(
-    #   :get_object,
-    #   bucket: ENV['S3_BUCKET'], key: key, expires_in: 60.minute.to_i
-    # ).to_s
+    @presigner.presigned_url(
+      :get_object,
+      bucket: ENV['S3_BUCKET'],
+      key: key,
+      expires_in: 60.minute.to_i
+    ).to_s
   end
 
   protected

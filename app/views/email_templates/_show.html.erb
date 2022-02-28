@@ -1,116 +1,35 @@
 <!-- screen reference start -->
 
 <!--above-placeholders-->
-<div class="row">
-  <div class="col-md-12">
-    <div class="wrapper wrapper-content">
-      <div class="ibox">
-        <div class="ibox-title">
-          <span><%= @email_template %></span>
-          <% if can?(:update, @email_template) %>
-            <%= link_to 'Edit', edit_polymorphic_path([@email_template]),
-                        class: 'btn btn-action pull-right' %>
-          <% end %>
-          <% if can?(:destroy, @email_template) %>
-            <%= link_to polymorphic_path([@email_template]), method: :delete,
-                        data: {confirm: 'Are you sure you want to remove this record?'},
-                        class: 'btn btn-with-confirm pull-right' do %>
-              Delete
-            <% end %>
-          <% end %>
-          <%= link_to polymorphic_path([:email_templates]), class: 'btn btn-close pull-right' do %>
-            Back
-          <% end %>
-
-          <button type="button" class='btn btn-close pull-right'
-                  data-toggle='modal' data-target='#individual-email'>
-            Send Individual Email…
-          </button>
-
-          <%= link_to copy_template_admin_email_template_path(@email_template), method: :post,
-                      class: 'btn btn-close pull-right' do %>
-            Copy
-          <% end %>
-        </div>
-        <div class="ibox-content">
-
-
-          <!-- fieldset code here -->
-          <div class="row">
-            <!-- fields go here -->
-
-            <div class="col-sm-6">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'Name' %>
-                  <div class="form-control read-only text-left"><%= @email_template.name %></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-sm-3">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'Token' %>
-                  <div class="form-control read-only text-left"><%= @email_template.token %></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-sm-3">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'Active' %>
-                  <div class="form-control read-only text-left">
-                    <%= @email_template.human_active %>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <!-- fields go here -->
-            <div class="col-sm-6">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'From Email' %>
-                  <div class="form-control read-only text-left">
-                    <%= @email_template.from_email %>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-sm-6">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'Subject' %>
-                  <div class="form-control read-only text-left">
-                    <%= @email_template.subject %>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm-12">
-              <div class="form-group">
-                <div class='input'>
-                  <%= label_tag 'Content', 'Content:' %>
-                  <div class="form-control read-only text-left">
-                    <%= @email_template.content&.html_safe %>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- action list start -->
-          <!-- action list end -->
-        </div>
-      </div>
+<div class="ibox">
+  <div class="ibox-header">
+    <div class="mvi-ibox-title" data-hook="portlet-bar-container">
+      <h3><%= render 'shared/title' %></h3>
+    </div>
+    <div class="mvi-ibox-buttons">
+      <% if can?(:update, @email_template) %>
+        <%= link_to edit_polymorphic_path([@email_template]),
+            class: 'btn mini btn-action pull-right' do %>
+        Edit
+      <% end %>
+      <% end %>
+      <%= link_to polymorphic_path([email_template.class.name.constantize]),
+          class: 'btn btn-close pull-right' do %>
+      Back
+      <% end %>
+    </div>
+  </div>
+  <div class="ibox-body">
+    <div class="ibox-content" data-hook="page-content-container">
+      <%= render partial: 'show_fields', locals: { email_template: email_template } %>
     </div>
   </div>
 </div>
 
+
+
+
 <!--bottom-placeholders-->
+              <% if @email_template.persisted? %>
+                <%= render partial: 'nested_list' %>
+              <% end %>

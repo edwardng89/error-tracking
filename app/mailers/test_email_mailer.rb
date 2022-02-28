@@ -14,6 +14,6 @@ class TestEmailMailer < ApplicationMailer
     subject = Liquid::Template.parse(template_subject.gsub(//, ''))
     sender = @template.from_email.presence || Setting.first.sender_address
     mail(from: sender, to: address.presence, subject: subject.render('user' => @user),
-         template_path: 'user_mailer', template_name: 'common')
+         template_path: 'user_mailer', template_name: 'common', reply_to: sender)
   end
 end

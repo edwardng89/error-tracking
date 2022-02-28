@@ -8,8 +8,6 @@ class BaseUploader < CarrierWave::Uploader::Base
     if file&.file.present?
       if file.versions.include?(:thumb)
         image = file.url(:thumb)
-      elsif :is_pdf?
-        image = file.url(:document_thumbnail)
       end
     else
       image = '#'
@@ -17,17 +15,6 @@ class BaseUploader < CarrierWave::Uploader::Base
   end
 
   private
-
-  ##
-  #
-  # To manipulate first page of pdf into png image
-  # @return File
-  def cover
-    manipulate!(format: "PNG", read: {density: 200}) do |img, index, options|
-      options = {quality: 100}
-      img if index.zero?
-    end
-  end
 
   ##
   # To check whether file is a pdf object and if object is persisted

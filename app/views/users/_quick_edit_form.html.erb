@@ -1,12 +1,11 @@
 <%= simple_form_for [@user], remote: true, authenticity_token: true, validate: true,
-                    html: { class: "form-horizontal #{ 'edit-form' if @user.persisted? }" },
-                    data: { 'table-id': '#quick-edit-user-table' } do |f| %>
+                    html: { class: "form-horizontal #{ 'edit-form' if @user.persisted? }"  }, data: { 'table-id': '#quick-edit-user-table'  } do |f| %>
   <div class="ibox float-e-margins mvi-form-content">
     <div class="ibox-header">
-      <div class="ibox-title">
+      <div class="mvi-ibox-title">
         <h3><%= render 'shared/title' %></h3>
       </div>
-      <div class="ibox-buttons">
+      <div class="mvi-ibox-buttons">
         <%= link_to '#', class: 'btn btn-sm btn-close pull-right', data: { dismiss: 'modal' } do %>
           Close
         <% end %>
@@ -14,10 +13,12 @@
           Save
         <% end %>
         <% unless @user.new_record? %>
-          <%= link_to polymorphic_path([@user]), method: 'delete',
-              class: 'btn btn-delete modal-delete', remote: true,
-                data: { confirm: 'Are you sure you want to remove this record?', dismiss: 'modal' } do %>
-          Delete
+          <% if can?(:destroy, @user) %>
+            <%= link_to polymorphic_path([@user]), method: 'delete',
+                class: 'btn btn-delete modal-delete', remote: true,
+                  data: { confirm: 'Are you sure you want to remove this record?', dismiss: 'modal' } do %>
+              Delete
+            <% end %>
           <% end %>
         <% end %>
       </div>

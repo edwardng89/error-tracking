@@ -81,12 +81,6 @@ module ApplicationHelper
     end
   end
 
-  ##
-  # Set pagination styling using mvi kaminari extention gem
-  def paginate(objects, options = {})
-    super(objects, options.merge!(views_prefix: 'mvi_kaminari_ext'))
-  end
-
   def merge_html_classes(value1, value2)
     [value1, value2].flatten.compact
   end
@@ -171,24 +165,62 @@ module ApplicationHelper
   # returns file name with fontawesome icon based on the file type
   # @params [File Object]
   # @returns [String]
-  def file_icon(file)
+  def file_icon(file, display_name = true, uploader_column = 'file')
     if file.try(:file).present?
-      extension = file.file.file.extension
-      file_name = file.file.path.split('/').last
+      extension = file.send(uploader_column).extension
+      file_name = file.send(uploader_column).path.split('/').last
 
       icon =
         case extension
         when 'pdf'
-          'fa-file-pdf-o'
+          'fa-file-pdf'
         when 'jpg', 'png', 'svg'
-          'fa-file-image-o'
+          'fa-file-image'
         when 'txt'
           'fa-file-text'
+        when 'doc', 'docx'
+          'fa-file-word'
+        when 'xls', 'xlsx'
+          'fa-file-excel'
+        when 'csv'
+          'fa-file-csv'
         else
           'fa-file'
         end
-      "<i class='fa #{icon}' aria-hidden='true'></i> #{file_name}"
+
+      url =
+        if file.send(uploader_column).respond_to?(:url)
+          file.send(uploader_column).url
+        else
+          file.url
+        end
+
+      "<a target='_blank' href='#{url}'><i class='fa #{icon}' aria-hidden='true' title='#{file_name}'></i> #{
+        file_name if display_name
+      }</a>"
     end
+  end
+
+  def collection_display(collection, uploader_column)
+    display =
+      collection.map do |a|
+        if a.send(uploader_column).present?
+          if a.send(uploader_column).file.content_type.to_s.include?('image')
+            link_to(
+              image_tag(
+                a.send(uploader_column).thumb.url,
+                title: a.send(uploader_column).identifier
+              ),
+              a.send(uploader_column).url,
+              target: '_blank'
+            )
+          else
+            file_icon(a.send(uploader_column), false)
+          end
+        end
+      end
+
+    "<span class='collection-preview'>#{display.join(' ')}</span>"
   end
 
   ##
@@ -252,14 +284,12 @@ module ApplicationHelper
           change.first.gsub('_cents', '').titleize
         }</b> was changed from <i>#{
           format_detail_value(change.last['old'], change.first)
-        }</i> to <i>#{
-          format_detail_value(change.last['new'], change.first)
-        }</i><br/>"
+        }</i> to <i>#{format_detail_value(change.last['new'], change.first)}</i><br/>"
       end
     else
-      "<b>#{change.first.gsub('_cents', '').titleize}</b> was set to <i>#{
-        format_detail_value(change.last['new'], change.first)
-      }</i><br/>"
+      "<b>#{
+        change.first.gsub('_cents', '').titleize
+      }</b> was set to <i>#{format_detail_value(change.last['new'], change.first)}</i><br/>"
     end
   end
 
@@ -305,7 +335,11 @@ module ApplicationHelper
   # @param value_method (String)
   # @return (Array[])
   def select_list(
-    list, current_selection, type, text_method = 'to_s', value_method = 'id'
+    list,
+    current_selection,
+    type,
+    text_method = 'to_s',
+    value_method = 'id'
   )
     if type == 'enum'
       select = list.map { |x| [x.text, x.to_s] }
@@ -376,7 +410,10 @@ module ApplicationHelper
   # @param allow_nil (Boolean)
   # @return String
   def inline_select_options(
-    object, type, text_method = 'to_s', allow_nil = false
+    object,
+    type,
+    text_method = 'to_s',
+    allow_nil = false
   )
     if type == 'enum'
       text = object.map { |x| { x.to_s => x.text } }
@@ -385,7 +422,7 @@ module ApplicationHelper
     elsif type == 'references'
       text = object.map { |x| { x.id => x.send(text_method).to_s } }
     end
-    text.unshift({ nil => 'Empty' }) if allow_nil
+    text.unshift({ '' => 'Empty' }) if allow_nil
     text.to_s.gsub('=>', ':')
   end
 
@@ -420,6 +457,20 @@ module ApplicationHelper
       end
     end
     grouped_options
+  end
+
+  ##
+  # Returns if the passed file is an image based on it's extension
+  # @param file[Object]
+  # @param uploader_column[String]
+  # @return [Boolean]
+  def is_image?(file, uploader_column = 'file')
+    if file.try(:file).present?
+      extension = file.send(uploader_column).extension
+      return true if %w[img image png jpg jpeg gif svg].include?(extension)
+    else
+      false
+    end
   end
 
   ##

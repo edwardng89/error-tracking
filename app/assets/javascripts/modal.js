@@ -20,7 +20,7 @@ var Modal = {
         Modal.errorShow =  true;
         Modal.showError(obj['error'])
       }
-      $(form).find('.ibox-title').css('background-color', 'red');
+      $(form).find('.mvi-ibox-title').css('background-color', 'red');
     } else {
       $('#myModal').modal('hide');
       if ($(document).find('.ignore_refresh').length == 0) {
@@ -49,7 +49,7 @@ var Modal = {
         response = true;
         Modal.showError(obj['error'])
       }
-      $(form).find('.ibox-title').css('background-color', 'red');
+      $(form).find('.mvi-ibox-title').css('background-color', 'red');
     } else {
       $('#myModal').modal('hide');
       if ($(form).hasClass('edit-form') && $(table).length > 0 && !$(form).hasClass('modal-reload')) {
@@ -86,7 +86,7 @@ $(document).on('click', 'a.modal-submit, a.modal-delete', function (e) {
     error:function(event, data, xhr){
       // forces the validation errors to show up as expected
       currentForm.trigger('submit.rails');
-      currentForm.find('.ibox-title').css('background-color', 'red');
+      currentForm.find('.mvi-ibox-title').css('background-color', 'red');
       try {
         var responseText = jQuery.parseJSON(JSON.stringify(data.responseText));
         if (responseText[0] == 'error' ) {
@@ -98,13 +98,14 @@ $(document).on('click', 'a.modal-submit, a.modal-delete', function (e) {
       if ((obj !== null && obj !== undefined)) {
         Modal.showError(obj['error']);
       } else {
-        $('.modal-content').html(data.responseText);
+        $('.modal-content').html(event.responseText);
       }
     }
   });
 });
 
 $(document).on('click', '.modal-edit', function() {
+  $('.modal-editing').removeClass('modal-editing');
   $(this).addClass('modal-editing');
   $(this).closest('tr').addClass('modal-row-editing');
 });

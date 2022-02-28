@@ -14,7 +14,6 @@ class EmailTemplateDecorator < ApplicationDecorator
       created: created,
       created_at: created_at,
       creator: creator,
-      deleter: deleter,
       description: description,
       from_email: from_email,
       name: name,

@@ -1,5 +1,6 @@
 // Based on https://css-tricks.com/password-strength-meter/
-$(document).on('ready ajaxSuccess', function() {
+function passwordHandling() {
+
   var strength = {
     0: "Worst",
     1: "Bad",
@@ -30,12 +31,15 @@ $(document).on('ready ajaxSuccess', function() {
     // Update the text indicator
     if (val !== "") {
       var suggestions = result.feedback.suggestions.length > 0 ?
-          result.feedback.suggestions :
-          (score < 4 ? 'Add one or more random characters to make it strong' : '');
+        result.feedback.suggestions :
+        (score < 4 ? 'Add one or more random characters to make it strong' : '');
       text.html("Strength: " + "<strong>" + strength[score] + " (" + score + ")" +
-          " </strong>" + " " + suggestions + "</span>");
+        " </strong>" + " " + suggestions + "</span>");
     } else {
       text.html("");
     }
   });
-});
+}
+
+$(document).ready(passwordHandling);
+$(document).ajaxComplete(passwordHandling);

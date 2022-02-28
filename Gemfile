@@ -4,15 +4,11 @@ gem 'htmlbeautifier'
 # Ruby code formatter (*.rb)
 gem 'prettier'
 gem 'sidekiq-scheduler'
-gem 'ckeditor', '~> 4.2.0'
-gem 'carrierwave'
-gem 'fog-aws'
-gem 'mini_magick'
 gem 'dropzonejs-rails'
 gem 'carrierwave'
 gem 'fog-aws'
 gem 'mini_magick'
-gem 'mosaico', '~> 1.0', github: 'vidishaweddy/mosaico-rails', branch: 'master'
+gem 'mosaico', github: 'mindvision/mosaico-rails', branch: 'master'
 gem 'devise'
 gem 'devise_invitable'
 gem 'devise_zxcvbn'
@@ -26,9 +22,9 @@ gem 'simple_form'
 gem 'nested_form'
 gem 'has_scope'
 gem 'faker'
-gem 'activerecord-userstamp', github: 'lowjoel/activerecord-userstamp', branch: 'master'
-gem 'paranoia', '~> 2.2'
-gem 'sidekiq', '< 6.0'
+gem 'userstamper', github: 'mindvision/userstamper'
+gem 'paranoia'
+gem 'sidekiq'
 gem 'jquery-turbolinks'
 gem 'draper'
 gem 'rails_sortable' #TODO situational
@@ -37,23 +33,15 @@ gem 'phonelib'
 gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
 gem 'spinjs-rails' #TODO change to CDN
 gem 'momentjs-rails' #TODO change to CDN
-gem 'crummy'
+gem 'country_select'
 
-##
-# allows for better handling of messages in validations
-gem 'dynamic_form'
+# used for breadcrumbs in replacement of crummy
+gem "breadcrumbs_on_rails"
 
 # Excel
 gem 'axlsx', github: 'randym/axlsx', branch: 'master'
 
-##
-# pagination & styling
-# Kaminari needs to be on this specific version as the new version ignores custom SQL fetch with grouping
-# The result is Kaminari tries to compile the custom fetch and an error shows up
-# due to missing id during grouping on main object
-# EXAMPLE: id must appear in the GROUP BY clause or be used in an aggregate function on list with sub total
-gem 'kaminari', '~> 1.1.0'
-gem 'mvi_kaminari_ext', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_kaminari_extentions', branch: 'rails5'
+gem 'kaminari'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -62,11 +50,14 @@ end
 
 group :development do
   gem "letter_opener"
-  gem 'xray-rails'
+  gem "xray-rails", git: "https://github.com/brentd/xray-rails.git", branch: "bugs/ruby-3.0.0"
 end
 
+gem 'rack-mini-profiler', '~> 2.0'
+
 group :production, :preview do
-  gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-5'
+  gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
+
 
   # Graylog for production server logs
   gem 'gelf'
@@ -84,11 +75,6 @@ gem 'human_attributes', git: 'https://github.com/mindvision/human_attributes.git
 gem 'bootstrap-editable-rails'
 
 ##
-# For memory profiling on html page
-# FIXME: Set to version 1.1.x as the 2.0 causing stack level too deep on HTTP Request
-gem 'rack-mini-profiler', '~> 1.1.0'
-
-##
 # For snippet overriding
 gem 'deface'
 
@@ -98,20 +84,26 @@ gem 'redis'
 gem 'redis-namespace'
 
 # Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.2'
+gem 'coffee-rails'
 
 # Used for accessing private S3 buckets
 gem 'aws-sdk-s3'
+
+# Restrict Sprockets version until ready to change over to webpacker for rails 6
+gem 'sprockets', '< 4'
+
+# For emails tokens used within the letter templates
+gem 'liquid'
 gem 'client_side_validations-simple_form'
 # To read config/application.yml for environment variables
 gem 'figaro'
 gem 'client_side_validations'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '2.6.5'
+ruby '3.0.1'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 5.2.4', '>= 5.2.4.4'
+gem 'rails', '~> 6'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
 # Use Puma as the app server
@@ -123,8 +115,6 @@ gem 'uglifier', '>= 1.3.0'
 # See https://github.com/rails/execjs#readme for more supported runtimes
 # gem 'mini_racer', platforms: :ruby
 
-# Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.2'
 # Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
 gem 'turbolinks', '~> 5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
@@ -164,4 +154,3 @@ gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
 
 gem 'curb'
-gem 'mimemagic', '= 0.4.3'

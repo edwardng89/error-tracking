@@ -1,80 +1,52 @@
-<div class="content-wrapper">
-  <div class="site-header">
-    <div class="site-header-inner navbar">
-      <div class="header-left">
-        <div class="header-left-inner">
-          <div class="logo">
-            <%= link_to '', root_path, class: 'menu-logo' %>
-          </div>
-        </div>
-        <div class="top-navbar">
-          <ul class="top-nav">
-            <% if can?(:read, Project)  %>
-  <li class="<%= is_active_controller('Application') %>">
+<ul id="gn-menu" class="gn-menu-main">
+  <li class="gn-trigger">
+    <a class="gn-icon gn-icon-menu"><span>Menu</span></a>
+    <nav class="gn-menu-wrapper">
+      <div class="gn-scroller">
+        <ul class="gn-menu">
+          <% if can?(:read, Project)  %>
+  <li class="menu-option <%= is_active_controller('Project') %>">
     <%= link_to projects_path do %>
-      Project
-    <% end %>
-  </li>
-<% end %>
-<% if can?(:read, CommunicationRecord)  %>
-  <li class="<%= is_active_controller('Communication Record') %>">
-    <%= link_to communication_records_path do %>
-      Communication Record
-    <% end %>
-  </li>
-<% end %>
-<% if can?(:read, EmailTemplate)  %>
-  <li class="<%= is_active_controller('Email Template') %>">
-    <%= link_to email_templates_path do %>
-      Email Template
-    <% end %>
-  </li>
-<% end %>
-<% if can?(:read, HelpText)  %>
-  <li class="<%= is_active_controller('Help Text') %>">
-    <%= link_to help_texts_path do %>
-      Help Text
-    <% end %>
-  </li>
-<% end %>
-<% if can?(:read, Setting)  %>
-  <li class="<%= is_active_controller('Setting') %>">
-    <%= link_to settings_path do %>
-      Setting
+      <i class="fa fa-fw fa-sitemap"></i>
+ Project
     <% end %>
   </li>
 <% end %>
 <% if can?(:read, User)  %>
-  <li class="<%= is_active_controller('User') %>">
+  <li class="menu-option <%= is_active_controller('User') %>">
     <%= link_to users_path do %>
-      User
-    <% end %>
-  </li>
-<% end %>
-<% if can?(:read, Worker)  %>
-  <li class="<%= is_active_controller('Worker') %>">
-    <%= link_to workers_path do %>
-      Worker
+      <i class="fa fa-fw fa-user"></i>
+ User
     <% end %>
   </li>
 <% end %>
 <!-- nav menu here -->
-          </ul>
-        </div>
+        </ul>
       </div>
+    </nav>
+  </li>
 
-      <div class="header-right">
-
-        <%= link_to destroy_user_session_path, class: 'user-name', method: :delete do %>
-        [<%= current_user.to_s %>] Log Out
-        <% end %>
-
-        <%= link_to '#', class: 'help-menu-link icon-help', title: 'Help' do %>
-          <i class="fas fa-question-circle"></i>
-        <% end %>
-
-
-      </div>
+  <li class='header-logo-container'>
+    <div class='header-logo'>
+      <%= link_to '', root_path, class: 'menu-logo' %>
     </div>
-  </div>
-</div>
+  </li>
+
+  <!--  optional top menu items-->
+  <!--    <li>-->
+  <!--      <a href="#"><span>Test 2</span></a>-->
+  <!--    </li>-->
+
+  <li>
+    
+    <%= link_to destroy_user_session_path, class: 'codrops-icon codrops-icon-drop', method: :delete do %>
+    [<%= current_user.to_s %>] Log Out
+    <% end %>
+    
+    <%= link_to '#', class: 'help-menu-link icon-help', title: 'Help' do %>
+      <i class="fas fa-question-circle"></i>
+    <% end %>
+    
+    
+  </li>
+</ul>

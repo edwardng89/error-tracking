@@ -28,7 +28,9 @@ module Mosaico
     def store(source, as:)
       if ENV['S3_BUCKET'].present?
         @directory.files.create(
-          key: "uploads/mosaico/#{as}", body: File.open(source), public: true
+          key: "uploads/mosaico/#{as}",
+          body: File.open(source),
+          public: true
         )
       else
         FileUtils.mkdir_p(@base_path)

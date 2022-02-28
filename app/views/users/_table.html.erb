@@ -1,32 +1,32 @@
 <% if @main_list_screen %>
   <!-- screen reference start -->
 <% end %>
-<div class="page-content">
+<div class="page-content <%= "#{controller.controller_name}_#{controller.action_name}" %>">
   <!-- content box -->
   <div class="ibox">
     <div class="ibox-header">
-      <div class="ibox-title">
+      <div class="mvi-ibox-title">
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
-      <div class="ibox-buttons">
-        
+      <div class="mvi-ibox-buttons">
+
         <div class="ibox-tools">
           
             <% if can?(:create, User) && @allow_create %>
               
               
-              <%= link_to '#', class: 'btn btn-add-new
+              <%= link_to '#', class: 'btn btn-new
             modal-btn',
                           data: {
                             'form-url' => new_polymorphic_path([:user]),
                             
                    } do %>
-          + Add New
+           Add New
           <% end %>
           
           <% end %>
         </div>
-        
+
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
                      locals: { path: users_path, table_name: 'users',
@@ -54,6 +54,10 @@
           <thead>
           <tr>
             <!-- table headings here -->
+              <th class="text-left  ">First Name</th>
+              <th class="text-left  ">Last Name</th>
+              <th class="text-left  ">Email</th>
+              <th class="text-left  ">Role</th>
             
               <% if can?(:read, User) %>
                 <th class="minimal"></th>
@@ -66,7 +70,7 @@
               
               
               
-              <%= render @users %> 
+              <%= render users %> 
               
               <!-- total row start -->
               <!-- total row end -->
