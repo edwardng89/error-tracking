@@ -8,11 +8,13 @@ class WorkerDecorator < ApplicationDecorator
   def as_xls
     {
       # Columns Start
-            application: application,
+            project: project,
+      projects: projects,
       arguments: arguments,
       created: created,
       created_at: created_at,
       creator: creator,
+      deleter: deleter,
       last_run: last_run,
       name: name,
       next_run: next_run,
@@ -24,4 +26,10 @@ class WorkerDecorator < ApplicationDecorator
     }
   end
 
+  ##
+  # Returns the worker status to aid in CSS class styling.
+  # If the parent project sidekiq is "stopped" then defaults to 'notok'
+  def status
+    project.sidekiq_status == 'stopped' ? 'notok' : object.status
+  end
 end
