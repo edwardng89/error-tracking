@@ -21,6 +21,16 @@ Bundler.require(*Rails.groups)
 
 module Watchdog
   class Application < Rails::Application
+config.autoload_paths += %W(#{config.root}/config/routes)
+
+         ##
+         # Make sure classy_enum enums get loaded
+         config.autoload_paths += %W(#{config.root}/app/enums)
+
+         ##
+         # Set timezone for project
+         config.time_zone = 'Adelaide'
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 6.1
 

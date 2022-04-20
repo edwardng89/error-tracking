@@ -1,0 +1,86 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  <div class="row mb20">
+    <!-- fields go here -->
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :first_name, label: '<span></span> First Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :last_name, label: '<span></span> Last Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :email, label: '<span></span> Email'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :password, label: '<span></span> Password'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group selectdiv">
+            <div class="control-wrapper">
+              <%= f.input :role,
+                  as: :select, collection: select_list(Role.all,
+                                         f.object.role, 'enum'), label: '<span></span> Role'.html_safe,
+                  input_html: { class: ' select2 form-control' } %>
+            </div>
+          </div>
+        </div>
+ 
+
+  </div>
+
+      <% if @user.persisted? %>
+  <div class="col-sm-12">
+    <%= link_to 'Reset Password', reset_password_user_path(@user),
+      class: 'btn btn-save btn-with-confirm pull-right',
+      data: { confirm: 'Are you sure you want to reset the user password?' } %>
+  </div>
+<% end %>
+<!-- nested form code here -->
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

@@ -30,4 +30,7 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
+  boolean:
+    true: 'Yes'
+    false: 'No'
   hello: "Hello world"

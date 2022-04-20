@@ -1,0 +1,14 @@
+<%= portlet 'Details' do %>
+  <%= details_panel_for @setting do |dp| %>
+    <%# dp.item :name %>
+  <% end %>
+
+  <%= details_panel_controls do %>
+    <%= edit_button(edit_polymorphic_path([@setting])) %>
+    <%= delete_button(polymorphic_path([@setting])) %>
+    <%= back_button %>
+  <% end %>
+<% end %>
+              <% if @setting.persisted? %>
+                <%= render partial: 'nested_list' %>
+              <% end %>

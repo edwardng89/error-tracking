@@ -1,4 +1,102 @@
 source 'https://rubygems.org'
+# HTML code formatter (*.html, *.erb)
+gem 'htmlbeautifier'
+# Ruby code formatter (*.rb)
+gem 'prettier'
+gem 'sidekiq-scheduler'
+gem 'dropzonejs-rails'
+gem 'carrierwave'
+gem 'fog-aws'
+gem 'mini_magick'
+gem 'mosaico', github: 'mindvision/mosaico-rails', branch: 'master'
+gem 'devise'
+gem 'devise_invitable'
+gem 'devise_zxcvbn'
+gem 'cancancan'
+gem 'classy_enum'
+gem 'database_cleaner'
+gem 'rspec-rails'
+gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
+gem 'factory_bot_rails'
+gem 'simple_form'
+gem 'nested_form'
+gem 'has_scope'
+gem 'faker'
+gem 'userstamper', github: 'mindvision/userstamper'
+gem 'paranoia'
+gem 'sidekiq'
+gem 'jquery-turbolinks'
+gem 'draper'
+gem 'rails_sortable' #TODO situational
+gem 'phonelib'
+# gem 'fog-aws' # Was getting a duplicate in Elite
+gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
+gem 'spinjs-rails' #TODO change to CDN
+gem 'momentjs-rails' #TODO change to CDN
+gem 'country_select'
+
+# used for breadcrumbs in replacement of crummy
+gem "breadcrumbs_on_rails"
+
+# Excel
+gem 'axlsx', github: 'randym/axlsx', branch: 'master'
+
+gem 'kaminari'
+
+group :development, :test do
+  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'rails-controller-testing'
+end
+
+group :development do
+  gem "letter_opener"
+  gem "xray-rails", git: "https://github.com/brentd/xray-rails.git", branch: "bugs/ruby-3.0.0"
+end
+
+group :production, :preview do
+  gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
+
+  gem 'rack-mini-profiler', '~> 2.0'
+
+  # Graylog for production server logs
+  gem 'gelf'
+  gem 'lograge'
+end
+
+gem 'ruby-progressbar'
+
+##
+# Required for boolean label handling
+gem 'human_attributes', git: 'https://github.com/mindvision/human_attributes.git', branch: 'master'
+
+##
+# For inline editing
+gem 'bootstrap-editable-rails'
+
+##
+# For snippet overriding
+gem 'deface'
+
+##
+# For redis related storage
+gem 'redis'
+gem 'redis-namespace'
+
+# Use CoffeeScript for .coffee assets and views
+gem 'coffee-rails'
+
+# Used for accessing private S3 buckets
+gem 'aws-sdk-s3'
+
+# Restrict Sprockets version until ready to change over to webpacker for rails 6
+gem 'sprockets', '< 4'
+
+# For emails tokens used within the letter templates
+gem 'liquid'
+gem 'client_side_validations-simple_form'
+# To read config/application.yml for environment variables
+gem 'figaro'
+gem 'client_side_validations'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.0.1'
@@ -48,3 +146,5 @@ end
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
 gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
+
+gem 'curb'

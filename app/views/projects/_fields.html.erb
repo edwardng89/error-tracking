@@ -1,0 +1,84 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  <div class="row mb20">
+    <!-- fields go here -->
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :name, label: '<span></span> Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+<div class="col-sm-6">
+  <div class="form-group">
+    <div class="control-wrapper">
+
+      <%= label_tag 'sidekiq_status', 'Sidekiq Status' %>
+      <div class="read-only">
+        <%= project.sidekiq_status.respond_to?(:text) ? project.sidekiq_status.text :
+                project.sidekiq_status.to_s %>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+  <div class="row mb20">
+    
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :watchdog_token, label: '<span></span> Watchdog Token'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+
+  
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :status_url, label: '<span></span> Status Url'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true } %>
+            </div>
+          </div>
+        </div>
+  
+
+  </div>
+  <div class="row mb20">
+    
+
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper mvi-checkboxes">
+              <%= f.input :active, label: '<span></span> Active'.html_safe,
+                  as: :boolean,
+                  input_html: { class: ' form-control text-left' } %>
+            </div>
+          </div>
+        </div>
+
+  </div>
+
+      <!-- nested form code here -->
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

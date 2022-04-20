@@ -1,0 +1,26 @@
+<% back_button =
+     '<a class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-primary"' +
+       "href=\"/email_templates/#{@email_template.id}/edit\">" +
+       "<span class='ui-button-icon-primary ui-icon fa fa-fw fa-arrow-left'></span>" +
+       "<span class='ui-button-text'>Back</span></a>" if project.persisted? %>
+<div class="row mosaico-project-container">
+  <div
+    id='mosaico'
+    style='display: none'
+    data-template-url="<%= project.template.url %>"
+    data-template-id="<%= params[:email_template_id].presence ||
+      project.email_template_id %>"
+    data-template-name="<%= project.template.name %>"
+    data-mce-plugin-paths="<%= Mosaico.mce_plugin_assets.to_json %>"
+    data-mce-theme-paths="<%= Mosaico.mce_theme_assets.to_json %>"
+    data-mce-skin-paths="<%= Mosaico.mce_skin_assets.to_json %>"
+    data-template-asset-paths="<%= project.template.asset_paths.to_json %>"
+    data-token-list="<%= ApplicationController.helpers.template_token([User]) %>"
+    <% if project.persisted? %>
+    data-project-id="<%= project.id %>"
+    data-project-metadata="<%= project.metadata %>"
+    data-project-content="<%= project.content %>"
+    data-template-link="<%= back_button if @email_template.present? %>"
+    <% end %>
+    ></div>
+</div>

@@ -1,0 +1,33 @@
+<!-- screen reference start -->
+<%= simple_form_for [@communication_record], validate: true, html: { class: 'form-horizontal'  } do |f| %>
+  <div class="ibox float-e-margins mvi-form-content">
+    <div class="ibox-header">
+      <div class="mvi-ibox-title">
+        <%= render 'shared/title' %>
+      </div>
+      <div class="mvi-ibox-buttons">
+        <%= link_to communication_records_path, class: 'btn btn-back' do %>
+          Back
+        <% end %>
+
+        <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
+          Save
+        <% end %>
+
+        <% unless @communication_record.new_record? %>
+          <% if can?(:destroy, @communication_record) %>
+            <%= link_to polymorphic_path([@communication_record]), method: 'delete',
+                        class: 'btn btn-delete btn-with-confirm',
+                        data: { confirm: 'Are you sure you want to remove this record?' } do %>
+              Delete
+            <% end %>
+          <% end %>
+        <% end %>
+
+        </div>
+    </div>
+    <div class='ibox-content' data-hook="page-content-container">
+      <%= render partial: 'fields', locals: { f: f } %>
+    </div>
+  </div>
+<% end %>
