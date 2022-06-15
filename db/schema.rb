@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_04_20_022539) do
+ActiveRecord::Schema.define(version: 2022_06_14_145707) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -111,6 +111,8 @@ ActiveRecord::Schema.define(version: 2022_04_20_022539) do
     t.string "watchdog_token"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "application_hash"
+    t.string "sidekiq_hash"
   end
 
   create_table "settings", force: :cascade do |t|
@@ -165,7 +167,7 @@ ActiveRecord::Schema.define(version: 2022_04_20_022539) do
     t.integer "creator_id"
     t.integer "updater_id"
     t.datetime "deleted_at"
-    t.integer "application_id"
+    t.integer "project_id"
     t.string "arguments"
     t.datetime "last_run"
     t.string "name"
@@ -173,7 +175,7 @@ ActiveRecord::Schema.define(version: 2022_04_20_022539) do
     t.string "status"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["application_id"], name: "ix_workers_on_application_id"
+    t.index ["project_id"], name: "ix_workers_on_project_id"
   end
 
 end

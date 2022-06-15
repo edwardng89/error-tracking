@@ -209,12 +209,12 @@ end
 
   def worker_params
     params.require(:worker).permit(
-:application_id, 
-:arguments, 
-:last_run, 
-:name, 
-:next_run, 
-:status, 
+:project_id,
+:arguments,
+:last_run,
+:name,
+:next_run,
+:status,
 :alt_list)
   end
 

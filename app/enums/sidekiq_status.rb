@@ -23,3 +23,12 @@ class SidekiqStatus::Stopped < SidekiqStatus
   
   
 end
+
+  class SidekiqStatus::Started < SidekiqStatus
+
+    def text
+      'STARTED'
+    end
+
+
+  end
