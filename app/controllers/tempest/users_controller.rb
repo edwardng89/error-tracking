@@ -1,7 +1,7 @@
   ##
   # Controller for {User}
 class Tempest::UsersController < ApplicationController
-  has_scope :in_order, as: :sort, allow_blank: true, default: 'first_name'
+  has_scope :in_order, as: :sort, allow_blank: true, default: 'name'
   has_scope :reverse_order, type: :boolean
   load_and_authorize_resource
   respond_to :html

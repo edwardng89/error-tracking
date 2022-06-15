@@ -20,6 +20,15 @@ OR users.password ILIKE :query", query: "%#{query}%")
   # -- Scope methods end --
 
   # -- Sort methods start --
+
+  ##
+  # +SortOption+ name sort option
+  # @!scope class
+  # @return (Sort Option)
+  sort_option :name, lambda {
+    order('UPPER(last_name), UPPER(first_name)')
+  }
+
   # -- Sort methods end --
 
   # -- Instance methods start --

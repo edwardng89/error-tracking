@@ -24,9 +24,15 @@ root to: 'dashboard#index'
   devise_for :users, skip: :registrations, controllers: { sessions: 'sessions' }
   resources :email_headers, only: :show
   resources :email_footers, only: :show
-resources :workers, shallow: true 
-resources :users, shallow: true 
-resources :settings, shallow: true 
+resources :workers, shallow: true
+
+  resources :users, shallow: true do
+    member do
+      get :reset_password
+    end
+  end
+
+resources :settings, shallow: true
 resources :projects, shallow: true  do
 
 
