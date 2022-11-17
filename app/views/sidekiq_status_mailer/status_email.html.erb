@@ -22,7 +22,7 @@
   }
 </style>
 
-<% Project.all.each do |p| %>
+<% Project.active.each do |p| %>
   <div class="project">
     <p>
       <b><%= p.name %></b> [Status as at <%= Time.zone.now %> - <%= p.sidekiq_status.text %>]<br>
