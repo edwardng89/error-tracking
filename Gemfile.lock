@@ -508,15 +508,14 @@ GEM
       tilt
     semantic_range (3.0.0)
     set (1.0.3)
-    sidekiq (7.0.1)
-      concurrent-ruby (< 2)
-      connection_pool (>= 2.3.0)
-      rack (>= 2.2.4)
-      redis-client (>= 0.9.0)
-    sidekiq-scheduler (4.0.2)
+    sidekiq (6.5.5)
+      connection_pool (>= 2.2.2)
+      rack (~> 2.0)
+      redis (>= 4.5.0)
+    sidekiq-scheduler (4.0.3)
       redis (>= 4.2.0)
       rufus-scheduler (~> 3.2)
-      sidekiq (>= 4)
+      sidekiq (>= 4, < 7)
       tilt (>= 1.4.0)
     simple_form (5.1.0)
       actionpack (>= 5.2)
@@ -638,7 +637,7 @@ DEPENDENCIES
   rspec-rails
   ruby-progressbar
   sass-rails (>= 6)
-  sidekiq
+  sidekiq (< 7)
   sidekiq-scheduler
   simple_form
   spinjs-rails

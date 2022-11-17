@@ -24,7 +24,7 @@ gem 'has_scope'
 gem 'faker'
 gem 'userstamper', github: 'mindvision/userstamper'
 gem 'paranoia'
-gem 'sidekiq'
+gem 'sidekiq', '< 7'
 gem 'jquery-turbolinks'
 gem 'draper'
 gem 'rails_sortable' #TODO situational
