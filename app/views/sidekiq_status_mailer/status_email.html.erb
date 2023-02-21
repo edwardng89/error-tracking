@@ -9,10 +9,12 @@
     text-align: left;
   }
 
+  td.status-allok,
   tr.status-ok {
     background: palegreen;
   }
 
+  td.status-failing,
   tr.status-notok {
     background: palevioletred;
   }
@@ -20,9 +22,39 @@
   div.project {
     margin-bottom: 100px;
   }
+
+  .dashboard {
+    font-size: small;
+  }
 </style>
 
-<% Project.active.each do |p| %>
+<h2>Project Status Dashboard</h2>
+
+<table class="dashboard">
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @projects.each do |p| %>
+      <% status = p.decorate.status %>
+
+      <tr>
+        <td><%= p.name %></td>
+        <td class="status-<%= status.gsub(/\s+/, '').downcase %>"><%= status %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Project Worker Details</h2>
+
+<% @projects.each do |p| %>
   <div class="project">
     <p>
       <b><%= p.name %></b> [Status as at <%= Time.zone.now %> - <%= p.sidekiq_status.text %>]<br>
@@ -44,7 +76,7 @@
 
       <tbody>
         <% p.workers.each do |w| %>
-          <tr class="status-<%= w.decorate.status.delete(' ').downcase %>">
+          <tr class="status-<%= w.decorate.status.gsub(/\s+/, '').downcase %>">
             <td><%= w.name %></td>
             <td><%= w.arguments %></td>
             <td><%= w.last_run %></td>
