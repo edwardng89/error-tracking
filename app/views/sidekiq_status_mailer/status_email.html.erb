@@ -60,7 +60,8 @@
       <b><%= p.name %></b> [Status as at <%= Time.zone.now %> - <%= p.sidekiq_status.text %>]<br>
       Application Git: <%= p.application_hash %><br>
       Sidekiq Git: <%= p.sidekiq_hash %><br>
-      Project Status: <%= p.decorate.status %>
+      Server Status: <%= p.server_status %><br>
+      Overall Project Status: <%= p.decorate.status %>
     </p>
 
     <table>
@@ -75,7 +76,7 @@
       </thead>
 
       <tbody>
-        <% p.workers.each do |w| %>
+        <% p.workers.in_order(:name).each do |w| %>
           <tr class="status-<%= w.decorate.status.gsub(/\s+/, '').downcase %>">
             <td><%= w.name %></td>
             <td><%= w.arguments %></td>

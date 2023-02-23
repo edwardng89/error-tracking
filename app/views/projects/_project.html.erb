@@ -1,7 +1,7 @@
-<tr  
-    
+<tr
 
-    
+
+
 >
   <!-- table columns here  -->
     <td class="text-left  ">
@@ -9,9 +9,15 @@
 
     </td>
     <td class="text-left  ">
-              <%= project.sidekiq_status.respond_to?(:text) ? 
+              <%= project.sidekiq_status.respond_to?(:text) ?
             project.sidekiq_status.text : project.sidekiq_status.to_s %>
 
+    </td>
+    <td class="text-left  ">
+      <%= project.status_url %>
+    </td>
+    <td class="text-left  ">
+      <%= boolean_label(project.active) %>
     </td>
 
 
@@ -28,20 +34,20 @@
     <% form_path = polymorphic_path([project]) %>
   <% end %>
   <td class="minimal">
-    
 
-    
-      
+
+
+
       <% if can?(:update, (project.respond_to?(:object) ? project.object : project) ) %>
           <%= link_to icon.html_safe, '#', title: 'Edit project',
             class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name } %>
       <% end %>
-      
-    
+
+
   </td>
   <!-- action buttons start -->
   <!-- action buttons end -->
-  
+
 
 </tr>
 
