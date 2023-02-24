@@ -81,6 +81,10 @@ table {
   align-items: center;
 }
 
+.non-list-tab .ibox-header {
+  justify-content: flex-end;
+}
+
 .ibox .ibox-header .ibox-buttons {
   display: flex;
   flex-direction: row;
@@ -110,11 +114,19 @@ table {
   width: 100px;
   max-height: 30px;
   height: 100%;
-  background-image: asset_url('logo.png');
+  background-image: url(<%= asset_path 'logo' %>);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   margin-left: 10px;
+
+  a {
+    &:hover {
+      background-color: unset !important;
+      color: unset !important;
+      transition: none !important;
+    }
+  }
 }
 
 .header-logo-container {
@@ -125,6 +137,19 @@ table {
 }
 
 // Tables Styles
+
+.fa-stack {
+  width: 1em;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
+}
+
 
 .clear-fix {
   color: $primary-font-colour;
@@ -155,19 +180,23 @@ table > thead > tr > th {
   background-color: $table-hover;
 }
 
-th, td {
-  border: none !important;
-  color: $primary-font-colour;
-  padding: 5px 10px 5px 5px !important;
-  font-size: 9pt;
+th {
+  a {
+    text-decoration: none;
 
-  border-right: 1px solid rgba(125, 162, 197, 0.4) !important;
-}
+    &:hover {
+      color: $menu-opened-colour;
+      text-decoration: none;
+    }
 
-tr td {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: normal;
+    &:before {
+      font-family: "Font Awesome 6 Free";
+      content: "\f07d";
+      font-weight: 900;
+      margin-right: 5px;
+      font-size: 8pt;
+    }
+  }
 }
 
 // TODO option between this and border-right above and below for last child
@@ -180,7 +209,7 @@ tr td {
 //}
 
 td:last-child, th:last-child {
-  border-right: none !important;
+  border-right: none;
 
   &:after {
     content: '';
@@ -191,7 +220,7 @@ td:last-child, th:last-child {
   td:first-child {
 
     &:before {
-      font-family: "Font Awesome 5 Free";
+      font-family: "Font Awesome 6 Free";
       content: "\f0dc";
       font-weight: 900;
       margin-right: 5px;
@@ -213,6 +242,20 @@ td:last-child, th:last-child {
   &:hover {
     color: $view-page-btn-hover;
   }
+}
+
+.mvi-grouped-row {
+  td {
+    color: white !important;
+    background: linear-gradient(360deg, $table-group-header, darken($table-group-header, 4.5%));
+    font-weight: 600;
+    font-size: 9.5pt;
+  }
+}
+
+.total {
+  background-color: $total-row-colour!important;
+  font-weight: bold;
 }
 
 //filters
@@ -248,7 +291,7 @@ td:last-child, th:last-child {
   transition: all 0.2s linear 0s;
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f061";
     font-size: 15px;
     display: flex;
@@ -280,13 +323,18 @@ td:last-child, th:last-child {
   }
 
   margin-left: 3px;
+  margin-bottom: 3px;
+}
+
+.btn {
+  background-image: linear-gradient(360deg, $btn-view, darken($btn-view, 0.5%));
 }
 
 .btn-new {
   background-image: linear-gradient(360deg, $btn-new, darken($btn-new, 0.5%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f0fe";
   }
 }
@@ -295,16 +343,21 @@ td:last-child, th:last-child {
   background-image: linear-gradient(360deg, $btn-save, darken($btn-save, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f0c7";
   }
 }
 
 .btn-close {
+  // overwrite BS5 Styling
+  height: inherit;
+  opacity: 1;
+  background: initial;
+
   background-image: linear-gradient(360deg, $btn-close, darken($btn-close, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f410";
   }
 }
@@ -313,7 +366,7 @@ td:last-child, th:last-child {
   background-image: linear-gradient(360deg, $btn-delete, darken($btn-delete, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f2ed";
   }
 }
@@ -322,7 +375,7 @@ td:last-child, th:last-child {
   background-image: linear-gradient(360deg, $btn-view, darken($btn-view, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f002";
   }
 }
@@ -332,6 +385,10 @@ td:last-child, th:last-child {
 }
 
 .more-option {
+  .dropdown-item:hover {
+    width: 160px;
+  }
+
   .dropdown-toggle::after {
     content: '';
   }
@@ -341,7 +398,7 @@ td:last-child, th:last-child {
   background-image: linear-gradient(360deg, $btn-more, darken($btn-more, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f142";
   }
 }
@@ -354,15 +411,17 @@ td:last-child, th:last-child {
   background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
 
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     content: "\f066";
   }
 }
 
 .btn-back {
+  background-image: linear-gradient(360deg, $btn-back, darken($btn-back, 2%));
+
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     content: "\f060";
   }
@@ -371,17 +430,55 @@ td:last-child, th:last-child {
 .btn-block {
   background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     content: "";
   }
 }
 
-.btn-custom {
+.btn-add-all {
+  background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
   &:before {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
-    content: attr(data-btn-icon);
+    content: "\f04e";
+  }
+}
+
+.btn-add-one {
+  background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
+  &:before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f054";
+  }
+}
+
+.btn-remove-all {
+  background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
+  &:before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f04a";
+  }
+}
+
+.btn-remove-one {
+  background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
+  &:before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f053";
+  }
+}
+
+.btn-custom {
+  background: var(--custom-color);
+
+  &:before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: attr(data-btn-icon); // Copy Glyph from https://fontawesome.com/icons
   }
 }
 
@@ -415,6 +512,10 @@ td:last-child, th:last-child {
 .hint {
   font-size: 8.5pt;
   color: $hint-colour;
+  display: block;
+  line-height: 14px;
+  position: relative;
+  top: 5px;
 }
 
 .error {
@@ -427,6 +528,12 @@ td:last-child, th:last-child {
 
 .control-wrapper label {
   color: $label-colour !important;
+}
+
+.code-input-container {
+  label {
+    top: -15px
+  }
 }
 
 .button--loading  {
@@ -472,9 +579,11 @@ label {
   }
 }
 
-.read-only {
-  background-color: $readonly-background;
-  color: $readonly-font-colour
+.read-only, input:disabled, .form-control:disabled, .form-control[readonly] {
+  // overwrite default input styling
+  background-color: $readonly-background !important;
+  color: $readonly-font-colour !important;
+  cursor: not-allowed;
 }
 
 .ace_editor {
@@ -548,6 +657,25 @@ td a, a {
 .select2-container--default .select2-results__option[aria-selected=true] {
   background: darken($input-border-active, 10%);
   color: $input-select-highlight-colour;
+}
+
+.select2-close-mask{
+  z-index: 2099;
+}
+
+.select2-dropdown{
+  z-index: 9999999;
+}
+
+.multi-select {
+  .select2-selection--multiple {
+    padding-left: 45px;
+  }
+
+  .select2-selection__choice__remove {
+    left: 0 !important;
+    top: -8px !important;
+  }
 }
 
 .mvi-checkboxes {
@@ -657,6 +785,25 @@ td a, a {
       padding-left: 0;
     }
   }
+
+  .disabled {
+    .mvi-active-checkbox {
+      background-color: $readonly-background;
+      cursor: not-allowed;
+
+      &:after {
+        width: 10px;
+        background: $readonly-font-colour;
+        transition: width 150ms ease 100ms;
+      }
+
+      &:before {
+        width: 5px;
+        background: $readonly-font-colour;
+        transition: width 150ms ease 100ms;
+      }
+    }
+  }
 }
 
 .mvi_uploader, .mvi_dropzone {
@@ -677,7 +824,7 @@ td a, a {
 
 .control-wrapper-multi-checkbox {
   border: $input-border solid 1px;
-  padding: 5px;
+  padding: 10px;
 
   .control-label {
     color: $label-colour !important;
@@ -696,17 +843,28 @@ td a, a {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    width: 150px;
+    width: 16.6%;
 
     input, label {
-      width: 75px;
+      width: 40px;
       height: 40px;
+      min-height: 40px;
+      min-width: 40px;
+      max-height: 40px;
+      max-width: 40px;
     }
 
     label {
       color: $label-colour !important;
       font-size: 11px;
       font-weight: bold;
+      margin-left: 10px;
+      margin-top: 10px;
+      width: 65%;
+      min-width: 65%;
+      min-height: 100%;
+      position: relative;
+      top: 5px;
     }
   }
 }
@@ -744,18 +902,41 @@ td a, a {
   }
 }
 
+.mvi-form-tab-content {
+  .tab-container {
+    .tab-content {
+      padding: 15px;
+    }
+  }
+}
+
 //tabs
+
+.nav-tabs .nav-item {
+  min-height: 37px;
+  max-height: 37px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.tabs-container .nav {
+  overflow: hidden;
+}
+
 .nav-item {
   .nav-link {
     font-size: 22px;
     display: inline-block;
-    padding: 1em 2em;
+    padding: 10px !important;
     text-align: center;
     color: white;
     background: $primary-blue;
     background: linear-gradient(to left, $tab-inactive 50%, $primary-blue 50%) right;
     background-size: 200%;
     transition: .1s ease-out;
+    text-overflow: initial;
+    white-space: normal;
 
     &:hover {
       //background-position: left;
@@ -993,7 +1174,7 @@ td a, a {
   }
 
   &:after {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f106";
     display: flex;
     position: absolute;
@@ -1100,7 +1281,7 @@ td a, a {
   }
 
   &:after {
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     content: "\f107";
     display: flex;
     position: absolute;
@@ -1190,13 +1371,13 @@ td a, a {
   flex-direction: column;
   margin-right: -60px;
 
+  .alert {
+    background-image: linear-gradient(360deg, $alert-danger-flash-background, darken($alert-danger-flash-background, 5%));
+  }
+
   // TODO Handle Success & Failure Message colours
   .alert-info {
     background-image: linear-gradient(360deg, $alert-flash-background, darken($alert-flash-background, 5%));
-  }
-
-  .alert {
-    background-image: linear-gradient(360deg, $alert-danger-flash-background, darken($alert-danger-flash-background, 5%));
   }
 
   .content {
@@ -1216,6 +1397,68 @@ td a, a {
 
 // Modals
 
+.positioning-header {
+  display: none;
+}
+
+.modal {
+  margin-left: 5%;
+  max-width: 90%;
+
+  position: fixed;
+  top: 100%;
+
+  .modal-content {
+    height: fit-content;
+    max-height: 80vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    border-radius: $btn-border-radius;
+
+    .mvi-tab-form-wrapper {
+      padding: 10px 10px 10px 10px;
+    }
+  }
+
+  .positioning-header {
+    display: flex;
+    position: relative;
+    max-width: 1200px;
+    height: min-content;
+    min-height: 45px;
+    background: pink;
+    padding: 5px 10px;
+    visibility: hidden;
+
+    // Row right buttons
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    .mvi-ibox-title {
+      width: 70%;
+      position: relative;
+      top: 7px;
+      margin-left: 5px;
+      margin-bottom: 5px;
+
+    }
+  }
+
+  .ibox-header {
+    position: fixed;
+    max-width: 1200px;
+    z-index: 99999;
+    top: 110px;
+  }
+
+  .nav-tabs {
+    position: fixed;
+    top: 69px;
+    width: 1200px;
+  }
+}
+
 .modal-dialog {
   display: flex !important;
   flex-flow: row nowrap;
@@ -1231,9 +1474,13 @@ td a, a {
   align-items: stretch;
 }
 
-.modal {
-  margin-left: 5%;
-  max-width: 90%;
+#action-modal {
+  margin-left: 25%;
+  max-width: 50%;
+
+  .ibox-header {
+    max-width: 640px;
+  }
 }
 
 // Login
@@ -1256,6 +1503,12 @@ td a, a {
 .filter-controls {
   input {
     color: $filter-font-colour !important;
+  }
+}
+
+.tab-content {
+  .ibox-content {
+    padding: 20px 20px 20px 20px;
   }
 }
 
@@ -1283,5 +1536,33 @@ td a, a {
         margin: 0;
       }
     }
+  }
+}
+
+.pull-left {
+  float: left;
+}
+
+.pull-right {
+  float: right;
+}
+
+th, td {
+  &.money-value, &.date-value {
+    text-align: right;
+  }
+}
+
+// Fieldsets
+
+fieldset {
+  width: 100%;
+}
+
+// Devise
+
+.password-btn {
+  &:disabled {
+    color: white !important;
   }
 }

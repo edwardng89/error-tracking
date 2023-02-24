@@ -8,19 +8,7 @@ class HelpTextDecorator < ApplicationDecorator
   def as_xls
     {
       # Columns Start
-      name: name,
-            active: active,
-      content: content,
-      created: created,
-      created_at: created_at,
-      creator: creator,
-      help_text: help_text,
-      token: token,
-      updated: updated,
-      updated_at: updated_at,
-      updater: updater,
-# Columns End
+      # Columns End
     }
   end
-
 end

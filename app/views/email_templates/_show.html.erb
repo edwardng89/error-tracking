@@ -1,5 +1,4 @@
 <!-- screen reference start -->
-
 <!--above-placeholders-->
 <div class="ibox">
   <div class="ibox-header">
@@ -10,12 +9,12 @@
       <% if can?(:update, @email_template) %>
         <%= link_to edit_polymorphic_path([@email_template]),
             class: 'btn mini btn-action pull-right' do %>
-        Edit
-      <% end %>
+          Edit
+        <% end %>
       <% end %>
       <%= link_to polymorphic_path([email_template.class.name.constantize]),
           class: 'btn btn-close pull-right' do %>
-      Back
+        Back
       <% end %>
     </div>
   </div>
@@ -25,11 +24,9 @@
     </div>
   </div>
 </div>
-
-
-
-
+<!-- action buttons start -->
+<!-- child lists start -->
+<% if @email_template.persisted? %>
+  <%= render partial: 'nested_list' %>
+<% end %>
 <!--bottom-placeholders-->
-              <% if @email_template.persisted? %>
-                <%= render partial: 'nested_list' %>
-              <% end %>

@@ -1,10 +1,9 @@
-  ##
-  # Controller for {Worker}
+##
+# Controller for {Worker}
 class Tempest::WorkersController < ApplicationController
-    has_scope :reverse_order, type: :boolean
-    load_and_authorize_resource :project
+  has_scope :reverse_order, type: :boolean
+  load_and_authorize_resource :project
   load_and_authorize_resource through: [:project], shallow: true
-
 
   respond_to :html
   has_scope :query
@@ -17,9 +16,9 @@ class Tempest::WorkersController < ApplicationController
   def index
     index_setup
     @title = 'Workers'
-  
+
     @workers = apply_scopes(@workers)
-          @title = 'Workers' if @project
+    @title = 'Workers' if @project
     respond_with(@workers) do |format|
       format.html do
         @workers = @workers.page(params[:page]).per(@default_limit)
@@ -27,60 +26,61 @@ class Tempest::WorkersController < ApplicationController
         # index html group content ends here
         if params[:commit] == 'Clear'
           redirect_back(fallback_location: root_path)
-        else
-          render partial: 'table' if request.xhr?
+        elsif request.xhr?
+          render partial: 'table'
         end
       end
       format.json do
         return nil unless params[:text_output].to_s.include?('select2-code-identifier')
+
         @workers = Worker.all.query(params[:query])
-        text_output = (params[:text_output].to_s.include?('delete') ||
-          params[:text_output].to_s.include?('destroy')) ?
-                        'to_s' : params[:text_output].to_s.gsub('select2-code-identifier', '')
+        text_output = if params[:text_output].to_s.include?('delete') ||
+                         params[:text_output].to_s.include?('destroy')
+                        'to_s'
+                      else
+                        params[:text_output].to_s.gsub('select2-code-identifier', '')
+                      end
         identifier = text_output.presence || 'to_s'
-        @workers = @workers.
-          map { |obj| { 'id': obj.id, 'text': obj&.decorate&.send(identifier) } }
+        @workers = @workers
+                   .map { |obj| { 'id': obj.id, 'text': obj&.decorate&.send(identifier) } }
         render json: @workers.compact
       end
       format.js do
         @workers = @workers.page(params[:page]).per(@default_limit)
-        render 'index.js.erb'
+        render 'index'
       end
       # -- index_formats_starts --
-format.xls do
-  render xls: @workers
-end
+      format.xls do
+        render xls: @workers
+      end
       # -- index_formats_ends --
     end
   end
 
   def show
     @title = @worker
-    
-    if request.xhr?
-      if params[:single_show_edit]
-        render partial: 'show'
-      else
-        render partial: 'modal_show'
-      end
-    
+
+    return unless request.xhr?
+
+    if params[:single_show_edit]
+      render partial: 'show'
+    else
+      render partial: 'modal_show'
     end
   end
 
   def new
     @alt_list = params[:alt_list]
-    
+
     @title = 'New Worker'
-    if request.xhr?
-      render partial: 'quick_edit_form'
-    end
-    
+    return unless request.xhr?
+
+    render partial: 'quick_edit_form'
   end
 
   def create
     @title = "Edit #{@worker}"
-  
-  
+
     respond_to do |format|
       if @worker.save
         format.html do
@@ -88,7 +88,9 @@ end
             row_partial = worker_params[:alt_list].present? ? worker_params[:alt_list] : 'worker'
             render partial: row_partial, locals: { "#{row_partial}": @worker }, status: 200
           else
-            redirect_to [@worker]
+
+            redirect_to edit_worker_path(@worker)
+
           end
         end
         format.json do
@@ -110,26 +112,23 @@ end
 
       end
     end
-  
   end
 
   def edit
-  
     @title = "Edit #{@worker}"
     @alt_list = params[:alt_list]
-  if request.xhr?
-      if params[:single_show_edit]
-        render partial: 'form'
-      else
-        render partial: 'quick_edit_form'
-      end
+    return unless request.xhr?
+
+    if params[:single_show_edit]
+      render partial: 'form'
+    else
+      render partial: 'quick_edit_form'
     end
-  
   end
 
   def update
     @title = "Edit #{@worker}"
-  
+
     respond_to do |format|
       if @worker.update(worker_params)
         format.html do
@@ -137,8 +136,9 @@ end
             row_partial = worker_params[:alt_list].present? ? worker_params[:alt_list] : 'worker'
             render partial: row_partial, locals: { "#{row_partial}": @worker }, status: 200
           else
-            redirect_to [@worker],
-               notice: 'Worker was successfully updated.'
+
+            redirect_to edit_worker_path(@worker), notice: 'Worker was successfully updated.'
+
           end
         end
 
@@ -158,64 +158,56 @@ end
         format.json { render json: @worker.errors, status: :unprocessable_entity }
       end
     end
-  
   end
 
   def destroy
-              destroy_common(@worker, workers_path)
-
+    destroy_common(@worker, workers_path)
   end
 
   # -- custom_actions_starts --
   # -- custom_actions_ends --
 
   private
-def index_setup
-  @allow_create = true
-  @row_limit = 25
-  
-  @allow_filter = false
-  @pdf_button = false
-  @copy_button = false
-  @csv_button = false
-  @xls_button = true
-  @print_button = false
-  @main_list_screen = true
-  @icon = ''
-  @show_buttons = @pdf_button || @copy_button || @csv_button || @xls_button || @print_button
 
+  def index_setup
+    @allow_create = true
+    @default_limit = 25
+    @allow_filter = false
+    @pdf_button = false
+    @copy_button = false
+    @csv_button = false
+    @xls_button = true
+    @print_button = false
+    @main_list_screen = true
+    @icon = ''
+    @show_buttons = @pdf_button || @copy_button || @csv_button || @xls_button || @print_button
 
+    ## nested model setup starts ##
+    return unless @project
 
-  ## nested model setup starts ##
-if @project
-  @allow_create = false
-  @row_limit = 25
-  @allow_filter = false
-  @pdf_button = false
-  @copy_button = false
-  @csv_button = false
-  @xls_button = false
-  @print_button = false
-  @icon = ''
+    @allow_create = false
+    @default_limit = 25
+    @allow_filter = false
+    @pdf_button = false
+    @copy_button = false
+    @csv_button = false
+    @xls_button = false
+    @print_button = false
+    @icon = ''
 
-
-
-end
-  ## nested model setup ends ##
-
-
-end
-
+    ## nested model setup ends ##
+  end
 
   def worker_params
     params.require(:worker).permit(
-:project_id,
-:arguments,
-:last_run,
-:name,
-:next_run,
-:status,
-:alt_list)
+      :application_id,
+      :arguments,
+      :last_run,
+      :name,
+      :next_run,
+      :status,
+      :alt_list
+    )
   end
 
   # -- private_actions_starts --

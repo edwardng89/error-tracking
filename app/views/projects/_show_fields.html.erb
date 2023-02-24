@@ -1,75 +1,78 @@
-
-
-<!-- fieldset code here -->  <div class="row mb20">
-    <!-- fields go here --><div class="col-lg-6">
-  <div class="form-group">
-    <div class="control-wrapper">
-      <div class='input'>
-        <%= label_tag 'Name', 'Name:' %>
-        <div class="form-control read-only text-left">
-          <%= project.name %></div>
+<!-- fieldset code here -->  
+<div class="row mb20">
+  <!-- fields go here -->
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Name', 'Name:' %>
+          <div class="form-control read-only text-left">
+            <%= project.name %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Sidekiq Status', 'Sidekiq Status:' %>
+          <div class="form-control read-only text-left">
+            <%= project.sidekiq_status %></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-<div class="col-lg-6">
-  <div class="form-group">
-    <div class="control-wrapper">
-      <div class='input'>
-        <%= label_tag 'Sidekiq Status', 'Sidekiq Status:' %>
-        <div class="form-control read-only text-left">
-          <%= project.sidekiq_status %></div>
+<div class="row mb20">
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Watchdog Token', 'Watchdog Token:' %>
+          <div class="form-control read-only text-left">
+            <%= project.watchdog_token %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Status Url', 'Status Url:' %>
+          <div class="form-control read-only text-left">
+            <%= project.status_url %></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-
-  </div>
-  <div class="row mb20">
-    <div class="col-lg-6">
-  <div class="form-group">
-    <div class="control-wrapper">
-      <div class='input'>
-        <%= label_tag 'Watchdog Token', 'Watchdog Token:' %>
-        <div class="form-control read-only text-left">
-          <%= project.watchdog_token %></div>
+<div class="row mb20">
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Active', 'Active:' %>
+          <div class="form-control read-only text-left">
+            <%= project.active %></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-<div class="col-lg-6">
-  <div class="form-group">
-    <div class="control-wrapper">
-      <div class='input'>
-        <%= label_tag 'Status Url', 'Status Url:' %>
-        <div class="form-control read-only text-left">
-          <%= project.status_url %></div>
+<div class="row mb20">
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Server Status', 'Server Status:' %>
+          <div class="form-control read-only text-left">
+            <%= project.server_status %></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-
-  </div>
-  <div class="row mb20">
-    <div class="col-lg-6">
-  <div class="form-group">
-    <div class="control-wrapper">
-      <div class='input'>
-        <%= label_tag 'Active', 'Active:' %>
-        <div class="form-control read-only text-left">
-          <%= project.active %></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-  </div>
-
-
 <!-- action list start -->
 <!-- action list end -->

@@ -5,8 +5,8 @@
 :public_side: false
 :devise_selection: user
 :theme:
-- bootstrap4
 - rails_6
+- bootstrap4
 - eclipse
 :created_at: 2021
 :menu_type: side_navigation
@@ -15,7 +15,7 @@
 :site_logo: 
 :login_box_image: 
 :email_template_feature: true
-:released_to_production_on: ''
+:released_to_production_on: 17 Nov 2022 at 12:00 AM
 :manage_all: true
 :communication_record: true
 :default_to_email: errors@mindvision.com.au
@@ -58,6 +58,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -90,6 +91,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -122,6 +124,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -154,6 +157,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -186,6 +190,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -218,6 +223,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -250,6 +256,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -282,6 +289,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -316,6 +324,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -348,6 +357,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -380,6 +390,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -412,6 +423,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -447,6 +459,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -479,6 +492,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -513,6 +527,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -547,6 +562,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -579,6 +595,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -611,6 +628,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -630,6 +648,7 @@
     :name: Communication Recordable
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -994,6 +1013,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"communication_records","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 
 - :title: email_template
   :description: Email Template Feature Model
   :resource: true
@@ -1023,6 +1043,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1055,6 +1076,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1087,6 +1109,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1119,6 +1142,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1151,6 +1175,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1183,6 +1208,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1215,6 +1241,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1247,6 +1274,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1279,6 +1307,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1316,6 +1345,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1353,6 +1383,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1385,6 +1416,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1419,6 +1451,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1451,6 +1484,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1483,6 +1517,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1515,6 +1550,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1549,6 +1585,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1581,6 +1618,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -1613,6 +1651,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2022,6 +2061,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"email_templates","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 
 - :title: help_text
   :description: |-
     Help Texts are used throughout the system so users with appropriate
@@ -2053,6 +2093,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2087,6 +2128,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2124,6 +2166,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: has_many
     :api_input: false
@@ -2158,6 +2201,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2192,6 +2236,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2224,6 +2269,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2256,6 +2302,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2288,6 +2335,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2320,6 +2368,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: belongs_to
     :api_input: false
@@ -2352,6 +2401,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2388,6 +2438,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2420,6 +2471,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2455,6 +2507,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2487,6 +2540,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2519,6 +2573,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2551,6 +2606,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2570,6 +2626,7 @@
     :name: Parent
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: ", foreign_key: 'parent_id'"
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -2582,6 +2639,7 @@
     :name: Children
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -2835,6 +2893,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"help_texts","children_routes":[],"collections":[],"actions":[{"name":"save_help_modal_attributes","action_resource":"collection","action_type":"post"}]}'
+  :custom_display_name: 
 - :title: project
   :description: Name of external application
   :resource: true
@@ -2863,8 +2922,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2896,8 +2956,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2929,6 +2990,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2961,6 +3023,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -2993,6 +3056,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3025,6 +3089,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3056,8 +3121,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3089,8 +3155,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3109,13 +3176,15 @@
   - :name: retrieve_sidekiq_worker_status
     :description: 'Executes a Curl command to relevant applications to retrieve and
       update their sidekiq status and status of each worker. '
-    :code: "http = Curl.get(status_url) do |http|\r\n  http.headers['Authorization']
-      = \"Token #{watchdog_token}\"\r\n  http.ssl_verify_host = false\r\n  http.ssl_verify_peer
-      = false\r\nend\r\n\r\njson = JSON.parse(http.body_str)\r\n\r\nupdate!(application_hash:
-      json['application_hash'], sidekiq_hash: json['sidekiq_hash'], sidekiq_status:
-      json['sidekiq_status'].downcase)\r\n\r\nworkers.destroy_all\r\njson['worker_status'].each
-      do |w|\r\n  workers.create!(name: w['worker'], arguments: w['args'], last_run:
-      w['last_run'], next_run: w['next_run'], status: w['status'])\r\nend"
+    :code: "begin\r\n  http = Curl.get(status_url) do |http|\r\n    http.headers['Authorization']
+      = \"Token #{watchdog_token}\"\r\n    http.ssl_verify_host = false\r\n    http.ssl_verify_peer
+      = false\r\n  end\r\n\r\n  json = JSON.parse(http.body_str)\r\n\r\n  update!(application_hash:
+      json['application_hash'], server_status: 'online',\r\n    sidekiq_hash: json['sidekiq_hash'],
+      sidekiq_status: json['sidekiq_status'].downcase)\r\n\r\n  workers.map(&:really_destroy!)\r\n
+      \ json['worker_status'].each do |w|\r\n    workers.create!(name: w['worker'],
+      arguments: w['args'], last_run: w['last_run'], next_run: w['next_run'], status:
+      w['status'])\r\n  end\r\nrescue Curl::Err::ConnectionFailedError\r\n  update!(server_status:
+      'offline')\r\nend"
     :column: false
     :type: instance_method
     :model: project
@@ -3133,8 +3202,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3143,6 +3213,55 @@
     :method_validations: []
     :method_params: []
     :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: server_status
+    :description: Status of application's server
+    :code: ''
+    :column: true
+    :type: enum
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: server_status
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10722
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum:
+      :name: server_status
+      :description: ''
+      :values:
+      - :name: online
+        :description: ''
+        :enum_label: ONLINE
+        :methods: []
+        :sort: 1637
+        :group: ''
+      - :name: offline
+        :description: ''
+        :enum_label: OFFLINE
+        :methods: []
+        :sort: 1638
+        :group: ''
+      :methods: []
     :state_machine: 
     :image_uploader: 
   - :name: sidekiq_status
@@ -3165,8 +3284,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3178,17 +3298,17 @@
       :name: sidekiq_status
       :description: ''
       :values:
-      - :name: running
-        :description: ''
-        :enum_label: RUNNING
-        :methods: []
-        :sort: 873
-        :group: ''
       - :name: stopped
         :description: ''
         :enum_label: STOPPED
         :methods: []
         :sort: 890
+        :group: ''
+      - :name: started
+        :description: ''
+        :enum_label: STARTED
+        :methods: []
+        :sort: 1508
         :group: ''
       :methods: []
     :state_machine: 
@@ -3213,8 +3333,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3246,6 +3367,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3278,6 +3400,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3310,6 +3433,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3342,6 +3466,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3374,6 +3499,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: has_many
     :api_input: false
@@ -3393,6 +3519,7 @@
     :name: 
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -3525,6 +3652,31 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+  - :row: 
+    :sort: 5
+    :method_record: server_status
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: enum
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: server_status
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
   :table_columns:
   - :link: 
     :method_record: name
@@ -3643,6 +3795,19 @@
     :display_identifier: 
     :display_format: ''
     :custom_code: 
+  - :link: 
+    :method_record: server_status
+    :type: enum
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
   :nested_models: []
   :sortable: false
   :nested_form_ids: []
@@ -3713,6 +3878,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"projects","children_routes":[{"child_model":"workers","collection":""}],"collections":[],"actions":[]}'
+  :custom_display_name: 
 - :title: setting
   :description: Project Level Settings
   :resource: true
@@ -3742,6 +3908,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3774,6 +3941,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3806,6 +3974,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3838,6 +4007,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3870,6 +4040,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3909,6 +4080,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3948,6 +4120,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -3987,6 +4160,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: belongs_to
     :api_input: false
@@ -4019,6 +4193,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4058,6 +4233,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4090,6 +4266,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4122,6 +4299,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4141,6 +4319,7 @@
     :name: Email Verification
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -4153,6 +4332,7 @@
     :name: Lost Password Email
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -4403,6 +4583,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"settings","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 
 - :title: user
   :description: User
   :resource: true
@@ -4432,6 +4613,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4464,6 +4646,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4496,6 +4679,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4528,6 +4712,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4560,12 +4745,46 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
     :sort_order: 1037
     :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: first_name
+    :description: Sorts by first name
+    :code: " order('UPPER(first_name)') "
+    :column: false
+    :type: sort_method
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: first_name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 9320
+    :technical_description: ''
     :method_validations: []
     :method_params: []
     :enum: 
@@ -4591,8 +4810,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4624,6 +4844,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4656,6 +4877,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4690,6 +4912,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4721,8 +4944,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4766,6 +4990,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4798,6 +5023,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4830,6 +5056,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -4862,6 +5089,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5231,6 +5459,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5265,6 +5494,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5287,6 +5517,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"users","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 
 - :title: worker
   :description: Workers
   :resource: true
@@ -5316,6 +5547,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: belongs_to
     :api_input: false
@@ -5348,6 +5580,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5380,6 +5613,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5412,6 +5646,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5444,6 +5679,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5476,6 +5712,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5508,12 +5745,46 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
     :sort_order: 1051
     :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: Sorts by name
+    :code: " order('UPPER(name)') "
+    :column: false
+    :type: sort_method
+    :model: worker
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10721
+    :technical_description: ''
     :method_validations: []
     :method_params: []
     :enum: 
@@ -5540,6 +5811,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5572,6 +5844,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5604,6 +5877,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5636,6 +5910,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5668,6 +5943,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5700,6 +5976,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -5719,6 +5996,7 @@
     :name: 
     :dependant: 
     :through_relation: 
+    :through_relation_type: 
     :additional_params: 
     :polymorphic_name: ''
     :polymorphic_models: ''
@@ -6028,6 +6306,7 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"workers","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 
 :controller_records:
 - :title: communication_record
   :admin: 
@@ -6104,6 +6383,14 @@
   :stylesheet_rules: 
 :user_id: 4
 :display_name: Watchdog
+:root_path_url: ''
+:project_changes:
+- :model: project
+  :method_record: server_status
+  :method_type: enum
+  :change_type: added_method
+  :past_value: 
+  :new_value: 
 :menus:
 - :id: 1302
   :name: Project
@@ -6162,6 +6449,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6194,6 +6482,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6226,6 +6515,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6258,6 +6548,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6290,12 +6581,46 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
     :sort_order: 1037
     :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: first_name
+    :description: Sorts by first name
+    :code: " order('UPPER(first_name)') "
+    :column: false
+    :type: sort_method
+    :model: user
+    :choices: 
+    :as_sort: false
+    :original_name: first_name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 9320
+    :technical_description: ''
     :method_validations: []
     :method_params: []
     :enum: 
@@ -6321,8 +6646,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6354,6 +6680,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6386,6 +6713,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6420,6 +6748,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6451,8 +6780,9 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
-    :display_format: ''
-    :return_display_format: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6496,6 +6826,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6528,6 +6859,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6560,6 +6892,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6592,6 +6925,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6961,6 +7295,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -6995,6 +7330,7 @@
     :imported_code: 
     :return_type: 
     :display_format: 
+    :include_in_export: false
     :return_display_format: 
     :relation_type: 
     :api_input: false
@@ -7017,3 +7353,4 @@
   :multi_uploader: false
   :multi_upload_collection: 
   :model_routes: '{"base_route":"users","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: 

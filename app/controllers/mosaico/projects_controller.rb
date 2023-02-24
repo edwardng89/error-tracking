@@ -13,19 +13,17 @@ Mosaico::ProjectsController.class_eval do
     end
   end
 
-
-
   private
 
-    def project_params
-      params.permit(:metadata, :content, :html, :template_name, :email_template_id)
-    end
+  def project_params
+    params.permit(:metadata, :content, :html, :template_name, :email_template_id)
+  end
 
-    ##
-    # Set template for mosaico project
-    # @return (Object)
-    def set_email_template
-      @email_template = Mosaico::Project.find_by(id: params[:id])&.email_template ||
-        EmailTemplate.find_by(id: params[:email_template_id])
-    end
+  ##
+  # Set template for mosaico project
+  # @return (Object)
+  def set_email_template
+    @email_template = Mosaico::Project.find_by(id: params[:id])&.email_template ||
+                      EmailTemplate.find_by(id: params[:email_template_id])
+  end
 end

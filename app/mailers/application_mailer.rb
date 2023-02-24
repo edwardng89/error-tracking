@@ -8,14 +8,17 @@ class ApplicationMailer < ActionMailer::Base
   ##
   # If communication_recordable is passed then we create a communication record.
   def mail(communication_recordable = {}, headers = nil, &block)
-    headers, communication_recordable = communication_recordable, nil unless headers
+    unless headers
+      headers = communication_recordable
+      communication_recordable = nil
+    end
     headers ||= {}
     communication_record = nil
 
     if communication_recordable.try(:communication_records)
       # Call all the procs (if any)
       default_values = {}
-      self.class.default.each do |k,v|
+      self.class.default.each do |k, v|
         default_values[k] = v.is_a?(Proc) ? instance_eval(&v) : v
       end
 
@@ -32,8 +35,8 @@ class ApplicationMailer < ActionMailer::Base
         from: headers[:from],
         subject: headers[:subject],
         body: headers[:body].presence,
-        sent_at: Time.now,
-        )
+        sent_at: Time.now
+      )
 
       headers.merge!(
         'X-COMMUNICATION-SOURCE' => 'Watchdog',

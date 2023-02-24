@@ -1,29 +1,28 @@
-  ##
-  # Email Template Feature Model
+##
+# Email Template Feature Model
 class Tempest::EmailTemplate < ApplicationRecord
-include RailsSortable::Model
-set_sortable :sort_order
+  include RailsSortable::Model
+  set_sortable :sort_order
   acts_as_paranoid
   stampable optional: true
   validates_uniqueness_of :token, conditions: -> { where(active: true) }
   validates_presence_of :name
 
   # -- Scope methods start --
-scope :query, -> query {
-  where("email_templates.from_email ILIKE :query
+  scope :query, lambda { |query|
+    where("email_templates.from_email ILIKE :query
 OR email_templates.name ILIKE :query
 OR email_templates.subject ILIKE :query
 OR email_templates.template_type ILIKE :query
 OR email_templates.token ILIKE :query", query: "%#{query}%")
-}
-
+  }
 
   ##
   # @!scope class
   # Show active template only
   # @return (Scope)
-  scope :active_template, ->  {
-     where(active: true)
+  scope :active_template, lambda {
+    where(active: true)
   }
 
   ##
@@ -32,7 +31,7 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # @param status (Boolean) status param
 
   # @return (Scope)
-  scope :filter_active, -> (status) {
+  scope :filter_active, lambda { |status|
     where(active: status)
   }
 
@@ -42,7 +41,7 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # @param keyword (String) keyword param
 
   # @return (Scope)
-  scope :filter_search, -> (keyword) {
+  scope :filter_search, lambda { |keyword|
     where('name ILIKE :keyword', keyword: "%#{keyword}%")
   }
   # -- Scope methods end --
@@ -62,9 +61,9 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # FIXME: Update to use a single private def and indent below
   # -- Private methods start --
   # -- Private methods end --
-has_one :mosaico_project, class_name: 'Mosaico::Project', dependent: :destroy
+  has_one :mosaico_project, class_name: 'Mosaico::Project', dependent: :destroy
 
-validates_presence_of :mosaico_project, if: -> { content.blank? }, on: :update
-validates_presence_of :content, if: -> { mosaico_project.blank? }, on: :update
-validates_presence_of :name
+  validates_presence_of :mosaico_project, if: -> { content.blank? }, on: :update
+  validates_presence_of :content, if: -> { mosaico_project.blank? }, on: :update
+  validates_presence_of :name
 end

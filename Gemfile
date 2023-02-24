@@ -1,42 +1,37 @@
 source 'https://rubygems.org'
-# HTML code formatter (*.html, *.erb)
-gem 'htmlbeautifier'
-# Ruby code formatter (*.rb)
-gem 'prettier'
-gem 'sidekiq-scheduler'
-gem 'dropzonejs-rails'
-gem 'carrierwave'
-gem 'fog-aws'
-gem 'mini_magick'
-gem 'mosaico', github: 'mindvision/mosaico-rails', branch: 'master'
-gem 'devise'
-gem 'devise_invitable'
-gem 'devise_zxcvbn'
 gem 'cancancan'
 gem 'classy_enum'
 gem 'database_cleaner'
-gem 'rspec-rails'
-gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
-gem 'factory_bot_rails'
-gem 'simple_form'
-gem 'nested_form'
-gem 'has_scope'
-gem 'faker'
-gem 'userstamper', github: 'mindvision/userstamper'
-gem 'paranoia'
-gem 'sidekiq', '< 7'
-gem 'jquery-turbolinks'
+gem 'devise'
+gem 'devise_invitable'
+gem 'devise_zxcvbn'
 gem 'draper'
-gem 'rails_sortable' #TODO situational
+gem 'dropzonejs-rails'
+gem 'factory_bot_rails'
+gem 'faker'
+gem 'fog-aws'
+gem 'has_scope'
+gem 'jquery-turbolinks'
+gem 'mini_magick'
+gem 'mosaico', github: 'mindvision/mosaico-rails', branch: 'master'
+gem 'nested_form'
+gem 'paranoia'
 gem 'phonelib'
+gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
+gem 'rails_sortable' # TODO: situational
+gem 'rspec-rails'
+gem 'sidekiq'
+gem 'sidekiq-scheduler'
+gem 'simple_form'
+gem 'userstamper', github: 'mindvision/userstamper'
 # gem 'fog-aws' # Was getting a duplicate in Elite
-gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
-gem 'spinjs-rails' #TODO change to CDN
-gem 'momentjs-rails' #TODO change to CDN
 gem 'country_select'
+gem 'momentjs-rails' # TODO: change to CDN
+gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
+gem 'spinjs-rails' # TODO: change to CDN
 
 # used for breadcrumbs in replacement of crummy
-gem "breadcrumbs_on_rails"
+gem 'breadcrumbs_on_rails'
 
 # Excel
 gem 'axlsx', github: 'randym/axlsx', branch: 'master'
@@ -45,12 +40,13 @@ gem 'kaminari'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'rack-mini-profiler', '~> 2.0'
   gem 'rails-controller-testing'
 end
 
 group :development do
-  gem "letter_opener"
-  gem "xray-rails", git: "https://github.com/brentd/xray-rails.git", branch: "bugs/ruby-3.0.0"
+  gem 'letter_opener'
+  gem 'xray-rails', git: 'https://github.com/brentd/xray-rails.git', branch: 'bugs/ruby-3.0.0'
 end
 
 group :production, :preview do
@@ -93,10 +89,27 @@ gem 'sprockets', '< 4'
 
 # For emails tokens used within the letter templates
 gem 'liquid'
+
+# Used for image/file uploading
+gem 'carrierwave'
+
+gem 'net-smtp', require: false
+
+# HTML code formatters
+gem 'htmlbeautifier'
+gem 'rubocop'
+gem 'rubocop-rails', require: false
+
+# Needed for seeds
+gem 'faraday'
+gem 'roo'
+
+# Methods to define a calendar
 gem 'client_side_validations-simple_form'
+gem 'simple_calendar'
 # To read config/application.yml for environment variables
-gem 'figaro'
 gem 'client_side_validations'
+gem 'figaro', git: 'https://github.com/ffdd/figaro.git', branch: 'main'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.0.1'
@@ -128,7 +141,7 @@ gem 'bootsnap', '>= 1.4.4', require: false
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
+  gem 'byebug', platforms: %i[mri mingw x64_mingw]
 end
 
 group :development do
@@ -136,14 +149,14 @@ group :development do
   gem 'web-console', '>= 4.1.0'
   # Display performance information such as SQL time and flame graphs for each request in your browser.
   # Can be configured to work on production as well see: https://github.com/MiniProfiler/rack-mini-profiler/blob/master/README.md
-  gem 'rack-mini-profiler', '~> 2.0'
   gem 'listen', '~> 3.3'
+  gem 'rack-mini-profiler', '~> 2.0'
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
 
 gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
 

@@ -8,23 +8,7 @@ class EmailTemplateDecorator < ApplicationDecorator
   def as_xls
     {
       # Columns Start
-      token: token,
-            active: active,
-      content: content,
-      created: created,
-      created_at: created_at,
-      creator: creator,
-      description: description,
-      from_email: from_email,
-      name: name,
-      sort_order: sort_order,
-      subject: subject,
-      template_type: template_type,
-      updated: updated,
-      updated_at: updated_at,
-      updater: updater,
-# Columns End
+      # Columns End
     }
   end
-
 end

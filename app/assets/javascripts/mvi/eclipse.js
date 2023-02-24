@@ -6,28 +6,38 @@ function menuCode() {
 
   new gnMenu( document.getElementById( 'gn-menu' ) );
 
-  $('.options-nav li').hover(function () {
-    $(this).children("ul").stop().delay(200).animate({height: "toggle", opacity: "toggle"}, 100);
-  });
-
   $('input[type=checkbox]').each(function () {
     if (this.checked) {
       $(this).closest('.checkbox').find('span').addClass('mvi-active-checkbox');
     }
   });
 
-  $("input[type='checkbox']").on("click", function () {
+// Fixes issue where double click events were occuring
+  $('.btn-more, .btn-add-all, .btn-add-one, .btn-remove-one, .btn-remove-all').unbind('click').bind('click', function () {
+    setTimeout( function(){
+      $('.button--loading').removeClass('button--loading');
+    }, 100);
+  });
+
+  $("input[type='checkbox']").unbind('click').bind('click', function () {
     $(this).closest('.checkbox').find('span').toggleClass('mvi-active-checkbox');
   });
 
-  $('.btn').click(function() {
+  $('.btn').on('click', function(){
     let selectedButton = $(this);
-    selectedButton.toggleClass('button--loading');
+    selectedButton.addClass('button--loading');
 
     //Fallback in case logic button doesn't clear the spinner
     setTimeout( function(){
       selectedButton.removeClass('button--loading');
     }, 60000);
+  })
+
+  $(".ibox-header").each(function() {
+    if(!$(this).prev().hasClass('positioning-header')) {
+      let headerText = $(this).find('.mvi-ibox-title').find('h3').text()
+      $( "<div class=\"positioning-header\"><div class=\"mvi-ibox-title\"><h3>" + headerText + "</h3></div></div>" ).insertBefore($(this));
+    }
   });
 }
 
@@ -88,4 +98,19 @@ $(document).ready(function () {
 
 $(document).ajaxComplete(function () {
   menuCode();
+});
+
+$(document).on('click', '.submit-dismiss-js', function(e) {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  var currentLink = $(this);
+  var currentForm = currentLink.closest('form');
+
+  currentForm.submit();
+  $('#action-modal').modal('hide');
+
+  setTimeout( function(){
+    $('.btn').removeClass('button--loading');
+  }, 1000);
+
 });

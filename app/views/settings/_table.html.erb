@@ -9,20 +9,14 @@
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
       <div class="mvi-ibox-buttons">
-
         <div class="ibox-tools">
-          
-            <% if can?(:create, Setting) && @allow_create %>
-              
-              
-          <%= link_to new_polymorphic_path([:setting]),
+          <% if can?(:create, Setting) && @allow_create %>
+            <%= link_to new_polymorphic_path([:setting]),
               class: 'btn btn-new' do %>
               Add New
             <% end %>
-            
           <% end %>
         </div>
-
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
                      locals: { path: settings_path, table_name: 'settings',
@@ -45,32 +39,24 @@
           <table class="table table-sm  table-striped table-hover  "
           
           >
-          <thead>
-          <tr>
-            <!-- table headings here -->
-            
-              <% if can?(:read, Setting) %>
-                <th class="minimal"></th>
-              <% end %>
-            
+            <thead>
+              <tr>
+                <!-- table headings here -->
+                <% if can?(:read, Setting) %>
+                  <th class="minimal"></th>
+                <% end %>
               </tr>
-              </thead>
-              
-              <tbody >
-              
-              
-              
-              <%= render settings %> 
-              
+            </thead>
+            <tbody >
+              <%= render settings %>
               <!-- total row start -->
               <!-- total row end -->
-              </tbody>
-              </table>
-              <div class="page-entry">
-                <%= page_entries_info(@settings) %>
-              </div>
-
-              <%= paginate(@settings, remote: true) %>
+            </tbody>
+          </table>
+          <div class="page-entry">
+            <%= page_entries_info(@settings) %>
+          </div>
+          <%= paginate(@settings, remote: true) %>
         </div>
       </div>
     </div>

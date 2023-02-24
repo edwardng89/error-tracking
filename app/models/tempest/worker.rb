@@ -1,23 +1,23 @@
-  ##
-  # Workers
+##
+# Workers
 class Tempest::Worker < ApplicationRecord
   acts_as_paranoid
   stampable optional: true
 
-
   belongs_to :project, class_name: '::Project'
-# -- Scope methods start --
-scope :query, -> query {
-  where("workers.arguments ILIKE :query
+  # -- Scope methods start --
+  scope :query, lambda { |query|
+    where("workers.arguments ILIKE :query
 OR workers.name ILIKE :query
 OR workers.status ILIKE :query", query: "%#{query}%")
-}
+  }
 
   # -- Scope methods end --
 
   # -- Sort methods start --
+
   ##
-  # +SortOption+ name sort option
+  # +SortOption+ Sorts by name
   # @!scope class
   # @return (Sort Option)
   sort_option :name, lambda {

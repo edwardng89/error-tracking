@@ -9,7 +9,6 @@ class PublicController < ActionController::Base
     commit = `git show --pretty=%H -q`.chomp
     render json: { migration: ActiveRecord::SchemaMigration.last.version,
                    commit: commit,
-                   request_ip: request.remote_ip
-    }
+                   request_ip: request.remote_ip }
   end
 end

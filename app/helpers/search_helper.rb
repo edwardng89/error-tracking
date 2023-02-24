@@ -16,10 +16,10 @@ module SearchHelper
 
     content = capture(&block)
 
-    if content
-      form_tag path, options do
-        content
-      end
+    return unless content
+
+    form_tag path, options do
+      content
     end
   end
 
@@ -202,8 +202,6 @@ module SearchHelper
     ##
     # Access view helpers within the details panel builder
     # @yield instance of ApplicationHelper
-    def helper
-      @helper
-    end
+    attr_reader :helper
   end
 end

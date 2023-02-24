@@ -13,7 +13,6 @@
 //= require rails.validations
 //= require rails.validations.simple_form
 //= require client_side_select2
-//= require sticky_header
 //= require back_to_top
 //= require select
 //= require cookie
@@ -31,7 +30,6 @@ $(document).ajaxComplete(function () {
   setTimeout(function () {
     $('form[data-client-side-validations]').enableClientSideValidations();
   }, 500);
-  $('.table-responsive table').stickyTableHeaders();
   $('.tableFloatingHeaderOriginal').css('padding-top', $('#navbar').height());
   // To avoid number input value gets changed when someone scroll using mouse wheel on QE Form
   $('input[type=number]').on('wheel', function (e) {
@@ -40,10 +38,6 @@ $(document).ajaxComplete(function () {
 });
 
 $(document).ready(function () {
-  // For the cases where we aren't loading all js (like login)
-  if (typeof select2 !== 'undefined') {
-    $('.select2').select2();
-  }
   resizeable();
   updateKanban();
   updateUploaders();
@@ -55,7 +49,6 @@ $(document).ready(function () {
       Flash.create(type, message);
     }
   };
-  $('.table-responsive table').stickyTableHeaders();
   $('.tableFloatingHeaderOriginal').css('padding-top', $('#navbar').height());
   // To avoid number input value gets changed when someone scroll using mouse wheel on Form
   $('input[type=number]').on('wheel', function (e) {
@@ -106,37 +99,7 @@ function applicationCode() {
     $("input[type='date']").val('0000-00-00');
   });
 
-  // Adjusts form for handling froala when froala element is on the page
-  // Note this is used on each project because each project has Email Templates
-  if ( $('.froala').length ) {
-    var field = $('.froala')[0].id;
-    var object_id = $('.froala').closest('form').attr('id').replace(/[^0-9]/g, '');
-  }
-
-  new FroalaEditor('.froala', {
-    // FIXME: dislike key being here, even ENV will be visible though so don't gain security
-    key: 'GPD2tA17A1A1A3C2D1sGXh1WWTDSGXYOUKc1KINLe1OC1c1D-17D2E2F2A1E4G1C3B8C7E6==',
-    imageUploadURL: '/froala_assets/upload_attachment.json',
-    imageUploadMethod: 'POST',
-    imageManagerLoadURL: '/froala_assets/attachment_gallery.json',
-    imageManagerLoadMethod: 'GET',
-    imageManagerDeleteURL: '/froala_assets/delete_attachment.json',
-    imageManagerDeleteMethod: 'DELETE',
-    height: 300,
-    imageMaxSize: 1024 * 1024 * 20,
-    imageUploadParams: {
-      field: field,
-      object_id: object_id
-    },
-  })
-
-  $('.froala').closest('.input').resizable({
-    containment: '.mvi-form-content',
-    minWidth: 400
-  });
-  $('.froala').closest('.input').resize(function() {
-    $(this).find('.fr-wrapper').css('height', parseInt($(this).css('height')) - 90);
-  });
+  froalaSetup();
 
   var mosaicoDataElem = $('#mosaico');
   var backButton = mosaicoDataElem.data('template-link');

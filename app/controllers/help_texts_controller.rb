@@ -24,10 +24,10 @@ class HelpTextsController < ApplicationController
       return
     end
 
-    if params[:context] == 'modal' && can?(:edit, @help_text) && request.xhr?
-      render partial: 'show_form'
-      return
-    end
+    return unless params[:context] == 'modal' && can?(:edit, @help_text) && request.xhr?
+
+    render partial: 'show_form'
+    nil
   end
 
   def new
@@ -37,17 +37,15 @@ class HelpTextsController < ApplicationController
   def create
     if @help_text.update_attributes(help_text_params)
       context = params[:context]
-      if context == 'modal' || context == 'tree'
+      if %w[modal tree].include?(context)
         head :ok
       else
         flash[:notice] = 'Help was successfully created.'
       end
+    elsif request.xhr? && params[:context] == 'tree'
+      render partial: 'form', status: 422
     else
-      if request.xhr? && params[:context] == 'tree'
-        render partial: 'form', status: 422
-      else
-        render :new
-      end
+      render :new
     end
   end
 
@@ -58,18 +56,16 @@ class HelpTextsController < ApplicationController
   def update
     if @help_text.update_attributes(help_text_params)
       context = params[:context]
-      if context == 'modal' || context == 'tree'
+      if %w[modal tree].include?(context)
         head :ok
       else
         flash[:notice] = 'Help was successfully updated.'
         redirect_to [:admin, @help_text]
       end
+    elsif request.xhr? && params[:context] == 'tree'
+      render partial: 'form', status: 422
     else
-      if request.xhr? && params[:context] == 'tree'
-        render partial: 'form', status: 422
-      else
-        render :edit
-      end
+      render :edit
     end
   end
 
@@ -106,7 +102,7 @@ class HelpTextsController < ApplicationController
 
   private
 
-    def help_text_params
-      params.require(:help_text).permit(:name, :token, :permission, :content, :active, :parent_id)
-    end
+  def help_text_params
+    params.require(:help_text).permit(:name, :token, :permission, :content, :active, :parent_id)
+  end
 end

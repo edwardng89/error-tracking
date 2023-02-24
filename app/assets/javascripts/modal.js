@@ -62,6 +62,7 @@ var Modal = {
 };
 
 $(document).on('click', 'a.modal-submit, a.modal-delete', function (e) {
+  e.preventDefault();
   e.stopImmediatePropagation();
   var currentLink = $(this);
   var currentForm = currentLink.closest('form');

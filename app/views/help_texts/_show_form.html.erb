@@ -14,7 +14,6 @@
           <%= @help_text.name %>
         </h3>
       </div>
-
       <div class="js-edit" style="width: 100%">
         <div class="row">
           <div class="col-sm-4">
@@ -28,7 +27,6 @@
               <%= f.association :parent, collection: select_list(HelpText.all, f.object.parent, 'references', 'to_s'),
                                 input_html: {class: 'select2 form-control', } %>
             </div>
-
           </div>
           <div class="col-sm-4">
             <div class="help-text--show-form--links">
@@ -41,11 +39,9 @@
               <em class="form-error text-error pull-right"></em>
             </div>
           </div>
-
         </div>
       </div>
     </div>
-
     <div class="help-text--show-form--content">
       <div class="js-show">
         <%= @help_text.content.html_safe if @help_text.content.present? %>

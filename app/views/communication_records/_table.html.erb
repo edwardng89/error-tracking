@@ -9,20 +9,14 @@
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
       <div class="mvi-ibox-buttons">
-
         <div class="ibox-tools">
-          
-            <% if can?(:create, CommunicationRecord) && @allow_create %>
-              
-              
-          <%= link_to new_polymorphic_path([:communication_record]),
+          <% if can?(:create, CommunicationRecord) && @allow_create %>
+            <%= link_to new_polymorphic_path([:communication_record]),
               class: 'btn btn-new' do %>
               Add New
             <% end %>
-            
           <% end %>
         </div>
-
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
                      locals: { path: communication_records_path, table_name: 'communication_records',
@@ -45,32 +39,24 @@
           <table class="table table-sm  table-striped table-hover  "
           
           >
-          <thead>
-          <tr>
-            <!-- table headings here -->
-            
-              <% if can?(:read, CommunicationRecord) %>
-                <th class="minimal"></th>
-              <% end %>
-            
+            <thead>
+              <tr>
+                <!-- table headings here -->
+                <% if can?(:read, CommunicationRecord) %>
+                  <th class="minimal"></th>
+                <% end %>
               </tr>
-              </thead>
-              
-              <tbody >
-              
-              
-              
-              <%= render communication_records %> 
-              
+            </thead>
+            <tbody >
+              <%= render communication_records %>
               <!-- total row start -->
               <!-- total row end -->
-              </tbody>
-              </table>
-              <div class="page-entry">
-                <%= page_entries_info(@communication_records) %>
-              </div>
-
-              <%= paginate(@communication_records, remote: true) %>
+            </tbody>
+          </table>
+          <div class="page-entry">
+            <%= page_entries_info(@communication_records) %>
+          </div>
+          <%= paginate(@communication_records, remote: true) %>
         </div>
       </div>
     </div>

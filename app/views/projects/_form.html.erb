@@ -9,11 +9,9 @@
         <%= link_to projects_path, class: 'btn btn-back' do %>
           Back
         <% end %>
-
         <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
           Save
         <% end %>
-
         <% unless @project.new_record? %>
           <% if can?(:destroy, @project) %>
             <%= link_to polymorphic_path([@project]), method: 'delete',
@@ -23,17 +21,18 @@
             <% end %>
           <% end %>
         <% end %>
-
-        <%= link_to 'Show View', '#',
+        <%#= link_to 'Show View', '#',
                     class: 'btn btn-view single-show-edit',
                     data: {'form-url': polymorphic_path([@project])} %>
-        </div>
+      </div>
     </div>
     <div class='ibox-content' data-hook="page-content-container">
       <%= render partial: 'fields', locals: { f: f } %>
     </div>
   </div>
 <% end %>
-              <% if @project.persisted? %>
-                <%= render partial: 'nested_list' %>
-              <% end %>
+<!-- action buttons start -->
+<!-- child lists start -->
+<% if @project.persisted? %>
+  <%= render partial: 'nested_list' %>
+<% end %>

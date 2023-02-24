@@ -9,11 +9,9 @@
         <%= link_to users_path, class: 'btn btn-back' do %>
           Back
         <% end %>
-
         <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
           Save
         <% end %>
-
         <% unless @user.new_record? %>
           <% if can?(:destroy, @user) %>
             <%= link_to polymorphic_path([@user]), method: 'delete',
@@ -23,11 +21,12 @@
             <% end %>
           <% end %>
         <% end %>
-
-        </div>
+      </div>
     </div>
     <div class='ibox-content' data-hook="page-content-container">
       <%= render partial: 'fields', locals: { f: f } %>
     </div>
   </div>
 <% end %>
+<!-- action buttons start -->
+<!-- child lists start -->

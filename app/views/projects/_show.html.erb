@@ -1,5 +1,4 @@
 <!-- screen reference start -->
-
 <!--above-placeholders-->
 <div class="ibox">
   <div class="ibox-header">
@@ -14,7 +13,7 @@
       <% end %>
       <%= link_to polymorphic_path([project.class.name.constantize]),
           class: 'btn btn-close pull-right' do %>
-      Back
+        Back
       <% end %>
     </div>
   </div>
@@ -24,11 +23,9 @@
     </div>
   </div>
 </div>
-
-
-
-
+<!-- action buttons start -->
+<!-- child lists start -->
+<% if @project.persisted? %>
+  <%= render partial: 'nested_list' %>
+<% end %>
 <!--bottom-placeholders-->
-              <% if @project.persisted? %>
-                <%= render partial: 'nested_list' %>
-              <% end %>

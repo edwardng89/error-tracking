@@ -105,7 +105,7 @@ PureAdmin.portlets = {
    * @return (jQuery Object)
    */
   errorResponse: function(thrown) {
-    PureAdmin.flash_messages.create('error', 'An error occured when loading the remote URL.');
+    Flash.create('error', 'An error occured when loading the remote URL.');
     return $('<p class="text-error text-center"><i class="fa fa-exclamation-triangle"></i> "' +
       (thrown || 'Error') + '" loading content</p>');
   },

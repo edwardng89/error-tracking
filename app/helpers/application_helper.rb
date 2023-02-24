@@ -1,18 +1,18 @@
 module ApplicationHelper
-##
-# Format the phone number based on e164 format based on country code
-# @param phone (String)
-# @return (String)
-def phone_format(phone)
-  return if phone.blank?
-  parsed = Phonelib.parse(phone)
-  phone =  parsed.international
-  if parsed.country == Phonelib.default_country.presence
-    phone = parsed.national
+  ##
+  # Format the phone number based on e164 format based on country code
+  # @param phone (String)
+  # @return (String)
+  def phone_format(phone)
+    return if phone.blank?
+
+    parsed = Phonelib.parse(phone)
+    phone =  parsed.international
+    phone = parsed.national if parsed.country == Phonelib.default_country.presence
+    phone
   end
-  phone
-end
-  def sort_column_link(collection, key, text=nil, &block)
+
+  def sort_column_link(collection, key, text = nil, &block)
     new_params = params.dup.permit!
     new_params.delete(:page)
     new_params[:sort] = key
@@ -31,30 +31,32 @@ end
     current_sort, current_reverse = collection && collection.respond_to?(:last_user_sort) && collection.last_user_sort
     if block_given?
       raise ArgumentError, "Can't supply a string and a block" unless text.nil?
+
       text = capture(&block)
     else
       text ||= collection.human_attribute_name(key)
     end
 
     if current_sort == key.to_s
-      if new_params[:reverse_order].to_s == 'true' || current_reverse
-        new_params[:reverse_order] = false
-      else
-        new_params[:reverse_order] = true
-      end
+      new_params[:reverse_order] = if new_params[:reverse_order].to_s == 'true' || current_reverse
+                                     false
+                                   else
+                                     true
+                                   end
       current_dir = current_reverse ? 'desc' : 'asc'
       link_to(text, new_params, link_options.merge(data: { current: current_dir }))
     else
       link_to(text, new_params, link_options)
     end
   end
+
   def flash_class(type)
     case type
-      when :notice then 'alert-info'
-      when :info then 'alert-info'
-      when :alert then 'alert-error'
-      when :warning then 'alert-warning'
-      else ''
+    when :notice then 'alert-info'
+    when :info then 'alert-info'
+    when :alert then 'alert-error'
+    when :warning then 'alert-warning'
+    else ''
     end
   end
 
@@ -108,13 +110,9 @@ end
       end
     end
 
-    if closable
-      controls_content << content_tag(:span, nil, class: 'portlet-indicator')
-    end
+    controls_content << content_tag(:span, nil, class: 'portlet-indicator') if closable
 
-    if controls_content.present?
-      controls_wrapper = content_tag(:div, controls_content, class: 'portlet-controls')
-    end
+    controls_wrapper = content_tag(:div, controls_content, class: 'portlet-controls') if controls_content.present?
 
     # This determines if the portlet should be expanded by default. If it is explicitly given that
     # takes precedence. If not, by default all remote portlets are not expanded and all static
@@ -142,34 +140,34 @@ end
   # @params [File Object]
   # @returns [String]
   def file_icon(file, display_name = true, uploader_column = 'file')
-    if file.try(:file).present?
-      extension = file.send(uploader_column).extension
-      file_name = file.send(uploader_column).path.split('/').last
+    return unless file.try(:file).present?
 
-      icon =
-        case extension
-        when 'pdf'
-          'fa-file-pdf'
-        when 'jpg', 'png', 'svg'
-          'fa-file-image'
-        when 'txt'
-          'fa-file-text'
-        when 'doc', 'docx'
-          'fa-file-word'
-        when 'xls', 'xlsx'
-          'fa-file-excel'
-        when 'csv'
-          'fa-file-csv'
-        else
-          'fa-file'
-        end
+    extension = file.send(uploader_column).extension
+    file_name = file.send(uploader_column).path.split('/').last
 
-      url = file.send(uploader_column).respond_to?(:url) ? file.send(uploader_column).url : file.url
+    icon =
+      case extension
+      when 'pdf'
+        'fa-file-pdf'
+      when 'jpg', 'png', 'svg'
+        'fa-file-image'
+      when 'txt'
+        'fa-file-text'
+      when 'doc', 'docx'
+        'fa-file-word'
+      when 'xls', 'xlsx'
+        'fa-file-excel'
+      when 'csv'
+        'fa-file-csv'
+      else
+        'fa-file'
+      end
 
-      "<a target='_blank' href='#{url}'><i class='fa #{icon}' aria-hidden='true' title='#{file_name}'></i> #{
+    url = file.send(uploader_column).respond_to?(:url) ? file.send(uploader_column).url : file.url
+
+    "<a target='_blank' href='#{url}'><i class='fa #{icon}' aria-hidden='true' title='#{file_name}'></i> #{
         file_name if display_name
       }</a>"
-    end
   end
 
   def collection_display(collection, uploader_column)
@@ -193,24 +191,32 @@ end
   # @param [String]
   # @return [String] || [Money Object]
   def format_detail_value(value, input)
-    if value.present?
-      # needed as .to_date was valid on these strings when this was not desired
-      formatted_value = %w[day_of_month day_of_next_month business_days calendar_days].
-        include?(value) ? nil : value.to_date rescue nil
+    return unless value.present?
 
-      if formatted_value.nil?
-        if value.is_a?(Integer)
-          if input.include?('_id')
-            #TODO Handle any ids here
-          else
-            input.include?('_cents') ? humanized_money_with_symbol(Money.new(value)) : value
-          end
+    # needed as .to_date was valid on these strings when this was not desired
+    formatted_value = begin
+      if %w[day_of_month day_of_next_month business_days calendar_days]
+         .include?(value)
+        nil
+      else
+        value.to_date
+      end
+    rescue StandardError
+      nil
+    end
+
+    if formatted_value.nil?
+      if value.is_a?(Integer)
+        if input.include?('_id')
+          # TODO: Handle any ids here
         else
-          value.to_s.titleize
+          input.include?('_cents') ? humanized_money_with_symbol(Money.new(value)) : value
         end
       else
-        formatted_value
+        value.to_s.titleize
       end
+    else
+      formatted_value
     end
   end
 
@@ -221,17 +227,17 @@ end
   def build_history_string(change)
     if change.last['old'].present?
       if change.last['new'].blank?
-        "<b>#{ change.first.gsub('_cents', '').
-          titleize }</b> was cleared from a previous value of <i>#{ format_detail_value(change.
-          last['old'], change.first) }</i><br/>"
+        "<b>#{ change.first.gsub('_cents', '')
+          .titleize }</b> was cleared from a previous value of <i>#{ format_detail_value(change
+          .last['old'], change.first) }</i><br/>"
       else
-        "<b>#{ change.first.gsub('_cents', '').
-          titleize }</b> was changed from <i>#{ format_detail_value(change.
-          last['old'], change.first) }</i> to <i>#{ format_detail_value(change.last['new'], change.first) }</i><br/>"
+        "<b>#{ change.first.gsub('_cents', '')
+          .titleize }</b> was changed from <i>#{ format_detail_value(change
+          .last['old'], change.first) }</i> to <i>#{format_detail_value(change.last['new'], change.first)}</i><br/>"
       end
     else
-      "<b>#{ change.first.gsub('_cents', '').
-        titleize }</b> was set to <i>#{ format_detail_value(change.last['new'], change.first) }</i><br/>"
+      "<b>#{ change.first.gsub('_cents', '')
+        .titleize }</b> was set to <i>#{format_detail_value(change.last['new'], change.first)}</i><br/>"
     end
   end
 
@@ -269,7 +275,7 @@ end
     action_name = options.present? ? options[:action_name].to_s : 'index'
 
     current_controller = params[:controller]&.gsub('admin/', '')&.parameterize&.underscore
-    (current_controller == (controller_name&.parameterize&.underscore || class_name) && (params[:action] == action_name)) ? 'active' : nil
+    current_controller == (controller_name&.parameterize&.underscore || class_name) && (params[:action] == action_name) ? 'active' : nil
   end
 
   ##
@@ -284,6 +290,7 @@ end
     if type == 'enum'
       select = list.map { |x| [x.text, x.to_s] }
       return select if current_selection.blank?
+
       current_selection =
         if [current_selection].to_a.flatten.count == 1 || current_selection.is_a?(String)
           [current_selection.to_s]
@@ -291,16 +298,16 @@ end
           current_selection.to_a
         end
       current_selection.to_a.each do |selection|
-        unless list.map(&:to_s).include?(selection)
-          select =
-            select.unshift(
-              [
-                selection.titleize,
-                selection,
-                { disabled: true, selected: true }
-              ]
-            )
-        end
+        next if list.map(&:to_s).include?(selection)
+
+        select =
+          select.unshift(
+            [
+              selection.titleize,
+              selection,
+              { disabled: true, selected: true }
+            ]
+          )
       end
     elsif type == 'references'
       current_selection =
@@ -319,12 +326,12 @@ end
       return select if current_selection.blank?
 
       current_selection.to_a.each do |selection|
-        unless list.map(&:id).include?(selection.id)
-          select =
-            select.unshift(
-              [selection.to_s.titleize, selection.id, { disabled: true, selected: true }]
-            )
-        end
+        next if list.map(&:id).include?(selection.id)
+
+        select =
+          select.unshift(
+            [selection.to_s.titleize, selection.id, { disabled: true, selected: true }]
+          )
       end
     else
       select = list
@@ -348,20 +355,8 @@ end
     elsif type == 'references'
       text = object.map { |x| { x.id => x.send(text_method).to_s } }
     end
-    text.unshift({'' => 'Empty'}) if allow_nil
+    text.unshift({ '' => 'Empty' }) if allow_nil
     text.to_s.gsub('=>', ':')
-  end
-
-  ##
-  # taken from the wicked pdf gem, find_asset method needed to be replaced to use the CompassRails versions
-  # for sprocket versions > 3
-  # @param path [String]
-  # @return [String]
-  def wicked_pdf_asset_base64(path)
-    asset = CompassRails.sprockets.find_asset(path)
-    throw "Could not find asset '#{path}'" if asset.nil?
-    base64 = Base64.encode64(asset.to_s).gsub(/\s+/, '')
-    "data:#{asset.content_type};base64,#{Rack::Utils.escape(base64)}"
   end
 
   ##
@@ -405,23 +400,26 @@ end
   # @return (String)
   def template_token(models)
     return if models.blank?
+
     str = '<div style="padding: 0 10px; height: 300px; overflow: scroll;">'
     models.each do |model|
-      liquid = (model.is_a?(Class) ? model : model.to_s.constantize).new.to_liquid rescue nil
+      liquid = begin
+        (model.is_a?(Class) ? model : model.to_s.constantize).new.to_liquid
+      rescue StandardError
+        nil
+      end
       next unless liquid.present?
+
       tokens = (liquid.public_methods - Liquid::Drop.new.public_methods).map(&:to_s)
       tokens.each do |token|
-        
-        str << "<b>{{#{ model.to_s.underscore }.#{ token }}}:</b> #{
-        liquid.send( "#{token}_description".to_sym )}<br/>" if
-          liquid.respond_to?("#{token}_description".to_sym, true)
-        
+        if liquid.respond_to?("#{token}_description".to_sym, true)
+          str << "<b>{{#{model.to_s.underscore}.#{token}}}:</b> #{
+          liquid.send("#{token}_description".to_sym)}<br/>"
+        end
       end
     end
     str << '</div>'
   end
-
-
 
   ##
   # Converts unhandled mimetypes from file content types
@@ -429,7 +427,7 @@ end
   # @return [String]
   def file_config_type(type)
     case type
-    when 'svg+xml' then
+    when 'svg+xml'
       'svg'
     else
       type

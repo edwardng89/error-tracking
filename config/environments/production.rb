@@ -1,23 +1,28 @@
-require "active_support/core_ext/integer/time"
+require 'active_support/core_ext/integer/time'
 
 Rails.application.configure do
   # Graylog definition
   if ENV['GRAYLOG_URL'].present?
-    config.logger = GELF::Logger.new(ENV['GRAYLOG_URL'], 12201, 'WAN',
-                                     { host: ENV['APP_SELF_URL'], level: GELF::WARN })
+    config.lograge.enabled = true
+    config.logger = GELF::Logger.new(ENV['GRAYLOG_URL'], 12_201, 'WAN',
+                                     { host: ENV['APP_SELF_URL'], level: GELF::INFO })
+    config.lograge.custom_options = lambda do |event|
+      { current_user_id: event.payload[:uid], current_user: event.payload[:current_user],
+        parameters: event.payload[:parameters] }
+    end
   end
 
   # Transient mailer setting
   if ENV['TRANSIENT'] == 'true'
     config.action_mailer.delivery_method = :smtp
-    config.action_mailer.smtp_settings = { :address => "localhost", :port => 1025 }
+    config.action_mailer.smtp_settings = { address: 'localhost', port: 1025 }
   elsif ENV['EXTERNAL_SMTP'].present?
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
       address: ENV['SMTP_SERVER'],
       port: ENV['SMTP_PORT'],
       domain: ENV['SMTP_DOMAIN'],
-      authentication: "plain",
+      authentication: 'plain',
       enable_starttls_auto: true,
       user_name: ENV['SMTP_USER'],
       password: ENV['SMTP_PASSWORD']
@@ -78,7 +83,7 @@ Rails.application.configure do
   config.log_level = :info
 
   # Prepend all log lines with the following tags.
-  config.log_tags = [ :request_id ]
+  config.log_tags = [:request_id]
 
   # Use a different cache store in production.
   # config.cache_store = :mem_cache_store
@@ -113,7 +118,7 @@ Rails.application.configure do
   # require "syslog/logger"
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
 
-  if ENV["RAILS_LOG_TO_STDOUT"].present?
+  if ENV['RAILS_LOG_TO_STDOUT'].present?
     logger           = ActiveSupport::Logger.new(STDOUT)
     logger.formatter = config.log_formatter
     config.logger    = ActiveSupport::TaggedLogging.new(logger)

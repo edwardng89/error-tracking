@@ -9,24 +9,18 @@
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
       <div class="mvi-ibox-buttons">
-
         <div class="ibox-tools">
-          
-            <% if can?(:create, Worker) && @allow_create %>
-              
-              
-              <%= link_to '#', class: 'btn btn-new
+          <% if can?(:create, Worker) && @allow_create %>
+            <%= link_to '#', class: 'btn btn-new
             modal-btn',
                           data: {
                             'form-url' => new_polymorphic_path([@project, :worker]),
                             
                    } do %>
-           Add New
-          <% end %>
-          
+              Add New
+            <% end %>
           <% end %>
         </div>
-
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
                      locals: { path: workers_path, table_name: 'workers',
@@ -51,32 +45,24 @@
           
           id="quick-edit-worker-table"
           >
-          <thead>
-          <tr>
-            <!-- table headings here -->
-            
-              <% if can?(:read, Worker) %>
-                <th class="minimal"></th>
-              <% end %>
-            
+            <thead>
+              <tr>
+                <!-- table headings here -->
+                <% if can?(:read, Worker) %>
+                  <th class="minimal"></th>
+                <% end %>
               </tr>
-              </thead>
-              
-              <tbody >
-              
-              
-              
-              <%= render workers %> 
-              
+            </thead>
+            <tbody >
+              <%= render workers %>
               <!-- total row start -->
               <!-- total row end -->
-              </tbody>
-              </table>
-              <div class="page-entry">
-                <%= page_entries_info(@workers) %>
-              </div>
-
-              <%= paginate(@workers, remote: true) %>
+            </tbody>
+          </table>
+          <div class="page-entry">
+            <%= page_entries_info(@workers) %>
+          </div>
+          <%= paginate(@workers, remote: true) %>
         </div>
       </div>
     </div>

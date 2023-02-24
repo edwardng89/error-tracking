@@ -8,19 +8,21 @@
   });
 })(jQuery);
 
-$(document).on('ready ajaxComplete', function() {
-  $('select.select2').each(function() {
+function selectHandling() {
+  $('select.select2').each(function () {
     if (!$(this).hasClass('select2-hidden-accessible') && !$(this).data('select2')) {
-      var maximum_length = parseInt($(this).attr('max-length')) || 50;
-      if (parseInt($(this).attr('data-selection-length')) > maximum_length &&
-        $(this).attr('data-autocomplete-url') != undefined ) {
+      var maximum_length = parseInt($(this).data('max-length')) || 50;
+      if (parseInt($(this).data('selection-length')) > maximum_length &&
+        $(this).data('autocomplete-url') != undefined) {
         var identifier = $(this).data('text-identifier');
         $(this).select2({
           delay: 300,
-          minimumInputLength: 3,
-          escapeMarkup: function(text) {
+          minimumInputLength: $(this).data('min-length') || 3,
+          escapeMarkup: function (text) {
             return text;
           },
+          allowClear: $(this).data('allow-clear') || false,
+          placeholder: $(this).data('placeholder') || '',
           ajax: {
             url: $(this).data('autocomplete-url'),
             dataType: 'json',
@@ -61,69 +63,69 @@ $(document).on('ready ajaxComplete', function() {
     }
   });
 
-  $(document).on('select2-open', '.select2', function() {
+  $(document).on('select2-open', '.select2', function () {
     var option = $(".select2-results .select2-result-unselectable");
     initialise_option(option);
   });
 
   // Select2 4.0+
-  $(document).on('click', '.select2, .select2-selection__choice__remove', function() {
-    setTimeout(function() {
+  $(document).on('click', '.select2, .select2-selection__choice__remove', function () {
+    setTimeout(function () {
       var option = $('.select2-results__options .select2-results__option[aria-disabled=true]');
       initialise_option(option);
     }, 500);
   });
 
-  $('.select2').on('load ready change', function() {
+  $('.select2').on('load ready change', function () {
     inactive_setup($(this));
   });
 
   //select2 rails < 4.0
-  $('.select2-choices').on('change', function() {
+  $('.select2-choices').on('change', function () {
     inactive_setup($(this).closest('.select2'));
   });
 
-  $(window).on('load', function() {
-    $('.multiselect_to').each(function() {
+  $(window).on('load', function () {
+    $('.multiselect_to').each(function () {
       inactive_setup($(this));
     });
-    $('.select2').each(function() {
+    $('.select2').each(function () {
       select = $(this);
       value = select.children("option[selected=selected]");
-      value.each(function() {
+      value.each(function () {
         initialise_data(value, select, this);
       });
       inactive_setup($(this));
     });
-    $('.select2-drop').each(function() {
+    $('.select2-drop').each(function () {
       select = $(this);
       value = select.children("option[selected=selected]");
-      value.each(function() {
+      value.each(function () {
         initialise_data(value, select, this);
       });
       inactive_setup($(this));
     });
   });
 
-  $('table.table[rel=quick-edit] tr td').on('click', function() {
+  $('table.table[rel=quick-edit] tr td').on('click', function () {
     $('#quick-edit').on('show', function () {
       // Needs to wait until select2 is initialised
-      setTimeout(function() {
-        $('.multiselect_to').each(function() {
+      setTimeout(function () {
+        $('.multiselect_to').each(function () {
           inactive_setup($(this));
         });
-        $('.select2').each(function() {
+        $('.select2').each(function () {
           select = $(this);
           value = select.children("option[selected=selected]");
-          value.each(function() {
+          value.each(function () {
             initialise_data(value, select, this);
           });
           inactive_setup($(this));
         });
-        $('.select2-drop').each(function() {
+        $('.select2-drop').each(function () {
           select = $(this);
           value = select.children("option[selected=selected]");
-          value.each(function() {
+          value.each(function () {
             initialise_data(value, select, this);
           });
           inactive_setup($(this));
@@ -131,21 +133,24 @@ $(document).on('ready ajaxComplete', function() {
       }, 500);
     });
   });
-});
+}
+
+// The new more accurate way of calling $(document).on('ready' in jquery 3
+$(selectHandling);
+$(document).on('ajaxSuccess ajaxComplete', selectHandling);
 
 function inactive_setup(select) {
   var inactive = $(select).children("option.inactive-option");
-  inactive.each(function() {
+  inactive.each(function () {
     $(this).removeClass('inactive-option');
     $(this).prop('disabled', true);
   });
 
   $(select).next('span.select2').find('.select2-selection__rendered').css('color', 'black');
-  $(select).next('span.select2').find('.select2-selection__rendered .select2-selection__choice').
-  css('color', 'black');
+  $(select).next('span.select2').find('.select2-selection__rendered .select2-selection__choice').css('color', 'black');
 
   var value = $(select).children("option[selected=selected]");
-  value.each(function() {
+  value.each(function () {
     var colour = ($(this).prop('disabled') || $(this).hasClass('inactive_option')) ? 'lightgray' : 'black';
 
     //Normal Option
@@ -162,8 +167,7 @@ function inactive_setup(select) {
     } else {
       //select2 rails 4.0+
       $(".select2-selection__rendered[title='" + $(this).text() + "']").css('color', colour);
-      $(".select2-selection__rendered .select2-selection__choice[title='" + $(this).text() + "']").
-      css('color', colour);
+      $(".select2-selection__rendered .select2-selection__choice[title='" + $(this).text() + "']").css('color', colour);
 
       //select2 rails < 4.0
       $(".select2-chosen:contains('" + $(this).text() + "')").css('color', colour);
@@ -201,7 +205,7 @@ function initialise_data(value, select, current_value) {
     if ($(".select2-search-choice div:contains('" + $(current_value).text() + "')").length == 0) {
       $('ul.select2-choices').prepend(
         '<li class="select2-search-choice unused-option">' +
-        '<div style="color: '+ colour +';">'+ $(current_value).text() +'</div>' +
+        '<div style="color: ' + colour + ';">' + $(current_value).text() + '</div>' +
         '</li>');
     }
   }

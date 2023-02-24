@@ -1,5 +1,4 @@
 <!-- screen reference start -->
-
 <!--above-placeholders-->
 <div class="ibox">
   <div class="ibox-header">
@@ -7,7 +6,6 @@
       <h3><%= render 'shared/title' %></h3>
     </div>
     <div class="mvi-ibox-buttons">
-      
       <% if can?(:update, @user) %>
         <%= link_to 'Edit', '#',
                     class: 'btn btn-action pull-right modal-btn modal-edit',
@@ -15,7 +13,7 @@
       <% end %>
       <%= link_to polymorphic_path([user.class.name.constantize]),
           class: 'btn btn-close pull-right' do %>
-      Back
+        Back
       <% end %>
     </div>
   </div>
@@ -25,11 +23,9 @@
     </div>
   </div>
 </div>
-
-
-
-
+<!-- action buttons start -->
+<!-- child lists start -->
+<% if @user.persisted? %>
+  <%= render partial: 'nested_list' %>
+<% end %>
 <!--bottom-placeholders-->
-              <% if @user.persisted? %>
-                <%= render partial: 'nested_list' %>
-              <% end %>

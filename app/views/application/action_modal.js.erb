@@ -1,0 +1,3 @@
+<% @source_model = params[:source_model] %>
+$('.action-modal-content').html("<%= j (render partial: params[:content]) %>");
+$('#action-modal').modal('show', {backdrop: 'static', keyboard: false});

@@ -8,6 +8,7 @@ $btn-new: #12A98C;
 $btn-save: #12A98C;
 $btn-close: #EDAB38;
 $btn-delete: #E04D2A;
+$btn-back: #9a9a9a;
 $btn-view: #27509e;
 $btn-go: #093655;
 $btn-more: #032d4b;
@@ -72,13 +73,15 @@ $view-page-btn: #187596;
 $view-page-btn-hover: darken($view-page-btn, 10%);
 $header-font-colour: #eaeaea;
 $sortable-icon-colour: #1D7EC0;
+$table-group-header: #4d8d8a;
+$total-row-colour: #75bbbb;
 
 // Action Buttons
 $action-button-container: #999999;
 
 // Flash Messages
 $alert-close-btn: #6d6c7c;
-$alert-flash-background: #a3f7f5;
+$alert-flash-background: #b2f7a3;
 $alert-danger-flash-background: #f7a3a3;
 
 //pagination

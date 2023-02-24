@@ -6,13 +6,13 @@ module LabelHelper
   end
 
   def list_show_link(object)
-    if can?(:read, (object.is_a?(Array) ? object.last : object))
-      link_to(
-        content_tag(:i, '', class: 'icon-search'),
-        object,
-        class: 'btn btn-mini btn-info'
-      )
-    end
+    return unless can?(:read, (object.is_a?(Array) ? object.last : object))
+
+    link_to(
+      content_tag(:i, '', class: 'icon-search'),
+      object,
+      class: 'btn btn-mini btn-info'
+    )
   end
 
   ##
@@ -23,28 +23,28 @@ module LabelHelper
   # @return [String, nil] HTML for an link to edit object, or, if user does not have permission to
   #   update object, returns nil
   def list_edit_link(object, options = { quick_edit: false })
-    if can?(:update, object)
-      link_to(
-        content_tag(:i, '', class: 'icon-pencil'),
-        [:edit, object],
-        class:
-          "btn btn-mini btn-warning#{
+    return unless can?(:update, object)
+
+    link_to(
+      content_tag(:i, '', class: 'icon-pencil'),
+      [:edit, object],
+      class:
+        "btn btn-mini btn-warning#{
             ' quick-edit-open' if options[:quick_edit]
           }"
-      )
-    end
+    )
   end
 
   def list_destroy_link(object)
-    if can?(:delete, (object.is_a?(Array) ? object.last : object))
-      link_to(
-        content_tag(:i, '', class: 'icon-trash'),
-        object,
-        class: 'btn btn-mini btn-danger',
-        method: :delete,
-        data: { confirm: 'Are you sure you want to delete this record?' }
-      )
-    end
+    return unless can?(:delete, (object.is_a?(Array) ? object.last : object))
+
+    link_to(
+      content_tag(:i, '', class: 'icon-trash'),
+      object,
+      class: 'btn btn-mini btn-danger',
+      method: :delete,
+      data: { confirm: 'Are you sure you want to delete this record?' }
+    )
   end
 
   ##

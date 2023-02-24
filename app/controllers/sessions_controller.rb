@@ -1,7 +1,6 @@
 ##
 # Overrides devise session controller to remove flash message only on login/logout action
 class SessionsController < Devise::SessionsController
-
   # POST /resource/sign_in
   def create
     super

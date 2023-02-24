@@ -1,45 +1,44 @@
-  ##
-  # User
+##
+# User
 class Tempest::User < ApplicationRecord
   include ClassyEnum::ActiveRecord
   classy_enum_attr :role, class_name: 'Role', allow_blank: true,
-                                      allow_nil: true
+                          allow_nil: true
 
   model_stamper
   acts_as_paranoid
   stampable optional: true
 
   # -- Scope methods start --
-scope :query, -> query {
-  where("users.email ILIKE :query
+  scope :query, lambda { |query|
+    where("users.email ILIKE :query
 OR users.first_name ILIKE :query
 OR users.last_name ILIKE :query
 OR users.password ILIKE :query", query: "%#{query}%")
-}
+  }
 
   # -- Scope methods end --
 
   # -- Sort methods start --
 
   ##
-  # +SortOption+ name sort option
+  # +SortOption+ Sorts by first name
   # @!scope class
   # @return (Sort Option)
-  sort_option :name, lambda {
-    order('UPPER(last_name), UPPER(first_name)')
+  sort_option :first_name, lambda {
+    order('UPPER(first_name)')
   }
-
   # -- Sort methods end --
 
   # -- Instance methods start --
 
   alias_attribute :to_s, :first_name
   ##
-# To initialize tokens for letter template content
-def to_liquid
-  UserMergeField.new(self)
-end
-# -- Instance methods end --
+  # To initialize tokens for letter template content
+  def to_liquid
+    UserMergeField.new(self)
+  end
+  # -- Instance methods end --
 
   # -- Class methods start --
   # -- Class methods end --
@@ -48,25 +47,26 @@ end
   # -- Private methods start --
   # -- Private methods end --
 end
+
 class UserMergeField < Liquid::Drop
   def initialize(user)
     @user = user
   end
 
   # -- Liquid methods start --
-private def password_reset_url_description
-  'liquid token for reset password url'
-end
-def password_reset_url
-  Rails.application.routes.url_helpers.edit_person_password_url(reset_password_token:
-                                 @User.send(:set_reset_password_token))
-end
-private def signup_confirmation_url_description
-  'liquid token for password confirmation'
-end
-def signup_confirmation_url
-  Rails.application.routes.url_helpers.person_confirmation_url(confirmation_token:
-                                 @User.send(:generate_confirmation_token))
-end
+  private def password_reset_url_description
+    'liquid token for reset password url'
+  end
+  def password_reset_url
+    Rails.application.routes.url_helpers.edit_person_password_url(reset_password_token:
+                                   @User.send(:set_reset_password_token))
+  end
+  private def signup_confirmation_url_description
+    'liquid token for password confirmation'
+  end
+  def signup_confirmation_url
+    Rails.application.routes.url_helpers.person_confirmation_url(confirmation_token:
+                                   @User.send(:generate_confirmation_token))
+  end
   # -- Liquid methods end --
 end

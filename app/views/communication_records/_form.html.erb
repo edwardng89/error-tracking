@@ -9,11 +9,9 @@
         <%= link_to communication_records_path, class: 'btn btn-back' do %>
           Back
         <% end %>
-
         <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
           Save
         <% end %>
-
         <% unless @communication_record.new_record? %>
           <% if can?(:destroy, @communication_record) %>
             <%= link_to polymorphic_path([@communication_record]), method: 'delete',
@@ -23,11 +21,12 @@
             <% end %>
           <% end %>
         <% end %>
-
-        </div>
+      </div>
     </div>
     <div class='ibox-content' data-hook="page-content-container">
       <%= render partial: 'fields', locals: { f: f } %>
     </div>
   </div>
 <% end %>
+<!-- action buttons start -->
+<!-- child lists start -->

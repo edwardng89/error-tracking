@@ -3,12 +3,7 @@
 module CustomRoutes
   def self.extended(router)
     router.instance_exec do
-      require 'sidekiq/web'
-      require 'sidekiq-scheduler/web'
-
-      authenticate :user, lambda { |u| u.role.super_user? } do
-        mount Sidekiq::Web => '/sidekiq'
-      end
+      # Insert Custom Routes here
     end
   end
 end

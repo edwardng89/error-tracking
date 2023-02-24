@@ -9,24 +9,18 @@
         <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
       </div>
       <div class="mvi-ibox-buttons">
-
         <div class="ibox-tools">
-          
-            <% if can?(:create, EmailTemplate) && @allow_create %>
-              
-              
-              <%= link_to '#', class: 'btn btn-new
+          <% if can?(:create, EmailTemplate) && @allow_create %>
+            <%= link_to '#', class: 'btn btn-new
             modal-btn',
                           data: {
                             'form-url' => new_polymorphic_path([:email_template]),
                             
                    } do %>
-           Add New
-          <% end %>
-          
+              Add New
+            <% end %>
           <% end %>
         </div>
-
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
                      locals: { path: email_templates_path, table_name: 'email_templates',
@@ -51,32 +45,24 @@
           
           id="quick-edit-email_template-table"
           >
-          <thead>
-          <tr>
-            <!-- table headings here -->
-            
-              <% if can?(:read, EmailTemplate) %>
-                <th class="minimal"></th>
-              <% end %>
-            
+            <thead>
+              <tr>
+                <!-- table headings here -->
+                <% if can?(:read, EmailTemplate) %>
+                  <th class="minimal"></th>
+                <% end %>
               </tr>
-              </thead>
-              
-              <tbody  class="<%= 'sortable' if can?(:update, EmailTemplate)%>" >
-              
-              
-              
-              <%= render email_templates %> 
-              
+            </thead>
+            <tbody  class="<%= 'sortable' if can?(:update, EmailTemplate)%>" >
+              <%= render email_templates %>
               <!-- total row start -->
               <!-- total row end -->
-              </tbody>
-              </table>
-              <div class="page-entry">
-                <%= page_entries_info(@email_templates) %>
-              </div>
-
-              <%= paginate(@email_templates, remote: true) %>
+            </tbody>
+          </table>
+          <div class="page-entry">
+            <%= page_entries_info(@email_templates) %>
+          </div>
+          <%= paginate(@email_templates, remote: true) %>
         </div>
       </div>
     </div>

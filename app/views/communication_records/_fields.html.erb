@@ -5,104 +5,76 @@
       <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
     </div>
     <div class="ibox-content">
-      <!-- fieldset code here -->  <div class="row mb20">
-    <!-- fields go here -->
-
-  
+      <!-- fieldset code here -->  
+      <div class="row mb20">
+        <!-- fields go here -->
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :to, label: '<span></span> To'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :from, label: '<span></span> From'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :subject, label: '<span></span> Subject'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :body, label: '<span></span> Body'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :sent_at, as: :string, label: '<span></span> Sent At'.html_safe,
-                  input_html: { class: ' form-control ', value: f.object&.sent_at&.strftime("%Y-%m-%d"),
-                                type: 'date' } %>
+          input_html: { class: ' form-control ', value: f.object&.sent_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' } %>
             </div>
           </div>
         </div>
-
-
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :received_at, as: :string, label: '<span></span> Received At'.html_safe,
-                  input_html: { class: ' form-control ', value: f.object&.received_at&.strftime("%Y-%m-%d"),
-                                type: 'date' } %>
+          input_html: { class: ' form-control ', value: f.object&.received_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' } %>
             </div>
           </div>
         </div>
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :communication_recordable_id, label: '<span></span> Communication Recordable'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :communication_recordable_type, label: '<span></span> Communication Recordable Type'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-  </div>
-
+      </div>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>
     </div>

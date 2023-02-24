@@ -7,12 +7,17 @@ module Mosaico
       @base_path = base_path
       @base_url = base_url
 
-      if ENV['S3_BUCKET'].present?
-        @bucket = Fog::Storage.new(provider: 'AWS', region: ENV['S3_REGION'],
-          aws_access_key_id: ENV['AWS_KEY'], aws_secret_access_key: ENV['AWS_SECRET'])
-        @directory = @bucket.directories.new(key: ENV['S3_BUCKET'])
-        @listing = @bucket.directories.get(ENV['S3_BUCKET'])
-      end
+      return unless ENV['S3_BUCKET'].present?
+
+      @bucket =
+        Fog::Storage.new(
+          provider: 'AWS',
+          region: ENV['S3_REGION'],
+          aws_access_key_id: ENV['AWS_KEY'],
+          aws_secret_access_key: ENV['AWS_SECRET']
+        )
+      @directory = @bucket.directories.new(key: ENV['S3_BUCKET'])
+      @listing = @bucket.directories.get(ENV['S3_BUCKET'])
     end
 
     # Stores the file indicated by the "source" parameter
@@ -22,7 +27,11 @@ module Mosaico
     # ("/path/to/cat.png", as: "cat.png")
     def store(source, as:)
       if ENV['S3_BUCKET'].present?
-        @directory.files.create(key: "uploads/mosaico/#{as}", body: File.open(source), public: true)
+        @directory.files.create(
+          key: "uploads/mosaico/#{as}",
+          body: File.open(source),
+          public: true
+        )
       else
         FileUtils.mkdir_p(@base_path)
         FileUtils.cp(source, File.join(@base_path, as))
@@ -51,4 +60,3 @@ module Mosaico
     end
   end
 end
-

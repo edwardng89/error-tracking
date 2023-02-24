@@ -2531,7 +2531,7 @@ a:hover {
 //  }
 //}
 
-.fr-box {
+.fr-box:not(.fr-fullscreen) {
   padding-top: 20px;
 }
 

@@ -2,8 +2,8 @@
 
 # Add new mime types for use in respond_to blocks:
 # Mime::Type.register "text/richtext", :rtf
-Mime::Type.register "application/vnd.ms-excel", :xls
-Mime::Type.register "application/pdf", :pdf
+Mime::Type.register 'application/vnd.ms-excel', :xls
+Mime::Type.register 'application/pdf', :pdf
 
 ##
 # Renders an excel file representation of a collection.
@@ -48,7 +48,7 @@ ActionController::Renderers.add :xls do |obj, options|
         # Lets make the plain row an array, then we can handle either
         row = [row] unless row.is_a?(Array)
         row.each do |row|
-          sheet.add_row row.values.map { |x| (Date === x || Time === x) ? x.to_s(:csv) : x }
+          sheet.add_row row.values.map { |x| x.is_a?(Date) || x.is_a?(Time) ? x.to_s(:csv) : x }
         end
       end
     end

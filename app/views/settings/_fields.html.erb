@@ -5,63 +5,51 @@
       <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
     </div>
     <div class="ibox-content">
-      <!-- fieldset code here -->  <div class="row mb20">
-    <!-- fields go here -->
-
+      <!-- fieldset code here -->  
+      <div class="row mb20">
+        <!-- fields go here -->
         <div class="col-sm-6">
           <div class="form-group mvi_dropzone">
             <div class="control-wrapper">
               <%= f.input :email_header, as: :file,
-                  input_html: { class: ' form-control mvi_upload_input'} %>
+                  input_html: { class: ' form-control mvi_upload_input' } %>
               <%= f.hidden_field :remove_email_header, value: 0, class: 'remove_file_input' %>
               <%= render partial: 'shared/uploader_preview',
                          locals: { object_file: f.object.email_header, file: setting.email_header } %>
             </div>
           </div>
         </div>
-
-
         <div class="col-sm-6">
           <div class="form-group mvi_dropzone">
             <div class="control-wrapper">
               <%= f.input :email_footer, as: :file,
-                  input_html: { class: ' form-control mvi_upload_input'} %>
+                  input_html: { class: ' form-control mvi_upload_input' } %>
               <%= f.hidden_field :remove_email_footer, value: 0, class: 'remove_file_input' %>
               <%= render partial: 'shared/uploader_preview',
                          locals: { object_file: f.object.email_footer, file: setting.email_footer } %>
             </div>
           </div>
         </div>
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :email_signature, label: '<span></span> Email Signature'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-  
         <div class="col-sm-6">
           <div class="form-group">
             <div class="control-wrapper">
               <%= f.input :sender_address, label: '<span></span> Sender Address'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true } %>
+                input_html: { class: ' form-control', spellcheck: true  } %>
             </div>
           </div>
         </div>
-  
-
-
-<div class="col-sm-6">
-  <div class="form-group selectdiv">
-    <div class="control-wrapper">
-      <%= f.association :email_template, collection: select_list(EmailTemplate.all,
+        <div class="col-sm-6">
+          <div class="form-group selectdiv">
+            <div class="control-wrapper">
+              <%= f.association :email_template, collection: select_list(EmailTemplate.all,
                                            f.object.email_template, 'references', 'to_s'), label: '<span></span> Email Template'.html_safe,
           input_html: {
             class: ' select2 form-control',
@@ -70,12 +58,10 @@
                     text_identifier: 'to_s',
                     max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 50 }
           } %>
-    </div>
-  </div>
-</div>
-
-  </div>
-
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>
     </div>

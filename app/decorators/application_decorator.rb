@@ -40,7 +40,7 @@ class ApplicationDecorator < Draper::Decorator
   # @param classname [String]
   # @param extras [String]
   # @return (String)
-  def self.xls_filename(classname, extras=nil)
+  def self.xls_filename(classname, extras = nil)
     filename = "#{Date.current.to_formatted_s(:xls)}_#{classname}"
     filename << "_#{extras}" if extras
     filename

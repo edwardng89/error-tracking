@@ -5,34 +5,29 @@
       <div class="mvi-ibox-title">
         <%= render 'shared/title' %>
       </div>
-      <div class="mvi-ibox-buttons">
-        <% unless @email_template.new_record? %>
-  <% if @email_template.template_type == 'template_editor' %>
-    <%= link_to mosaico_editor_email_template_path(@email_template),
+      <div class="mvi-ibox-buttons"><% unless @email_template.new_record? %>
+          <% if @email_template.template_type == 'template_editor' %>
+            <%= link_to mosaico_editor_email_template_path(@email_template),
                 class: 'btn btn-close pull-right',
                 data: { confirm: 'Warning any unsaved changes will be lost' } do %>
-      Edit mosaico Template
-    <% end %>
-  <% end %>
-
-  <button type="button" class='btn btn-close pull-right'
+              Edit mosaico Template
+            <% end %>
+          <% end %>
+          <button type="button" class='btn btn-close pull-right'
           data-toggle='modal' data-target='#individual-email'>
-    Send Individual Email…
-  </button>
-
-  <%= link_to copy_template_email_template_path(@email_template), method: :post,
+            Send Individual Email…
+          </button>
+          <%= link_to copy_template_email_template_path(@email_template), method: :post,
     class: 'btn btn-close pull-right' do %>
-    Copy
-  <% end %>
-<% end %>
-<%= link_to email_templates_path, class: 'btn btn-back' do %>
+            Copy
+          <% end %>
+        <% end %>
+        <%= link_to email_templates_path, class: 'btn btn-back' do %>
           Back
         <% end %>
-
         <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
           Save
         <% end %>
-
         <% unless @email_template.new_record? %>
           <% if can?(:destroy, @email_template) %>
             <%= link_to polymorphic_path([@email_template]), method: 'delete',
@@ -42,12 +37,13 @@
             <% end %>
           <% end %>
         <% end %>
-
-        </div>
+      </div>
     </div>
     <div class='ibox-content' data-hook="page-content-container">
       <%= render partial: 'fields', locals: { f: f } %>
     </div>
   </div>
 <% end %>
+<!-- action buttons start -->
+<!-- child lists start -->
 <%= render partial: 'shared/test_email_modal' %>

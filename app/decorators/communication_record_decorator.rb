@@ -8,22 +8,7 @@ class CommunicationRecordDecorator < ApplicationDecorator
   def as_xls
     {
       # Columns Start
-            body: body,
-      communication_recordable_id: communication_recordable_id,
-      communication_recordable_type: communication_recordable_type,
-      created: created,
-      created_at: created_at,
-      creator: creator,
-      from: from,
-      received_at: received_at,
-      sent_at: sent_at,
-      subject: subject,
-      to: to,
-      updated: updated,
-      updated_at: updated_at,
-      updater: updater,
-# Columns End
+      # Columns End
     }
   end
-
 end

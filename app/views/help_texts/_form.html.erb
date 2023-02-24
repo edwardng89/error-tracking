@@ -7,16 +7,13 @@
                     input_html: { class: 'form-control', spellcheck: true } %>
       </div>
     </div>
-
     <div class="col-sm-5">
       <div class="form-group selectdiv control-wrapper">
         <%= f.association :parent, collection: select_list(HelpText.all, f.object.parent, 'references', 'to_s'),
                           input_html: { class: 'select2 form-control', } %>
       </div>
     </div>
-
     <%= f.hidden_field :token, value: params[:token_to_add] %>
-
     <div class="col-sm-2">
       <div class="form-group control-wrapper">
         <%= f.input :active, wrapper: :checkbox,
@@ -24,7 +21,6 @@
       </div>
     </div>
   </div>
-
   <div class="row mb20">
     <div class="col-sm-12">
       <div class="form-group control-wrapper">
@@ -35,16 +31,14 @@
       </div>
     </div>
   </div>
-
   <div class="form-actions">
     <%= link_to 'Save', '#', class: "btn btn-success submit-help-text-btn" %>
-
     <% if @help_text.persisted? && can?(:destroy, @help_text) %>
       <%= link_to help_text_path(@help_text), class: 'btn red', method: :delete,
         data: { confirm: 'Are you sure you want to delete this Help?' } do %>
         <i class="fa fa-trash-o"></i> Delete
       <% end %>
     <% end %>
-  </div><!--/actions-->
-
+  </div>
+  <!--/actions-->
 <% end %>

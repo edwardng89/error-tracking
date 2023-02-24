@@ -1,4 +1,4 @@
-<%= simple_form_for [@project, @worker], remote: true, authenticity_token: true, validate: true,
+<%= simple_form_for [(@project), @worker], remote: true, authenticity_token: true, validate: true,
                     html: { class: "form-horizontal #{ 'edit-form' if @worker.persisted? }"  }, data: { 'table-id': '#quick-edit-worker-table'  } do |f| %>
   <div class="ibox float-e-margins mvi-form-content">
     <div class="ibox-header">
@@ -24,7 +24,7 @@
       </div>
     </div>
     <div class='ibox-content' data-hook="page-content-container">
-    <%= render partial: 'fields', locals: { f: f } %>
+      <%= render partial: 'fields', locals: { f: f } %>
     </div>
   </div>
 <% end %>
