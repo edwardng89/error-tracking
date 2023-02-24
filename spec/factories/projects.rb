@@ -1,12 +1,10 @@
 FactoryBot.define do
   factory :project do
     active { false }
-    name { 'MyString' }
+    name { "MyString" }
 
-    server_status { 'online' }
-
-    sidekiq_status { 'stopped' }
-    status_url { 'MyString' }
-    watchdog_token { 'MyString' }
+sidekiq_status { "started" }
+    status_url { "MyString" }
+    watchdog_token { "MyString" }
   end
 end
