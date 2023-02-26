@@ -1,0 +1,33 @@
+<div class="project">
+  <p>
+    <b><%= project.name %></b> [Status as at <%= Time.zone.now %> - <%= project.sidekiq_status.text %>]<br>
+    Application Git: <%= project.application_hash %><br>
+    Sidekiq Git: <%= project.sidekiq_hash %><br>
+    Server Status: <%= project.server_status %><br>
+    Overall Project Status: <%= project.decorate.status %>
+  </p>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Worker Name</th>
+      <th>Arguments</th>
+      <th>Last Run</th>
+      <th>Next Run</th>
+      <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <% project.workers.in_order(:name).each do |w| %>
+      <tr class="status-<%= w.decorate.status.gsub(/\s+/, '').downcase %>">
+        <td><%= w.name %></td>
+        <td><%= w.arguments %></td>
+        <td><%= w.last_run %></td>
+        <td><%= w.next_run %></td>
+        <td><%= w.status %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

@@ -9,7 +9,7 @@ class ProjectDecorator < ApplicationDecorator
     {
       # Columns Start
       name: name,
-            created: created,
+      created: created,
       created_at: created_at,
       creator: creator,
       deleter: deleter,
@@ -23,15 +23,9 @@ class ProjectDecorator < ApplicationDecorator
   end
 
   ##
-  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and
-  # server status to return a consolidated status.
+  # Checks the project if issue detected to return a stringified status.
   # @return [String]
   def status
-    git_ok = application_hash == sidekiq_hash
-    sidekiq_ok = sidekiq_status == 'started'
-    workers_ok = workers.pluck(:status).exclude?('NOT OK')
-    server_ok = server_status == 'online'
-
-    git_ok && sidekiq_ok && workers_ok && server_ok ? 'ALL OK' : 'FAILING'
+    issue_detected? ? 'FAILING' : 'ALL OK'
   end
 end

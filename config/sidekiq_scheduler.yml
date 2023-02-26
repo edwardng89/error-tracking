@@ -3,7 +3,13 @@ communication_record:
   class: CommunicationRecordWorker
   queue: default
   description: 'Check mailer pool to update received at on sent emails'
-TriggerCommunicationWorker:
-  cron: "0 * * * *"
-  class: TriggerCommunicationWorker
-  description: 'Run every hour'
+issues:
+  cron: '*/15 * * * *'
+  class: IssuesWorker
+  queue: default
+  description: 'Run every 15 min'
+watchdog:
+  cron: "0 0 9 * * *"
+  class: WatchdogWorker
+  queue: default
+  description: 'Run every day at 9 am in the morning'

@@ -40,6 +40,14 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   # -- Scope methods end --
 
   # -- Sort methods start --
+
+  ##
+  # +SortOption+ Sorts by name
+  # @!scope class
+  # @return (Sort Option)
+  sort_option :name, lambda {
+    order('UPPER(name)')
+  }
   # -- Sort methods end --
 
   humanize :active, boolean: true
@@ -69,6 +77,20 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   rescue Curl::Err::ConnectionFailedError
     update!(server_status: 'offline')
   end
+
+  ##
+  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and
+  # server status.
+  # @return [Boolean]
+  def issue_detected?
+    git_ok = application_hash == sidekiq_hash
+    sidekiq_ok = sidekiq_status == 'started'
+    workers_ok = workers.pluck(:status).exclude?('NOT OK')
+    server_ok = server_status == 'online'
+
+    !git_ok || !sidekiq_ok || !workers_ok || !server_ok
+  end
+
   # -- Instance methods end --
 
   # -- Class methods start --
