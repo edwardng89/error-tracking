@@ -20,7 +20,7 @@ gem 'phonelib'
 gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
 gem 'rails_sortable' # TODO: situational
 gem 'rspec-rails'
-gem 'sidekiq'
+gem 'sidekiq', '< 7'
 gem 'sidekiq-scheduler'
 gem 'simple_form'
 gem 'userstamper', github: 'mindvision/userstamper'
@@ -76,7 +76,6 @@ gem 'deface'
 ##
 # For redis related storage
 gem 'redis'
-gem 'redis-client', '< 0.13'
 gem 'redis-namespace'
 
 # Use CoffeeScript for .coffee assets and views
