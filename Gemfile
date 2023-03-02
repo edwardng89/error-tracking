@@ -76,6 +76,7 @@ gem 'deface'
 ##
 # For redis related storage
 gem 'redis'
+gem 'redis-client', '< 0.13'
 gem 'redis-namespace'
 
 # Use CoffeeScript for .coffee assets and views
