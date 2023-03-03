@@ -11,10 +11,10 @@ class IssuesWorker
     Project.active.each do |p|
       p.retrieve_sidekiq_worker_status
 
-      if p.issue_detected? && (p.issue_email_last_sent_at.nil? || p.issue_email_last_sent_at <= 24.hours.ago)
+      if p.issue_detected && (p.issue_email_last_sent_at.nil? || p.issue_email_last_sent_at <= 24.hours.ago)
         IssueMailer.issue_email(p).deliver
         p.update_attribute(:issue_email_last_sent_at, Time.now)
-      elsif !p.issue_detected? && p.issue_email_last_sent_at.present?
+      elsif !p.issue_detected && p.issue_email_last_sent_at.present?
         p.update_attribute(:issue_email_last_sent_at, nil)
       end
     end

@@ -26,7 +26,7 @@ class ProjectDecorator < ApplicationDecorator
   # Checks the project if issue detected to return a stringified status.
   # @return [String]
   def status
-    issue_detected? ? 'FAILING' : 'ALL OK'
+    issue_detected ? 'FAILING' : 'ALL OK'
   end
 
   ##
