@@ -23,6 +23,7 @@ Rails.application.routes.draw do
 
   get 'dashboard/index'
 
+  devise_for :users, skip: :registrations, controllers: { sessions: 'sessions' }
   resources :email_headers, only: :show
   resources :email_footers, only: :show
   resources :communication_records, shallow: true
