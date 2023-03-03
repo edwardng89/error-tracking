@@ -68,6 +68,31 @@
             </div>
           </div>
         </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :issue_email_last_sent_at, as: :string, label: '<span></span> Issue Email Last Sent At'.html_safe,
+          input_html: { class: ' form-control ', value: f.object&.issue_email_last_sent_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' } %>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :application_hash, label: '<span></span> Application Hash'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  } %>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <div class="control-wrapper">
+              <%= f.input :sidekiq_hash, label: '<span></span> Sidekiq Hash'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  } %>
+            </div>
+          </div>
+        </div>
       </div>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>

@@ -20,7 +20,7 @@ gem 'phonelib'
 gem 'quick_edit', git: 'ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit'
 gem 'rails_sortable' # TODO: situational
 gem 'rspec-rails'
-gem 'sidekiq', '< 7'
+gem 'sidekiq'
 gem 'sidekiq-scheduler'
 gem 'simple_form'
 gem 'userstamper', github: 'mindvision/userstamper'

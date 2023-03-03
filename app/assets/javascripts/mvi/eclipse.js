@@ -4,8 +4,10 @@ function menuCode() {
   if (document.getElementById('gn-menu') === null)
     return;
 
-  new gnMenu( document.getElementById( 'gn-menu' ) );
+  new gnMenu(document.getElementById('gn-menu'));
+}
 
+function inputCode() {
   $('input[type=checkbox]').each(function () {
     if (this.checked) {
       $(this).closest('.checkbox').find('span').addClass('mvi-active-checkbox');
@@ -92,12 +94,13 @@ function subMenuCode() {
 }
 
 $(document).ready(function () {
+  inputCode();
   menuCode();
   subMenuCode();
 });
 
 $(document).ajaxComplete(function () {
-  menuCode();
+  inputCode();
 });
 
 $(document).on('click', '.submit-dismiss-js', function(e) {

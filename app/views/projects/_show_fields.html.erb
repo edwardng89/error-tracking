@@ -73,6 +73,39 @@
       </div>
     </div>
   </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Issue Email Last Sent At', 'Issue Email Last Sent At:' %>
+          <div class="form-control read-only text-left">
+            <%= project.issue_email_last_sent_at %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Application Hash', 'Application Hash:' %>
+          <div class="form-control read-only text-left">
+            <%= project.application_hash %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Sidekiq Hash', 'Sidekiq Hash:' %>
+          <div class="form-control read-only text-left">
+            <%= project.sidekiq_hash %></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- action list start -->
 <!-- action list end -->

@@ -1,2 +1,13 @@
 // Table style starts
+.table-project-responsive {
+
+tr td:nth-child(6), tr td.total:nth-child(6), tr td:not(.group):nth-child(6) a {
+  width: 10%;
+
+}
+tr td:nth-child(7), tr td.total:nth-child(7), tr td:not(.group):nth-child(7) a {
+  width: 10%;
+
+}
+}
 // Table style ends

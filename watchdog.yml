@@ -22,6 +22,7 @@
 :chat_support_feature: false
 :custom_gems: gem 'curb'
 :custom_js_references: ''
+:sms_functionality: 
 :custom_css_references: ''
 :multi_tenancy_object: 
 :api_enable: false
@@ -2969,6 +2970,39 @@
     :enum: 
     :state_machine: 
     :image_uploader: 
+  - :name: application_hash
+    :description: The git hash of the application server
+    :code: ''
+    :column: true
+    :type: string
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: application_hash
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10740
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
   - :name: created
     :description: Decorator method of the combined creator and created_at
     :code: 
@@ -3096,6 +3130,109 @@
     :api_output: false
     :sort_order: 1041
     :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: issue_detected
+    :description: Checks the status of the projects vs sidekiq git hash, sidekiq status,
+      worker statuses, and erver status.
+    :code: "git_ok = application_hash == sidekiq_hash\r\nsidekiq_ok = sidekiq_status
+      == 'started'\r\nworkers_ok = workers.pluck(:status).exclude?('NOT OK')\r\nserver_ok
+      = server_status == 'online'\r\n\r\n!git_ok || !sidekiq_ok || !workers_ok ||
+      !server_ok"
+    :column: false
+    :type: instance_method
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: issue_detected
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10742
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: issue_email_last_sent_at
+    :description: Timestamp of when last issue email was sent
+    :code: ''
+    :column: true
+    :type: datetime
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: issue_email_last_sent_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10725
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: name
+    :description: Sorts by name
+    :code: " order('UPPER(name)') "
+    :column: false
+    :type: sort_method
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: name
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10723
+    :technical_description: ''
     :method_validations: []
     :method_params: []
     :enum: 
@@ -3262,6 +3399,39 @@
         :sort: 1638
         :group: ''
       :methods: []
+    :state_machine: 
+    :image_uploader: 
+  - :name: sidekiq_hash
+    :description: The git hash of the application's sidekiq process
+    :code: ''
+    :column: true
+    :type: string
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: sidekiq_hash
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format: 
+    :include_in_export: false
+    :return_display_format: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 10741
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
     :state_machine: 
     :image_uploader: 
   - :name: sidekiq_status
@@ -3677,6 +3847,81 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+  - :row: 
+    :sort: 6
+    :method_record: issue_email_last_sent_at
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: datetime
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+  - :row: 
+    :sort: 7
+    :method_record: application_hash
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+  - :row: 
+    :sort: 8
+    :method_record: sidekiq_hash
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
   :table_columns:
   - :link: 
     :method_record: name
@@ -3686,7 +3931,7 @@
     :label: ''
     :image_size: 
     :totals_by: ''
-    :sort: 783
+    :sort: 0
     :inline_editing_type: ''
     :text_colour: ''
     :cell_colour: ''
@@ -3704,6 +3949,31 @@
     :custom_code: ''
     :display_priority: 
   - :link: 
+    :method_record: server_status
+    :type: enum
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 1
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: server_status
+    :method_record_type: enum
+    :scope_option: 
+    :sort_option: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: ''
+    :display_priority: ''
+  - :link: 
     :method_record: sidekiq_status
     :type: enum
     :width: 
@@ -3711,7 +3981,7 @@
     :label: ''
     :image_size: 
     :totals_by: ''
-    :sort: 784
+    :sort: 2
     :inline_editing_type: ''
     :text_colour: ''
     :cell_colour: ''
@@ -3728,6 +3998,106 @@
     :display_format: ''
     :custom_code: ''
     :display_priority: 
+  - :link: 
+    :method_record: application_hash
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 3
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: ''
+    :display_priority: ''
+  - :link: 
+    :method_record: sidekiq_hash
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 4
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: ''
+    :display_priority: ''
+  - :link: 
+    :method_record: issue_email_last_sent_at
+    :type: datetime
+    :width: min
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 5
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: datetime
+    :scope_option: 
+    :sort_option: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: ''
+    :display_priority: ''
+  - :link: 
+    :method_record: active
+    :type: boolean
+    :width: min
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: ''
+    :sort: 6
+    :inline_editing_type: ''
+    :text_colour: ''
+    :cell_colour: ''
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: boolean
+    :scope_option: 
+    :sort_option: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: ''
+    :display_priority: ''
   :group_columns: []
   :show_fields:
   - :link: 
@@ -3803,6 +4173,45 @@
     :label: ''
     :row: 
     :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: issue_email_last_sent_at
+    :type: datetime
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 6
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: application_hash
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 7
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: sidekiq_hash
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 8
     :image_size: 
     :tab_title: 
     :display_identifier: 
@@ -6385,6 +6794,30 @@
 :display_name: Watchdog
 :root_path_url: ''
 :project_changes:
+- :model: project
+  :method_record: sidekiq_hash
+  :method_type: string
+  :change_type: added_method
+  :past_value: 
+  :new_value: 
+- :model: project
+  :method_record: application_hash
+  :method_type: string
+  :change_type: added_method
+  :past_value: 
+  :new_value: 
+- :model: project
+  :method_record: issue_email_last_sent_at
+  :method_type: 
+  :change_type: updated_name
+  :past_value: issue_last_sent_at
+  :new_value: issue_email_last_sent_at
+- :model: project
+  :method_record: issue_email_last_sent_at
+  :method_type: datetime
+  :change_type: added_method
+  :past_value: 
+  :new_value: 
 - :model: project
   :method_record: server_status
   :method_type: enum

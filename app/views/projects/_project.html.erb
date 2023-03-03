@@ -8,8 +8,24 @@
     <%= project.name %>
   </td>
   <td class="text-left  ">
+    <%= project.server_status.respond_to?(:text) ? 
+            project.server_status.text : project.server_status.to_s %>
+  </td>
+  <td class="text-left  ">
     <%= project.sidekiq_status.respond_to?(:text) ? 
             project.sidekiq_status.text : project.sidekiq_status.to_s %>
+  </td>
+  <td class="text-left  ">
+    <%= project.application_hash %>
+  </td>
+  <td class="text-left  ">
+    <%= project.sidekiq_hash %>
+  </td>
+  <td class="text-right   minimal">
+    <%= project.issue_email_last_sent_at %>
+  </td>
+  <td class="text-left   minimal">
+    <%= boolean_label(project.active, project.human_active) %>
   </td>
   <% if can?(:update,  (project.respond_to?(:object) ? project.object : project) ) %>
     <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>

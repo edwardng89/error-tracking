@@ -186,8 +186,11 @@ class Tempest::ProjectsController < ApplicationController
   def project_params
     params.require(:project).permit(
       :active,
+      :application_hash,
+      :issue_email_last_sent_at,
       :name,
       :server_status,
+      :sidekiq_hash,
       :sidekiq_status,
       :status_url,
       :watchdog_token,

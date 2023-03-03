@@ -49,7 +49,12 @@
               <tr>
                 <!-- table headings here -->
                 <th class="text-left  ">Name</th>
+                <th class="text-left  ">Server Status</th>
                 <th class="text-left  ">Sidekiq Status</th>
+                <th class="text-left  ">Application Hash</th>
+                <th class="text-left  ">Sidekiq Hash</th>
+                <th class="text-right   minimal">Issue Email Last Sent At</th>
+                <th class="text-left   minimal">Active</th>
                 <% if can?(:read, Project) %>
                   <th class="minimal"></th>
                 <% end %>
