@@ -1,0 +1,56 @@
+<style>
+  body {
+    font-family: "Courier New", Courier, monospace;
+  }
+
+  table {
+    margin-bottom: 50px;
+  }
+
+  td, th {
+    border-bottom: 1px solid #ddd;
+    padding: 5px 10px;
+    text-align: left;
+  }
+
+  .status-ok {
+    background: palegreen;
+  }
+
+  .status-notok {
+    background: palevioletred;
+  }
+
+  div.project {
+    margin-bottom: 100px;
+  }
+
+  .dashboard {
+    font-size: small;
+  }
+</style>
+
+<h2>Project Status Dashboard</h2>
+
+<table class="dashboard">
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @projects.each do |p| %>
+      <%= p.decorate.status_row(p.name, p.decorate.status) %>
+    <% end %>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Project Worker Details</h2>
+
+<% @projects.each do |p| %>
+  <%= render partial: 'shared/project_details', locals: { project: p.decorate } %>
+<% end %>
