@@ -3,19 +3,21 @@
     font-family: "Courier New", Courier, monospace;
   }
 
+  table {
+    margin-bottom: 50px;
+  }
+
   td, th {
     border-bottom: 1px solid #ddd;
     padding: 5px 10px;
     text-align: left;
   }
 
-  td.status-allok,
-  tr.status-ok {
+  .status-ok {
     background: palegreen;
   }
 
-  td.status-failing,
-  tr.status-notok {
+  .status-notok {
     background: palevioletred;
   }
 
@@ -40,12 +42,7 @@
 
   <tbody>
     <% @projects.each do |p| %>
-      <% status = p.decorate.status %>
-
-      <tr>
-        <td><%= p.name %></td>
-        <td class="status-<%= status.gsub(/\s+/, '').downcase %>"><%= status %></td>
-      </tr>
+      <%= p.decorate.status_row(p.name, p.decorate.status) %>
     <% end %>
   </tbody>
 </table>
@@ -55,5 +52,5 @@
 <h2>Project Worker Details</h2>
 
 <% @projects.each do |p| %>
-  <%= render partial: 'shared/project_details', locals: { project: p } %>
+  <%= render partial: 'shared/project_details', locals: { project: p.decorate } %>
 <% end %>

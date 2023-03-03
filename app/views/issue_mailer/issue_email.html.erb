@@ -3,19 +3,21 @@
     font-family: "Courier New", Courier, monospace;
   }
 
+  table {
+    margin-bottom: 50px;
+  }
+
   td, th {
     border-bottom: 1px solid #ddd;
     padding: 5px 10px;
     text-align: left;
   }
 
-  td.status-allok,
-  tr.status-ok {
+  .status-ok {
     background: palegreen;
   }
 
-  td.status-failing,
-  tr.status-notok {
+  .status-notok {
     background: palevioletred;
   }
 
@@ -26,4 +28,4 @@
 
 <h2>Issue Detected in: <%= @project.name %></h2>
 
-<%= render partial: 'shared/project_details', locals: { project: @project } %>
+<%= render partial: 'shared/project_details', locals: { project: @project.decorate } %>
