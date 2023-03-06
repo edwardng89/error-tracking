@@ -71,6 +71,8 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   ##
   # Executes a Curl command to relevant applications to retrieve and update their sidekiq status and status of each worker.
   def retrieve_sidekiq_worker_status
+    workers.map(&:really_destroy!)
+
     http = Curl.get(status_url) do |http|
       http.headers['Authorization'] = "Token #{watchdog_token}"
       http.ssl_verify_host = false
@@ -82,7 +84,6 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
     update!(application_hash: json['application_hash'], server_status: 'online',
             sidekiq_hash: json['sidekiq_hash'], sidekiq_status: json['sidekiq_status'].downcase)
 
-    workers.map(&:really_destroy!)
     json['worker_status'].each do |w|
       workers.create!(name: w['worker'], arguments: w['args'], last_run: w['last_run'], next_run: w['next_run'],
                       status: w['status'])

@@ -1,6 +1,6 @@
 <div class="project">
   <p>
-    <b><%= project.name %></b> [Status as at <%= Time.zone.now %>]<br>
+    <b>>> <%= project.name %></b> [Status as at <%= Time.zone.now %>]<br>
   </p>
 
   <table>
@@ -11,27 +11,31 @@
     <%= project.status_row('Overall Project Status', project.status) %>
   </table>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Worker Name</th>
-        <th>Arguments</th>
-        <th>Last Run</th>
-        <th>Next Run</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <% project.workers.in_order(:name).each do |w| %>
+  <% if project.workers.any? %>
+    <table>
+      <thead>
         <tr>
-          <td><%= w.name %></td>
-          <td><%= w.arguments %></td>
-          <td><%= w.last_run %></td>
-          <td><%= w.next_run %></td>
-          <td class="status-<%= w.decorate.status.gsub(/\s+/, '').downcase %>"><%= w.status %></td>
+          <th>Worker Name</th>
+          <th>Arguments</th>
+          <th>Last Run</th>
+          <th>Next Run</th>
+          <th>Status</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+
+      <tbody>
+        <% project.workers.in_order(:name).each do |w| %>
+          <tr>
+            <td><%= w.name %></td>
+            <td><%= w.arguments %></td>
+            <td><%= w.last_run %></td>
+            <td><%= w.next_run %></td>
+            <td class="status-<%= w.decorate.status.gsub(/\s+/, '').downcase %>"><%= w.status %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <b>Unable to get current status of workers</b>
+  <% end %>
 </div>
