@@ -28,8 +28,9 @@ class WorkerDecorator < ApplicationDecorator
 
   ##
   # Returns the worker status to aid in CSS class styling.
-  # If the parent project sidekiq is "stopped" then defaults to 'notok'
+  # If the parent project sidekiq is "stopped" then defaults to 'notok', otherwise 'ok'
+  # @return String
   def status
-    project.sidekiq_status == 'stopped' ? 'notok' : object.status
+    project.sidekiq_status == 'stopped' ? 'notok' : 'ok'
   end
 end

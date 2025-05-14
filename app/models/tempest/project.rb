@@ -56,7 +56,7 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   # -- Instance methods start --
 
   ##
-  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and erver status.
+  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and server status.
   def issue_detected
     git_ok = application_hash == sidekiq_hash
     sidekiq_ok = sidekiq_status == 'started'
