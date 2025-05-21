@@ -5,9 +5,13 @@ class BaseUploader < CarrierWave::Uploader::Base
 
   def self.display_image(file)
     if file&.file.present?
-      image = file.url(:thumb) if file.versions.include?(:thumb)
+      if file.versions.include?(:thumb)
+        file.url(:thumb)
+      else
+        file.url
+      end
     else
-      image = '#'
+      '#'
     end
   end
 

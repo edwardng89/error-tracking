@@ -1,6 +1,8 @@
 ##
 # Email Template Feature Model
 class Tempest::EmailTemplate < ApplicationRecord
+  # -- Additional custom code start --
+  # -- Additional custom code end --
   include RailsSortable::Model
   set_sortable :sort_order
   acts_as_paranoid
@@ -29,7 +31,6 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # @!scope class
   # Filter based on active status
   # @param status (Boolean) status param
-
   # @return (Scope)
   scope :filter_active, lambda { |status|
     where(active: status)
@@ -39,7 +40,6 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # @!scope class
   # Filter to search using keyword
   # @param keyword (String) keyword param
-
   # @return (Scope)
   scope :filter_search, lambda { |keyword|
     where('name ILIKE :keyword', keyword: "%#{keyword}%")
@@ -62,8 +62,4 @@ OR email_templates.token ILIKE :query", query: "%#{query}%")
   # -- Private methods start --
   # -- Private methods end --
   has_one :mosaico_project, class_name: 'Mosaico::Project', dependent: :destroy
-
-  validates_presence_of :mosaico_project, if: -> { content.blank? }, on: :update
-  validates_presence_of :content, if: -> { mosaico_project.blank? }, on: :update
-  validates_presence_of :name
 end

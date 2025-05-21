@@ -10,6 +10,8 @@
       </div>
       <div class="mvi-ibox-buttons">
         <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
           <% if can?(:create, CommunicationRecord) && @allow_create %>
             <%= link_to new_polymorphic_path([:communication_record]),
               class: 'btn btn-new' do %>
@@ -19,9 +21,9 @@
         </div>
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: communication_records_path, table_name: 'communication_records',
-              xls: communication_records_path(format: :xls),
-              csv: communication_records_path(format: :csv) } %>
+                       locals: { path: communication_records_path, table_name: 'communication_records',
+                                 xls: polymorphic_path([CommunicationRecord], format: :xls),
+                                 csv: polymorphic_path([CommunicationRecord], format: :csv)} %>
         <% end %>
       </div>
     </div>
@@ -42,9 +44,6 @@
             <thead>
               <tr>
                 <!-- table headings here -->
-                <% if can?(:read, CommunicationRecord) %>
-                  <th class="minimal"></th>
-                <% end %>
               </tr>
             </thead>
             <tbody >
@@ -54,7 +53,8 @@
             </tbody>
           </table>
           <div class="page-entry">
-            <%= page_entries_info(@communication_records) %>
+            <%= page_entries_info(@communication_records,
+                                      entry_name: CommunicationRecord.new.decorate.display_name) %>
           </div>
           <%= paginate(@communication_records, remote: true) %>
         </div>

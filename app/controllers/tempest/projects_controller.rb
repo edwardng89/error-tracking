@@ -1,7 +1,11 @@
 ##
 # Controller for {Project}
 class Tempest::ProjectsController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
+  has_scope :in_order, as: :sort, allow_blank: true, default: 'name'
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -13,16 +17,17 @@ class Tempest::ProjectsController < ApplicationController
 
   def index
     index_setup
-    @title = 'Projects'
+    @title ||= 'Projects'
 
     @projects = apply_scopes(@projects)
     respond_with(@projects) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @projects = @projects.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:projects])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -44,18 +49,24 @@ class Tempest::ProjectsController < ApplicationController
       end
       format.js do
         @projects = @projects.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:projects])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @projects
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @project
+    @title = "View #{@project}"
 
     return unless request.xhr?
 
@@ -68,25 +79,33 @@ class Tempest::ProjectsController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Project'
     return unless request.xhr?
 
-    render partial: 'quick_edit_form'
+    if @alternate_form.present?
+      render partial: "#{@alternate_form}_quick_edit_form"
+    else
+      render partial: 'quick_edit_form'
+    end
   end
 
   def create
-    @title = "Edit #{@project}"
+    @alt_list = project_params[:alt_list]
+    @alternate_form = project_params[:alternate_form]
 
     respond_to do |format|
       if @project.save
+        @title = "Edit #{@project}"
         format.html do
           if request.xhr?
-            row_partial = project_params[:alt_list].present? ? project_params[:alt_list] : 'project'
-            render partial: row_partial, locals: { "#{row_partial}": @project }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'project'
+            render partial: row_partial, locals: { "#{row_partial}": project },
+                   status: 200
           else
 
-            redirect_to edit_project_path(@project)
+            redirect_to edit_project_path(@project, alternate_form: @alternate_form)
 
           end
         end
@@ -94,11 +113,12 @@ class Tempest::ProjectsController < ApplicationController
           render json: { 'record_id': @project&.id }
         end
       else
+        @title = 'New Project'
         format.html do
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
+            render partial: form_file, status: 422
           else
-            @title = 'New Project'
             render action: :new
           end
         end
@@ -114,27 +134,34 @@ class Tempest::ProjectsController < ApplicationController
   def edit
     @title = "Edit #{@project}"
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
+
     return unless request.xhr?
 
     if params[:single_show_edit]
-      render partial: 'form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
     else
-      render partial: 'quick_edit_form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form')
     end
   end
 
   def update
+    @alt_list = project_params[:alt_list]
+    @alternate_form = project_params[:alternate_form]
+
     @title = "Edit #{@project}"
 
     respond_to do |format|
       if @project.update(project_params)
         format.html do
           if request.xhr?
-            row_partial = project_params[:alt_list].present? ? project_params[:alt_list] : 'project'
-            render partial: row_partial, locals: { "#{row_partial}": @project }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'project'
+            render partial: row_partial, locals: { "#{row_partial}": project },
+                   status: 200
           else
 
-            redirect_to edit_project_path(@project), notice: 'Project was successfully updated.'
+            redirect_to edit_project_path(@project, alternate_form: @alternate_form),
+                        notice: 'Project was successfully updated.'
 
           end
         end
@@ -145,10 +172,10 @@ class Tempest::ProjectsController < ApplicationController
 
       else
         format.html do
+          form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            render partial: form_file, status: 422
           else
-            @title = "Edit #{@project}"
             render action: :edit
           end
         end
@@ -168,6 +195,7 @@ class Tempest::ProjectsController < ApplicationController
 
   def index_setup
     @allow_create = true
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -184,7 +212,7 @@ class Tempest::ProjectsController < ApplicationController
   end
 
   def project_params
-    params.require(:project).permit(
+    full_attributes = [
       :active,
       :application_hash,
       :issue_email_last_sent_at,
@@ -194,9 +222,16 @@ class Tempest::ProjectsController < ApplicationController
       :sidekiq_status,
       :status_url,
       :watchdog_token,
+      { worker_log_ids: [] },
       { worker_ids: [] },
-      :alt_list
-    )
+      :alt_list,
+      :alternate_form
+    ]
+
+    params.require(:project)
+          .permit(*strong_accessible_params(@project,
+                                            Project,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

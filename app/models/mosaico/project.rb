@@ -9,7 +9,7 @@ module Mosaico
     end
 
     def template=(new_template)
-      template_name = new_template.name
+      new_template.name
       @template = new_template
     end
   end

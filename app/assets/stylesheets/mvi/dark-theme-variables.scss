@@ -8,6 +8,7 @@ $btn-new: #12A98C;
 $btn-save: #12A98C;
 $btn-close: #EDAB38;
 $btn-delete: #E04D2A;
+$btn-back: #9a9a9a;
 $btn-view: #27509e;
 $btn-go: #093655;
 $btn-more: #032d4b;
@@ -75,6 +76,13 @@ $sortable-icon-colour: inherit;
 $table-group-header: #bbf3d1;
 $total-row-colour: #0085ec;
 
+// Grouping
+$group-1-row-colour: #26509E;
+$group-1-font-colour: white;
+$group-2-row-colour: #EDAB38;
+$group-2-font-colour: white;
+$group-3-row-colour: #72ff50;
+
 // Action Buttons
 $action-button-container: gray;
 
@@ -87,3 +95,7 @@ $alert-danger-flash-background: #f7a3a3;
 $pagination-span-color: #929494;
 $pagination-a-color: #fafbff;
 $pagination-hover-color: darken(#1D7EC0, 10%);
+
+//Mindvision
+$mindvision-blue: #2580BE;
+$mindvision-dark-blue: #14517B;

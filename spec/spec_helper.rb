@@ -13,6 +13,23 @@
 # it.
 #
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
+# SimpleCov has to be required and started before anything else, config can (and needs to) come later
+require 'simplecov'
+require 'simplecov-console'
+SimpleCov.start 'rails'
+
+SimpleCov.formatters = [
+  SimpleCov::Formatter::HTMLFormatter,
+  SimpleCov::Formatter::Console # Prefer this over CSV
+]
+SimpleCov.refuse_coverage_drop
+SimpleCov::Formatter::Console.sort = 'path'
+SimpleCov::Formatter::Console.show_covered = true
+SimpleCov::Formatter::Console.max_rows = -1
+SimpleCov::Formatter::Console.missing_len = 20
+SimpleCov::Formatter::Console.use_colors = false
+SimpleCov::Formatter::Console.output_to_file = true
+
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest
@@ -60,7 +77,7 @@ RSpec.configure do |config|
   #
   #   # Limits the available syntax to the non-monkey patched syntax that is
   #   # recommended. For more details, see:
-  #   # https://relishapp.com/rspec/rspec-core/docs/configuration/zero-monkey-patching-mode
+  #   # https://rspec.info/features/3-12/rspec-core/configuration/zero-monkey-patching-mode/
   #   config.disable_monkey_patching!
   #
   #   # Many RSpec users commonly either run the entire suite or an individual
@@ -89,4 +106,5 @@ RSpec.configure do |config|
   #   # test failures related to randomization by passing the same `--seed` value
   #   # as the one that triggered the failure.
   #   Kernel.srand config.seed
+  config.example_status_persistence_file_path = 'spec/results.txt'
 end

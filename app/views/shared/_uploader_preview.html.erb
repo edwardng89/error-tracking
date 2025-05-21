@@ -3,7 +3,8 @@
     <span>
       <i class="fas fa-cloud-upload-alt"></i>
     </span>
-    <p>Drop file here or</p>
+    <% file_draggable = defined?(draggable) ? draggable == 'true' : true %>
+    <p><% if file_draggable %>Drop file here or<% end %></p>
     <div class="btn btn-upload"><span>Upload</span></div>
     <div class="hint"></div>
   </div>

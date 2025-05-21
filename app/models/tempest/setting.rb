@@ -1,8 +1,13 @@
 ##
 # Project Level Settings
 class Tempest::Setting < ApplicationRecord
+  # -- Additional custom code start --
+  # -- Additional custom code end --
   acts_as_paranoid
   stampable optional: true
+
+  mount_uploader :email_footer, FileUploader
+  mount_uploader :email_header, FileUploader
 
   belongs_to :email_verification, class_name: '::EmailTemplate', optional: true
 
@@ -17,8 +22,6 @@ class Tempest::Setting < ApplicationRecord
   # -- Sort methods start --
   # -- Sort methods end --
 
-  mount_uploader :email_footer, SignatureUploader
-  mount_uploader :email_header, SignatureUploader
   # -- Instance methods start --
   # -- Instance methods end --
 

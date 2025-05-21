@@ -1,0 +1,76 @@
+<tr  >
+  <!-- table columns here  -->
+  <% if can_access_attribute?(:worker_name) %>
+    <td class="text-left  ">
+      <%= worker_log.worker_name %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:arguments) %>
+    <td class="text-left  ">
+      <%= worker_log.arguments %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:last_run) %>
+    <td class="text-left  ">
+      <%= worker_log.last_run %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:next_run) %>
+    <td class="text-left  ">
+      <%= worker_log.next_run %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:worker_status) %>
+    <td class="text-left  ">
+      <%= worker_log.worker_status %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:application_git) %>
+    <td class="text-left  ">
+      <%= worker_log.application_git %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:sidekiq_git) %>
+    <td class="text-left  ">
+      <%= worker_log.sidekiq_git %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:sidekiq_status) %>
+    <td class="text-left  ">
+      <%= worker_log.sidekiq_status %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:server_status) %>
+    <td class="text-left  ">
+      <%= worker_log.server_status %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:overall_project_status) %>
+    <td class="text-left  ">
+      <%= worker_log.overall_project_status %>
+    </td>
+  <% end %>
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  <% if can?(:update,  (worker_log.respond_to?(:object) ? worker_log.object : worker_log) ) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([worker_log], alt_list: 'worker_log'  ) %>
+  <% elsif can?(:read,  (worker_log.respond_to?(:object) ? worker_log.object : worker_log) )  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([worker_log], alt_list: 'worker_log' ) %>
+  <% end %>
+  <td class="minimal">
+    <%= link_to('<span class="fa-stack"><i class="fa fa-search fa-stack-1x"></i></span>'.html_safe,
+                polymorphic_path([worker_log]),
+        title: 'Show worker_log', class: 'index-link') %>
+    <% if can?(:update, (worker_log.respond_to?(:object) ? worker_log.object : worker_log) ) %>
+      <%= link_to icon.html_safe, '#', title: 'Edit worker_log',
+                  class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name  } %>
+    <% end %>
+  </td>
+</tr>

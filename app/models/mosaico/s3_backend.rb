@@ -30,7 +30,7 @@ module Mosaico
         @directory.files.create(
           key: "uploads/mosaico/#{as}",
           body: File.open(source),
-          public: true
+          public: false
         )
       else
         FileUtils.mkdir_p(@base_path)

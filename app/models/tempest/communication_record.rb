@@ -1,6 +1,8 @@
 ##
 # Communication Record Model
 class Tempest::CommunicationRecord < ApplicationRecord
+  # -- Additional custom code start --
+  # -- Additional custom code end --
   acts_as_paranoid
   stampable optional: true
   validates_presence_of :to

@@ -1,6 +1,14 @@
-<% @source_model = params[:source_model] %>
+inActionModal = true;
+<% @source_model = params[:source_model]
+   @backdrop_close = params[:backdrop_close] || false
+%>
 $('.action-modal-content').html("<%= j (render partial: params[:content]) %>");
-$('#action-modal').modal('show', {backdrop: 'static', keyboard: false});
+// Manually adjusting the backdrop if we've defined this modal as backdrop close
+if (<%= @backdrop_close %>)
+$('#action-modal').removeAttr('data-bs-backdrop');
+$('#action-modal').on('hidden.bs.modal', function() {
+$('#action-modal').attr('data-bs-backdrop', 'static'); // Reset if adjusted above for other modals
+}).modal('show', { backdrop: <%= @backdrop_close %> ? '' : 'static', keyboard: false });
 setTimeout( function() {
 $('.btn').removeClass('button--loading');
 }, 1000);

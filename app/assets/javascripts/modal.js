@@ -64,6 +64,11 @@ var Modal = {
 $(document).on('click', 'a.modal-submit, a.modal-delete', function (e) {
   e.preventDefault();
   e.stopImmediatePropagation();
+
+  if ($('.multiselect_to').length)  {
+    $('.multiselect_to').find('option').prop('selected', true);
+  }
+
   var currentLink = $(this);
   var currentForm = currentLink.closest('form');
   var obj = null;
@@ -99,7 +104,7 @@ $(document).on('click', 'a.modal-submit, a.modal-delete', function (e) {
       if ((obj !== null && obj !== undefined)) {
         Modal.showError(obj['error']);
       } else {
-        $('.modal-content').html(event.responseText);
+        $('.mvi-form-modal').html(event.responseText);
       }
     }
   });
@@ -139,10 +144,18 @@ $(document).on('click', '.modal-btn', function() {
       if ($(source).hasClass('action-button')) {
         $('#myModal .modal-content').find('form').addClass('modal-reload');
       }
+      // The options we send to modal 'show' is useless below because the main content already has those
+      // set and it doesn't override them (should investigate this as could start from more common state
+      // and allow config here to adjust)
+      // Manually adjusting the backdrop if we've defined this modal as backdrop close
+      if (source.data('backdrop-close'))
+        $('#myModal').removeAttr('data-bs-backdrop');
+
       $('#myModal').on('hidden.bs.modal', function() {
         $('tr').removeClass('modal-row-editing');
         $('td').removeClass('modal-editing');
-      }).modal('show');
+        $('#myModal').attr('data-bs-backdrop', 'static'); // Reset if adjusted above for other modals
+      }).modal('show', { backdrop: $(this).data('backdrop-close') ? '' : 'static', keyboard: false });
 
       setTimeout( function(){
         $('.btn').removeClass('button--loading');

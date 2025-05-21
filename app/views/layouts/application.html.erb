@@ -104,20 +104,8 @@
             <%= yield %>
           </div>
         </div>
-        <div class="floating_help_button help-menu">
-          <%= link_to '<i class="fa fa-question-circle" aria-hidden="true"></i>'.html_safe, '#',
-                  "data-toggle" => "modal", 'data-target' => '#help-text-modal',
-                  'data-backdrop' => "false", 'data-keyboard' => "false", 'id' => "help-text-link",
-                  'data-help-url'=> help_text_url(id: @help_token),
-          'data-help-index-url' => help_texts_url,
-          'data-help-new-url' => new_help_text_url(token_to_add: @help_token),
-          'data-help-new-general-url' => new_help_text_url,
-            title: 'Help'
-      %>
-        </div>
         <%= render partial: '/help_texts/help_modal' %>
         <%= render partial: 'shared/quick_edit' %>
-        <%= render 'layouts/footer' %>
       </div>
       <%= render 'layouts/footer' %>
     </div>

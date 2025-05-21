@@ -6,9 +6,9 @@ module HelpTextHelper
 
     help_texts.each do |ht|
       s << '<li>'
-      s << link_to(polymorphic_path([ht]), class: 'js-help-text-nav-link') do
+      s << link_to(polymorphic_path([ht]), class: 'js-help-text-nav-link') {
         ht.name
-      end.html_safe
+      }.html_safe
       s << '</li>'
 
       s << render_tree(ht.children) if ht.children.any?

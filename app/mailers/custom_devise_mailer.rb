@@ -13,15 +13,15 @@ class CustomDeviseMailer < Devise::Mailer
     @user = @user.becomes(User) if @user.present? # Make sure it works for User
     if Setting.first&.email_verification.present?
       @template = Setting.first.email_verification
-      @no_layout = @template.template_type == 'template_editor' # Avoid layout wrapper if Mosaico
-      template_subject = @template.subject.presence || @template.name
+      @no_layout = @template.email_style == 'template_editor' # Avoid layout wrapper if Mosaico
+      template_subject = @template.email_subject.presence || @template.name
       subject = Liquid::Template.parse(template_subject.gsub(//, ''))
       # Sender should be a common method elsewhere, potentially Setting should fallback to mailer default too
-      sender = @template.from_email.presence || Setting.first.sender_address
+      sender = @template.email_from.presence || Setting.first.sender_address
 
-      @letter = @user.letters.create(email_template: @template)
-      mail(to: @user.email, from: sender, subject: subject.render('letter' => @letter),
-           template_path: 'letter_mailer', template_name: 'common_mail',
+      @comm = @user.comms.create(comm_template: @template)
+      mail(to: @user.email, from: sender, subject: subject.render('comm' => @comm),
+           template_path: 'comm_mailer', template_name: 'common_mail',
            reply_to: Setting.first.sender_address)
     else # Otherwise revert back to using the default Devise email
       action = :confirmation_instructions
@@ -43,13 +43,13 @@ class CustomDeviseMailer < Devise::Mailer
     @user = @user.becomes(User) if @user.present? # Make sure it works for User
     if Setting.first&.lost_password_email.present?
       @template = Setting.first.lost_password_email
-      @no_layout = @template.template_type == 'template_editor' # Avoid layout wrapper if Mosaico
-      template_subject = @template.subject.presence || @template.name
+      @no_layout = @template.email_style == 'template_editor' # Avoid layout wrapper if Mosaico
+      template_subject = @template.email_subject.presence || @template.name
       subject = Liquid::Template.parse(template_subject.gsub(//, ''))
-      sender = @template.from_email.presence || Setting.first.sender_address
-      @letter = @user.letters.create(email_template: @template)
-      mail(to: @user.email, from: sender, subject: subject.render('letter' => @letter),
-           template_path: 'letter_mailer', template_name: 'common_mail',
+      sender = @template.email_from.presence || Setting.first.sender_address
+      @comm = @user.comms.create(comm_template: @template)
+      mail(to: @user.email, from: sender, subject: subject.render('comm' => @comm),
+           template_path: 'comm_mailer', template_name: 'common_mail',
            reply_to: Setting.first.sender_address)
     else # Otherwise revert back to using the default Devise email
       action = :reset_password_instructions
@@ -71,13 +71,13 @@ class CustomDeviseMailer < Devise::Mailer
     @user = @user.becomes(User) if @user.present? # Make sure it works for User
     if Setting.first&.new_user.present?
       @template = Setting.first.new_user
-      @no_layout = @template.template_type == 'template_editor' # Avoid layout wrapper if Mosaico
-      template_subject = @template.subject.presence || @template.name
+      @no_layout = @template.email_style == 'template_editor' # Avoid layout wrapper if Mosaico
+      template_subject = @template.email_subject.presence || @template.name
       subject = Liquid::Template.parse(template_subject.gsub(//, ''))
-      sender = @template.from_email.presence || Setting.first.sender_address
-      @letter = @user.letters.create(email_template: @template)
-      mail(to: @user.email, from: sender, subject: subject.render('letter' => @letter),
-           template_path: 'letter_mailer', template_name: 'common_mail',
+      sender = @template.email_from.presence || Setting.first.sender_address
+      @comm = @user.comms.create(comm_template: @template)
+      mail(to: @user.email, from: sender, subject: subject.render('comm' => @comm),
+           template_path: 'comm_mailer', template_name: 'common_mail',
            reply_to: Setting.first.sender_address)
     else # Otherwise revert back to using the default Devise email
       action = :invitation_instructions

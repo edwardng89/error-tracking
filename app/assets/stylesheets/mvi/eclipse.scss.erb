@@ -235,6 +235,14 @@ td:last-child, th:last-child {
       }
     }
   }
+
+  .tree-row {
+    td:first-child {
+      &:before {
+        display: none;
+      }
+    }
+  }
 }
 
 .index-link {
@@ -256,6 +264,46 @@ td:last-child, th:last-child {
 .total {
   background-color: $total-row-colour!important;
   font-weight: bold;
+}
+
+.group {
+  font-weight: bold;
+}
+
+.group-1 {
+  // imports required to override mvi theme, which is using important, old theme css will need to be fixed first
+  background-color: $group-1-row-colour !important;
+  color: $group-1-font-colour !important;
+  font-size: 10pt !important;
+  padding-left: 10px !important;
+
+  a {
+    color: $group-1-font-colour;
+    text-decoration: none;
+    // overrides mvi theme styling
+    border: none !important;
+    font-size: 10pt !important;
+    font-weight: bold !important;
+  }
+}
+
+.group-2 {
+  background-color: $group-2-row-colour !important;
+  color: $group-2-font-colour !important;
+  font-size: 10pt !important;
+  padding-left: 10px !important;
+  a {
+    color: $group-2-font-colour;
+    text-decoration: none;
+    // overrides mvi theme styling
+    border: none !important;
+    font-size: 10pt !important;
+    font-weight: bold !important;
+  }
+}
+
+.group-3 {
+  background-color: $group-3-row-colour !important;
 }
 
 //filters
@@ -473,12 +521,24 @@ td:last-child, th:last-child {
 }
 
 .btn-custom {
-  background: var(--custom-color);
+  background: var(--custom-color, $btn-action); // For older browsers
+  background: linear-gradient(360deg, var(--custom-color, $btn-action),
+                              color-mix(in srgb, var(--custom-color, $btn-action) 98%, black 2%));
 
   &:before {
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     content: attr(data-btn-icon); // Copy Glyph from https://fontawesome.com/icons
+  }
+}
+
+.btn-reset-pass {
+  background-image: linear-gradient(360deg, $btn-action, darken($btn-action, 2%));
+
+  &:before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f1d8";
   }
 }
 
@@ -517,12 +577,13 @@ td:last-child, th:last-child {
 }
 
 .hint {
-  font-size: 8.5pt;
+  font-size: 8.0pt;
   color: $hint-colour;
   display: block;
-  line-height: 14px;
+  line-height: 12px;
   position: relative;
-  top: 5px;
+  top: 0;
+  margin-top: 2px;
 }
 
 .error {
@@ -636,6 +697,7 @@ td a, a {
   min-height: 42px;
 
   .select2-selection {
+    border-radius: $btn-border-radius !important; // Needed to solve display difference on focus
     background: $input-background;
     min-height: 42px;
 
@@ -674,15 +736,13 @@ td a, a {
   z-index: 9999999;
 }
 
-.multi-select {
-  .select2-selection--multiple {
-    padding-left: 45px;
-  }
+.select2-selection--multiple {
+  padding-left: 15px;
+}
 
-  .select2-selection__choice__remove {
-    left: 0 !important;
-    top: -8px !important;
-  }
+.select2-selection__choice__remove {
+  left: 0 !important;
+  top: -8px !important;
 }
 
 .mvi-checkboxes {
@@ -819,6 +879,7 @@ td a, a {
 
   .mvi_upload_input {
     border-radius: $btn-border-radius;
+    opacity: 0;
   }
   .input input {
     border-radius: $btn-border-radius;
@@ -891,20 +952,19 @@ td a, a {
   align-items: center;
 }
 
+.radio_buttons {
+  .radio {
+    margin-left: 10px;
 
-.radio {
-  border: $input-border 1px solid;
-  width: 60px;
-  height: 42px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  margin-left: 10px;
+    label {
+      margin-top: 5px;
+      position: relative;
+      align-items: center;
+      display: inline-flex;
 
-  label {
-    margin: 0;
-    input {
-      margin-right: 7px;
+      input {
+        margin-right: 7px;
+      }
     }
   }
 }
@@ -1060,8 +1120,6 @@ td a, a {
   font-size: 13px;
   z-index: 9999;
 
-  display: flex;
-
   li {
     overflow: hidden;
     white-space: nowrap;
@@ -1070,12 +1128,7 @@ td a, a {
     &:first-of-type {
       overflow: visible;
     }
-
-    &:last-of-type {
-      margin-left: auto;
-    }
   }
-
 
   a {
     display: block;
@@ -1084,6 +1137,10 @@ td a, a {
     text-decoration: none;
     cursor: pointer;
   }
+}
+
+.menu-logout {
+  margin-left: auto;
 }
 
 .no-touch .gn-menu-main a:hover, .no-touch .gn-menu li.gn-search-item:hover,
@@ -1266,6 +1323,7 @@ td a, a {
 .submenu-header {
   .gn-submenu {
     height: 0 !important;
+    display: none;
   }
 
   li {
@@ -1279,6 +1337,7 @@ td a, a {
 .active-submenu {
   .gn-submenu {
     height: inherit !important;
+    display: grid;
   }
 
   .active-submenu-li {
@@ -1346,6 +1405,12 @@ td a, a {
       }
     }
   }
+}
+
+li.logout-btn, li.switch-back-btn {
+  float: right;
+  border-right: none;
+  border-left: 1px solid $menu-border-color;
 }
 
 // Action Buttons
@@ -1466,6 +1531,12 @@ td a, a {
   }
 }
 
+.nested-form {
+  .nav-tabs {
+    position: initial;
+  }
+}
+
 .modal-dialog {
   display: flex !important;
   flex-flow: row nowrap;
@@ -1482,11 +1553,30 @@ td a, a {
 }
 
 #action-modal {
+  filter: drop-shadow(0 0 0.75rem black);
   margin-left: 25%;
   max-width: 50%;
 
   .ibox-header {
     max-width: 640px;
+  }
+}
+
+#individual-email {
+  .modal-dialog {
+    margin: auto;
+    position: relative;
+    top: 30%;
+  }
+
+  .modal-body {
+    input {
+      width: 100%;
+    }
+  }
+
+  .modal-header {
+    background-image: linear-gradient(360deg, $mindvision-blue, darken($mindvision-blue, 5%));
   }
 }
 
@@ -1557,6 +1647,17 @@ td a, a {
 th, td {
   &.money-value, &.date-value {
     text-align: right;
+  }
+}
+
+#help-text-modal {
+  top: 100%;
+  margin-left: 0;
+  max-width: 100%;
+  z-index: 9999;
+
+  .help-modal-content {
+    width: 680px;
   }
 }
 

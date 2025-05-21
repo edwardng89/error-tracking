@@ -1,8 +1,11 @@
 ##
 # Controller for {User}
 class Tempest::UsersController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :in_order, as: :sort, allow_blank: true, default: 'first_name'
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -14,16 +17,17 @@ class Tempest::UsersController < ApplicationController
 
   def index
     index_setup
-    @title = 'Users'
+    @title ||= 'Users'
 
     @users = apply_scopes(@users)
     respond_with(@users) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @users = @users.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:users])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -45,18 +49,24 @@ class Tempest::UsersController < ApplicationController
       end
       format.js do
         @users = @users.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:users])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @users
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @user
+    @title = "View #{@user}"
 
     return unless request.xhr?
 
@@ -69,27 +79,35 @@ class Tempest::UsersController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New User'
     return unless request.xhr?
 
-    render partial: 'quick_edit_form'
+    if @alternate_form.present?
+      render partial: "#{@alternate_form}_quick_edit_form"
+    else
+      render partial: 'quick_edit_form'
+    end
   end
 
   def create
-    @title = "Edit #{@user}"
+    @alt_list = user_params[:alt_list]
+    @alternate_form = user_params[:alternate_form]
 
     respond_to do |format|
       @user.skip_password_validation = true
       if @user.save
         @user.invite!(current_user)
+        @title = "Edit #{@user}"
         format.html do
           if request.xhr?
-            row_partial = user_params[:alt_list].present? ? user_params[:alt_list] : 'user'
-            render partial: row_partial, locals: { "#{row_partial}": @user }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'user'
+            render partial: row_partial, locals: { "#{row_partial}": user },
+                   status: 200
           else
 
-            redirect_to edit_user_path(@user)
+            redirect_to edit_user_path(@user, alternate_form: @alternate_form)
 
           end
         end
@@ -97,11 +115,12 @@ class Tempest::UsersController < ApplicationController
           render json: { 'record_id': @user&.id }
         end
       else
+        @title = 'New User'
         format.html do
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
+            render partial: form_file, status: 422
           else
-            @title = 'New User'
             render action: :new
           end
         end
@@ -117,27 +136,33 @@ class Tempest::UsersController < ApplicationController
   def edit
     @title = "Edit #{@user}"
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
+
     return unless request.xhr?
 
     if params[:single_show_edit]
-      render partial: 'form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
     else
-      render partial: 'quick_edit_form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form')
     end
   end
 
   def update
+    @alt_list = user_params[:alt_list]
+    @alternate_form = user_params[:alternate_form]
+
     @title = "Edit #{@user}"
 
     respond_to do |format|
       if @user.update(user_params)
         format.html do
           if request.xhr?
-            row_partial = user_params[:alt_list].present? ? user_params[:alt_list] : 'user'
-            render partial: row_partial, locals: { "#{row_partial}": @user }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'user'
+            render partial: row_partial, locals: { "#{row_partial}": user },
+                   status: 200
           else
 
-            redirect_to edit_user_path(@user), notice: 'User was successfully updated.'
+            redirect_to edit_user_path(@user, alternate_form: @alternate_form), notice: 'User was successfully updated.'
 
           end
         end
@@ -148,10 +173,10 @@ class Tempest::UsersController < ApplicationController
 
       else
         format.html do
+          form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            render partial: form_file, status: 422
           else
-            @title = "Edit #{@user}"
             render action: :edit
           end
         end
@@ -171,6 +196,7 @@ class Tempest::UsersController < ApplicationController
 
   def index_setup
     @allow_create = true
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -187,14 +213,20 @@ class Tempest::UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(
-      :email,
-      :first_name,
-      :last_name,
-      :password,
-      :role,
-      :alt_list
-    )
+    full_attributes = %i[
+      email
+      first_name
+      last_name
+      password
+      role
+      alt_list
+      alternate_form
+    ]
+
+    params.require(:user)
+          .permit(*strong_accessible_params(@user,
+                                            User,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

@@ -14,7 +14,7 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = '2516f9cfc7624a98ebf65f54abdf28e370e9250bf3afb358e87617c60becc02b8a28c435b5a83a301167715452766f7352fd6d61292355492d07744050b34607'
+  # config.secret_key = '54aa6a4b001695c39a5320e89b246310c9ab297b938b259473ec84deeab4fa3445d4b5dc7b9477f6e828a4d7f9598ccb40fc7462bb4b68f3599b39d1453990b4'
 
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -126,7 +126,7 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  # config.pepper = 'e1f289c1de9a63a25b12a15a0df2491f4298ae1cd657438ac86934b1f4b0f8a92a4a1887dc1333e48b84317c5f48583fe2131585661a6f78e412b099e20e5ae6'
+  # config.pepper = 'c3b4d0113c0b888f242ddad274ed31a0f09955bbec62016ac55ee22bd083abceb9490af4d1f04130d8df937cbb3240dd51dc145ce788236a7d5e6eacc71b4e75'
 
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
@@ -348,7 +348,7 @@ Devise.setup do |config|
   # ==> Hotwire/Turbo configuration
   # When using Devise with Hotwire/Turbo, the http status for error responses
   # and some redirects must match the following. The default in Devise for existing
-  # apps is `200 OK` and `302 Found respectively`, but new apps are generated with
+  # apps is `200 OK` and `302 Found` respectively, but new apps are generated with
   # these new defaults that match Hotwire/Turbo behavior.
   # Note: These might become the new default in future versions of Devise.
   config.responder.error_status = :unprocessable_entity

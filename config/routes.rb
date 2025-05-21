@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   extend CustomRoutes
   mount Mosaico::Engine => '/mosaico'
-  resources :email_templates do
+  resources :comm_templates do
     member do
       post :send_individual
       post :copy_template
@@ -22,10 +22,7 @@ Rails.application.routes.draw do
   patch '/destroy_uploads', to: 'application#destroy_uploads', as: :destroy_uploads
 
   get 'dashboard/index'
-
   devise_for :users, skip: :registrations, controllers: { sessions: 'sessions' }
-  resources :email_headers, only: :show
-  resources :email_footers, only: :show
   resources :communication_records, shallow: true
   resources :email_templates, shallow: true
   resources :help_texts, shallow: true do
@@ -35,11 +32,13 @@ Rails.application.routes.draw do
   end
 
   resources :workers, shallow: true
+  resources :worker_logs, shallow: true
   resources :projects, shallow: true do
     resources :workers, shallow: true
+    resources :worker_logs, shallow: true
   end
 
   resources :settings, shallow: true
   resources :users, shallow: true
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 end

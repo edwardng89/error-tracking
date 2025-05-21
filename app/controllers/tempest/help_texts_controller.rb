@@ -1,7 +1,10 @@
 ##
 # Controller for {HelpText}
 class Tempest::HelpTextsController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -13,16 +16,17 @@ class Tempest::HelpTextsController < ApplicationController
 
   def index
     index_setup
-    @title = 'Help Texts'
+    @title ||= 'Help Texts'
 
     @help_texts = apply_scopes(@help_texts)
     respond_with(@help_texts) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @help_texts = @help_texts.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:help_texts])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -44,18 +48,24 @@ class Tempest::HelpTextsController < ApplicationController
       end
       format.js do
         @help_texts = @help_texts.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:help_texts])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @help_texts
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @help_text
+    @title = "View #{@help_text}"
 
     return unless request.xhr?
 
@@ -68,12 +78,14 @@ class Tempest::HelpTextsController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Help Text'
   end
 
   def create
-    @title = "Edit #{@help_text}"
+    @alt_list = help_text_params[:alt_list]
+    @alternate_form = help_text_params[:alternate_form]
 
     respond_to do |format|
       if @help_text.save
@@ -96,20 +108,25 @@ class Tempest::HelpTextsController < ApplicationController
 
   def edit
     @title = "Edit #{@help_text}"
-    render partial: 'form' if request.xhr? && params[:single_show_edit]
+    return unless request.xhr? && params[:single_show_edit]
+
+    render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
   end
 
   def update
+    @alt_list = help_text_params[:alt_list]
+    @alternate_form = help_text_params[:alternate_form]
+
     @title = "Edit #{@help_text}"
 
     respond_to do |format|
       if @help_text.update(help_text_params)
         format.html do
-          redirect_to edit_help_text_path(@help_text), notice: 'Help Text was successfully updated.'
+          redirect_to edit_help_text_path(@help_text, alternate_form: @alternate_form),
+                      notice: 'Help Text was successfully updated.'
         end
       else
         format.html do
-          @title = "Edit #{@help_text}"
           render action: :edit
         end
       end
@@ -137,6 +154,7 @@ class Tempest::HelpTextsController < ApplicationController
 
   def index_setup
     @allow_create = false
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -153,15 +171,21 @@ class Tempest::HelpTextsController < ApplicationController
   end
 
   def help_text_params
-    params.require(:help_text).permit(
+    full_attributes = [
       :active,
       { child_ids: [] },
       :content,
       :help_text_id,
       :name,
       :token,
-      :alt_list
-    )
+      :alt_list,
+      :alternate_form
+    ]
+
+    params.require(:help_text)
+          .permit(*strong_accessible_params(@help_text,
+                                            HelpText,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

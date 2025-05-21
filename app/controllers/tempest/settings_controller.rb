@@ -1,7 +1,10 @@
 ##
 # Controller for {Setting}
 class Tempest::SettingsController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -13,16 +16,17 @@ class Tempest::SettingsController < ApplicationController
 
   def index
     index_setup
-    @title = 'Settings'
+    @title ||= 'Settings'
 
     @settings = apply_scopes(@settings)
     respond_with(@settings) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @settings = @settings.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:settings])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -44,18 +48,24 @@ class Tempest::SettingsController < ApplicationController
       end
       format.js do
         @settings = @settings.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:settings])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @settings
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @setting
+    @title = "View #{@setting}"
 
     return unless request.xhr?
 
@@ -68,12 +78,14 @@ class Tempest::SettingsController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Setting'
   end
 
   def create
-    @title = "Edit #{@setting}"
+    @alt_list = setting_params[:alt_list]
+    @alternate_form = setting_params[:alternate_form]
 
     respond_to do |format|
       if @setting.save
@@ -96,20 +108,25 @@ class Tempest::SettingsController < ApplicationController
 
   def edit
     @title = "Edit #{@setting}"
-    render partial: 'form' if request.xhr? && params[:single_show_edit]
+    return unless request.xhr? && params[:single_show_edit]
+
+    render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
   end
 
   def update
+    @alt_list = setting_params[:alt_list]
+    @alternate_form = setting_params[:alternate_form]
+
     @title = "Edit #{@setting}"
 
     respond_to do |format|
       if @setting.update(setting_params)
         format.html do
-          redirect_to edit_setting_path(@setting), notice: 'Setting was successfully updated.'
+          redirect_to edit_setting_path(@setting, alternate_form: @alternate_form),
+                      notice: 'Setting was successfully updated.'
         end
       else
         format.html do
-          @title = "Edit #{@setting}"
           render action: :edit
         end
       end
@@ -127,6 +144,7 @@ class Tempest::SettingsController < ApplicationController
 
   def index_setup
     @allow_create = false
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -143,16 +161,22 @@ class Tempest::SettingsController < ApplicationController
   end
 
   def setting_params
-    params.require(:setting).permit(
-      :email_footer,
-      :remove_email_footer,
-      :email_header,
-      :remove_email_header,
-      :email_signature,
-      :email_template_id,
-      :sender_address,
-      :alt_list
-    )
+    full_attributes = %i[
+      email_footer
+      remove_email_footer
+      email_header
+      remove_email_header
+      email_signature
+      email_template_id
+      sender_address
+      alt_list
+      alternate_form
+    ]
+
+    params.require(:setting)
+          .permit(*strong_accessible_params(@setting,
+                                            Setting,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

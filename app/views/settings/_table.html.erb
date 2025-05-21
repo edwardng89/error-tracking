@@ -10,6 +10,8 @@
       </div>
       <div class="mvi-ibox-buttons">
         <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
           <% if can?(:create, Setting) && @allow_create %>
             <%= link_to new_polymorphic_path([:setting]),
               class: 'btn btn-new' do %>
@@ -19,9 +21,9 @@
         </div>
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: settings_path, table_name: 'settings',
-              xls: settings_path(format: :xls),
-              csv: settings_path(format: :csv) } %>
+                       locals: { path: settings_path, table_name: 'settings',
+                                 xls: polymorphic_path([Setting], format: :xls),
+                                 csv: polymorphic_path([Setting], format: :csv)} %>
         <% end %>
       </div>
     </div>
@@ -54,7 +56,8 @@
             </tbody>
           </table>
           <div class="page-entry">
-            <%= page_entries_info(@settings) %>
+            <%= page_entries_info(@settings,
+                                      entry_name: Setting.new.decorate.display_name) %>
           </div>
           <%= paginate(@settings, remote: true) %>
         </div>

@@ -35,6 +35,20 @@ module Watchdog
     # Set encoding specifically for builds on Tempest Server
     config.encoding = 'utf-8'
 
+    config.autoload_paths += %W[#{config.root}/config/routes]
+
+    ##
+    # Make sure classy_enum enums get loaded
+    config.autoload_paths += %W[#{config.root}/app/enums]
+
+    ##
+    # Set timezone for project
+    config.time_zone = 'Adelaide'
+
+    ##
+    # Set encoding specifically for builds on Tempest Server
+    config.encoding = 'utf-8'
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 6.1
 

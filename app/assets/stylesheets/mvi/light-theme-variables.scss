@@ -27,7 +27,6 @@ $input-background: #ffffff;
 $input-font-colour: #39393a;
 $input-select-highlight-colour: #f1f1f1;
 $filter-font-colour: #f1f1f1;
-
 $tab-active-border: #9ecaed;
 $placeholder-colour: #9bb6c7;
 $input-border-active: #1D7EC0;
@@ -65,6 +64,7 @@ $primary-font-colour: #041927;
 $breadcrumb-colour: #8c8c8c;
 
 // Table
+
 $table-header-row: #1D7EC0;
 $table-even-stripping: #ffffff;
 $table-odd-stripping: #BBDAF3;
@@ -75,6 +75,13 @@ $header-font-colour: #eaeaea;
 $sortable-icon-colour: #1D7EC0;
 $table-group-header: #4d8d8a;
 $total-row-colour: #75bbbb;
+
+// Grouping
+$group-1-row-colour: #26509E;
+$group-1-font-colour: white;
+$group-2-row-colour: #EDAB38;
+$group-2-font-colour: white;
+$group-3-row-colour: #72ff50;
 
 // Action Buttons
 $action-button-container: #999999;
@@ -88,3 +95,7 @@ $alert-danger-flash-background: #f7a3a3;
 $pagination-span-color: #929494;
 $pagination-a-color: #fafbff;
 $pagination-hover-color: darken(#1D7EC0, 10%);
+
+//Mindvision
+$mindvision-blue: #2580BE;
+$mindvision-dark-blue: #14517B;

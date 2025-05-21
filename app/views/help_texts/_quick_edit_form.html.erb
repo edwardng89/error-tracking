@@ -3,6 +3,7 @@
     <!-- fields data go here -->
     <%= render partial: 'fields', locals: { f: f } %>
     <%= f.hidden_field :alt_list, value: @alt_list %>
+    <%= f.hidden_field :alternate_form, value: @alternate_form %>
   </div>
 <% end %>
 <!-- action buttons start -->

@@ -134,11 +134,13 @@ module SearchHelper
       label = label_tag(attribute, label_text + ': ', label_html)
     end
 
+    hint = options[:hint].present? ? content_tag(:span, options[:hint], class: 'hint') : ''
+
     if type == :select
       classes = 'form-group'
       options[:size]
       content =
-        content_tag(:div, label + field, class: 'control-wrapper').html_safe
+        content_tag(:div, label + field + hint, class: 'control-wrapper').html_safe
       select = content_tag(:div, content, class: classes + extra_class)
       content_tag(
         :div,
@@ -155,7 +157,7 @@ module SearchHelper
       content =
         content_tag(
           :div,
-          label + field,
+          label + field + hint,
           class: 'control-wrapper' + "#{' collection-radio' if type == :radio}"
         ).html_safe
       parent_content = content_tag(:div, content, class: 'form-group')

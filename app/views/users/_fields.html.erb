@@ -8,48 +8,63 @@
       <!-- fieldset code here -->  
       <div class="row mb20">
         <!-- fields go here -->
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :first_name, label: '<span></span> First Name'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% if can_access_attribute?(:first_name) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :first_name, label: '<span></span> First Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:first_name) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :last_name, label: '<span></span> Last Name'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:last_name) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :last_name, label: '<span></span> Last Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:last_name) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :email, label: '<span></span> Email'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:email) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :email, label: '<span></span> Email'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:email) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :password, label: '<span></span> Password'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:password) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :password, label: '<span></span> Password'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:password) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group selectdiv">
-            <div class="control-wrapper">
-              <%= f.input :role,
+        <% end %>
+        <% if can_access_attribute?(:role) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.input :role,
                   as: :select, collection: select_list(Role.all,
                                          f.object.role, 'enum'), label: '<span></span> Role'.html_safe,
-                  input_html: { class: ' select2 form-control'  } %>
+                  input_html: { class: ' select2 form-control'  },
+                  readonly: cannot_modify_attribute?(:role) %>
+              </div>
             </div>
           </div>
-        </div>
+        <% end %>
       </div>
       <% if @user.persisted? %>
         <div class="row mb20">
@@ -62,6 +77,7 @@
       <% end %>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
     </div>
   </div>
   <!-- /- ibox body -->

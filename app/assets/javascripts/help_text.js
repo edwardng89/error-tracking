@@ -40,7 +40,7 @@ var HelpText = {
 
     HelpText.ModalContent.Container.on('click', '.js-help-text-nav-link', HelpText.linkClicked);
     HelpText.ModalContent.Container.on('click', '.help-text--show-form--links a',
-        HelpText.showFormNavClicked);
+      HelpText.showFormNavClicked);
     HelpText.ModalContent.Container.on('submit', 'form', HelpText.submitForm);
   },
 
@@ -80,22 +80,33 @@ var HelpText = {
   loadIndex: function(e) {
     e.preventDefault();
     HelpText.loadContent(HelpText.Source.Index);
+
+    setTimeout( function(){
+      $('.button--loading').removeClass('button--loading');
+    }, 100);
   },
 
   loadNew: function(e) {
     e.preventDefault();
     HelpText.loadContent(HelpText.Source.New);
+
+    setTimeout( function(){
+      $('.button--loading').removeClass('button--loading');
+    }, 100);
   },
 
   loadNewGeneral: function(e) {
     e.preventDefault();
     HelpText.loadContent(HelpText.Source.NewGeneral);
+
+    setTimeout( function(){
+      $('.button--loading').removeClass('button--loading');
+    }, 100);
   },
   //
   // Takes in a URL and loads the content inside the modal.
   // Also shows the modal if not already shown.
   loadContent: function(contentSource) {
-    console.log(contentSource);
     HelpText.ModalContent.Container.data('current-url', contentSource);
     HelpText.ModalContent.LoadingIndicator.show();
     $.get(contentSource, {context: 'modal'}, function(content) {
@@ -128,7 +139,6 @@ var HelpText = {
     var errorMessage = form.find('.form-error');
     errorMessage.html('');
     submitButton.attr('disabled', true);
-    console.log('test');
     $.ajax({
       type: "POST",
       url: form.attr('action'),
@@ -224,10 +234,22 @@ $(document).ready(function() {
       });
     }, 500);
   });
+
+  // $('.help-modal-content').resizable({
+  //   minHeight: 100,
+  //   minWidth: 100,
+  // });
+
   $('.help-modal-content').resizable({
-    minHeight: 400,
-    minWidth: 343,
-  });
+    minWidth: 10,
+    minHeight: 10,
+    handles: 'se',
+  })
+
+  var launch = function () {
+    $modal.modal();
+  }
+
 
   $('.pin-help').on('click', function(e) {
 
@@ -247,6 +269,10 @@ $(document).ready(function() {
       data: { pinned: pinned },
       type: 'POST',
     });
+
+    setTimeout( function(){
+      $('.button--loading').removeClass('button--loading');
+    }, 100);
   });
 });
 

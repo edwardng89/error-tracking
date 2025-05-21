@@ -9,12 +9,10 @@ function menuCode() {
 
 function inputCode() {
   $('input[type=checkbox]').each(function () {
-    if (this.checked) {
-      $(this).closest('.checkbox').find('span').addClass('mvi-active-checkbox');
-    }
+    $(this).closest('.checkbox').find('span').toggleClass('mvi-active-checkbox', this.checked);
   });
 
-// Fixes issue where double click events were occuring
+  // Fixes issue where double click events were occuring
   $('.btn-more, .btn-add-all, .btn-add-one, .btn-remove-one, .btn-remove-all').unbind('click').bind('click', function () {
     setTimeout( function(){
       $('.button--loading').removeClass('button--loading');

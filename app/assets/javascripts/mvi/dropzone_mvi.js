@@ -19,7 +19,7 @@ function initDropzone() {
       autoProcessQueue: true,
       uploadMultiple: true,
       parallelUploads: 6,
-      previewsContainer: '#dropzonePreview',
+      previewsContainer: '.dropzonePreview',
       dictRemoveFile: '',
 
       // The setting up of the dropzone

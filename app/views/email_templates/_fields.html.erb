@@ -8,82 +8,110 @@
       <!-- fieldset code here -->  
       <div class="row mb20">
         <!-- fields go here -->
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :sort_order, label: '<span></span> Sort Order'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% if can_access_attribute?(:sort_order) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :sort_order, label: '<span></span> Sort Order'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:sort_order) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :name, label: '<span></span> Name'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:name) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :name, label: '<span></span> Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:name) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :from_email, label: '<span></span> From Email'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:from_email) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :from_email, label: '<span></span> From Email'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:from_email) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :subject, label: '<span></span> Subject'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:subject) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :subject, label: '<span></span> Subject'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:subject) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :description, label: '<span></span> Description'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:description) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :description, label: '<span></span> Description'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:description) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :token, label: '<span></span> Token'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:token) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :token, label: '<span></span> Token'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:token) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :content, label: '<span></span> Content'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:content) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :content, label: '<span></span> Content'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:content) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper">
-              <%= f.input :template_type, label: '<span></span> Template Type'.html_safe,
-                input_html: { class: ' form-control', spellcheck: true  } %>
+        <% end %>
+        <% if can_access_attribute?(:template_type) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :template_type, label: '<span></span> Template Type'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  readonly: cannot_modify_attribute?(:template_type) %>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="form-group">
-            <div class="control-wrapper mvi-checkboxes">
-              <%= f.input :active, label: '<span></span> Active'.html_safe,
+        <% end %>
+        <% if can_access_attribute?(:active) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper mvi-checkboxes">
+                <%= f.input :active, label: '<span></span> Active'.html_safe,
                   as: :boolean,
-                  input_html: { class: ' form-control text-left' } %>
+                  input_html: { class: ' form-control text-left' },
+                  readonly: cannot_modify_attribute?(:active) %>
+              </div>
             </div>
           </div>
-        </div>
+        <% end %>
       </div>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
     </div>
   </div>
   <!-- /- ibox body -->

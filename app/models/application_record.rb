@@ -1,9 +1,3 @@
-class ApplicationRecord < ActiveRecord::Base
+class ApplicationRecord < Tempest::ApplicationRecord
   self.abstract_class = true
-  include UserSortable
-  include ActiveModel::Dirty
-
-  include ClassyEnum::ActiveRecord
-
-  attr_accessor :alt_list
 end

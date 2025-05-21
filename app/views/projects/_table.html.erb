@@ -10,22 +10,31 @@
       </div>
       <div class="mvi-ibox-buttons">
         <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
           <% if can?(:create, Project) && @allow_create %>
-            <%= link_to '#', class: 'btn btn-new
-            modal-btn',
-                          data: {
-                            'form-url' => new_polymorphic_path([:project]),
-                            
-                   } do %>
-              Add New
+            <% if @full_edit_create %>
+              <%= link_to new_polymorphic_path([:project], alt_list: '' ),
+                            class: 'btn btn-add-new btn-new' do %>
+                Add New
+              <% end %>
+            <% else %>
+              <%= link_to '#', class: 'btn btn-new
+              modal-btn',
+                            data: {
+                              'form-url' => new_polymorphic_path([:project], alt_list: '' ),
+                              
+                     } do %>
+                Add New
+              <% end %>
             <% end %>
           <% end %>
         </div>
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: projects_path, table_name: 'projects',
-              xls: projects_path(format: :xls),
-              csv: projects_path(format: :csv) } %>
+                       locals: { path: projects_path, table_name: 'projects',
+                                 xls: polymorphic_path([Project], format: :xls),
+                                 csv: polymorphic_path([Project], format: :csv)} %>
         <% end %>
       </div>
     </div>
@@ -48,13 +57,27 @@
             <thead>
               <tr>
                 <!-- table headings here -->
-                <th class="text-left  ">Name</th>
-                <th class="text-left  ">Server Status</th>
-                <th class="text-left  ">Sidekiq Status</th>
-                <th class="text-left  ">Application Hash</th>
-                <th class="text-left  ">Sidekiq Hash</th>
-                <th class="text-right   minimal">Issue Email Last Sent At</th>
-                <th class="text-left   minimal">Active</th>
+                <% if can_access_attribute?(:name) %>              
+                  <th class="text-left  ">Name</th>
+                <% end %>
+                <% if can_access_attribute?(:server_status) %>              
+                  <th class="text-left  ">Server Status</th>
+                <% end %>
+                <% if can_access_attribute?(:sidekiq_status) %>              
+                  <th class="text-left  ">Sidekiq Status</th>
+                <% end %>
+                <% if can_access_attribute?(:application_hash) %>              
+                  <th class="text-left  ">Application Hash</th>
+                <% end %>
+                <% if can_access_attribute?(:sidekiq_hash) %>              
+                  <th class="text-left  ">Sidekiq Hash</th>
+                <% end %>
+                <% if can_access_attribute?(:issue_email_last_sent_at) %>              
+                  <th class="text-right   minimal">Issue Email Last Sent At</th>
+                <% end %>
+                <% if can_access_attribute?(:active) %>              
+                  <th class="text-left   minimal">Active</th>
+                <% end %>
                 <% if can?(:read, Project) %>
                   <th class="minimal"></th>
                 <% end %>
@@ -67,7 +90,8 @@
             </tbody>
           </table>
           <div class="page-entry">
-            <%= page_entries_info(@projects) %>
+            <%= page_entries_info(@projects,
+                                      entry_name: Project.new.decorate.display_name) %>
           </div>
           <%= paginate(@projects, remote: true) %>
         </div>

@@ -45,7 +45,7 @@ class CommunicationRecordWorker
 
       recent_mail.each do |mail|
         communication_source = mail.attr['BODY[HEADER.FIELDS (X-COMMUNICATION-SOURCE)]']
-          &.gsub('X-COMMUNICATION-SOURCE:', '')&.strip&.gsub(' ', '')
+                                   &.gsub('X-COMMUNICATION-SOURCE:', '')&.strip&.gsub(' ', '')
 
         # ENV Variable string does not maintain case with this check so downcase to match on name
         next unless communication_source.to_s.downcase == application_name.to_s.downcase

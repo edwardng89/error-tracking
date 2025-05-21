@@ -5,6 +5,7 @@
 :public_side: false
 :devise_selection: user
 :theme:
+- base
 - rails_6
 - bootstrap4
 - eclipse
@@ -15,14 +16,14 @@
 :site_logo: 
 :login_box_image: 
 :email_template_feature: true
-:released_to_production_on: 17 Nov 2022 at 12:00 AM
+:released_to_production_on: 14 May 2025 at 12:00 AM
 :manage_all: true
 :communication_record: true
 :default_to_email: errors@mindvision.com.au
 :chat_support_feature: false
 :custom_gems: gem 'curb'
 :custom_js_references: ''
-:sms_functionality: 
+:sms_functionality: false
 :custom_css_references: ''
 :multi_tenancy_object: 
 :api_enable: false
@@ -58,9 +59,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -91,9 +94,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -124,9 +129,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -157,9 +164,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -190,9 +199,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -223,9 +234,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -256,9 +269,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -289,9 +304,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -324,9 +341,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -357,9 +376,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -390,9 +411,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -423,9 +446,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -459,9 +484,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -492,9 +519,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -527,9 +556,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -562,9 +593,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -595,9 +628,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -628,9 +663,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -682,6 +719,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: from
@@ -707,6 +750,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: subject
@@ -732,6 +781,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: body
@@ -757,6 +812,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: sent_at
@@ -782,6 +843,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 5
     :method_record: received_at
@@ -807,6 +874,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 6
     :method_record: communication_recordable_id
@@ -832,6 +905,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 7
     :method_record: communication_recordable_type
@@ -857,6 +936,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns: []
   :group_columns: []
   :show_fields:
@@ -967,9 +1052,13 @@
   :nested_models: []
   :sortable: 
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: 
   :parent_models: []
   :allow_create: false
+  :full_edit_create: false
   :full_edit_page: false
   :total_sort_option: 
   :quick_edit_type: none
@@ -989,6 +1078,7 @@
   :hierarchy_structure: 
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -1015,6 +1105,8 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"communication_records","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
 - :title: email_template
   :description: Email Template Feature Model
   :resource: true
@@ -1043,9 +1135,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1076,9 +1170,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1109,9 +1205,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1142,9 +1240,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1175,9 +1275,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1208,9 +1310,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1241,9 +1345,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1274,9 +1380,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1307,9 +1415,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1345,9 +1455,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1383,9 +1495,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1416,9 +1530,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1451,9 +1567,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1484,9 +1602,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1517,9 +1637,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1550,9 +1672,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1585,9 +1709,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1618,9 +1744,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1651,9 +1779,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -1692,6 +1822,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: name
@@ -1717,6 +1853,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: from_email
@@ -1742,6 +1884,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: subject
@@ -1767,6 +1915,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: description
@@ -1792,6 +1946,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 5
     :method_record: token
@@ -1817,6 +1977,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 6
     :method_record: content
@@ -1842,6 +2008,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 7
     :method_record: template_type
@@ -1867,6 +2039,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 8
     :method_record: active
@@ -1892,6 +2070,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns: []
   :group_columns: []
   :show_fields:
@@ -2015,9 +2199,13 @@
   :nested_models: []
   :sortable: true
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: token
   :parent_models: []
   :allow_create: true
+  :full_edit_create: false
   :full_edit_page: true
   :total_sort_option: 
   :quick_edit_type: modal
@@ -2037,6 +2225,7 @@
   :hierarchy_structure: 
   :is_email_template: true
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -2063,6 +2252,8 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"email_templates","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
 - :title: help_text
   :description: |-
     Help Texts are used throughout the system so users with appropriate
@@ -2093,9 +2284,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2128,9 +2321,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2166,9 +2361,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: has_many
     :api_input: false
     :api_output: false
@@ -2201,9 +2398,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2236,9 +2435,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2269,9 +2470,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2302,9 +2505,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2335,9 +2540,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2368,9 +2575,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
@@ -2401,9 +2610,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2438,9 +2649,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2471,9 +2684,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2507,9 +2722,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2540,9 +2757,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2573,9 +2792,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2606,9 +2827,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2673,6 +2896,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: name
@@ -2698,6 +2927,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: token
@@ -2726,6 +2961,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: content
@@ -2751,6 +2992,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: active
@@ -2776,6 +3023,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns: []
   :group_columns: []
   :show_fields:
@@ -2847,9 +3100,13 @@
   :nested_models: []
   :sortable: 
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: name
   :parent_models: []
   :allow_create: false
+  :full_edit_create: false
   :full_edit_page: false
   :total_sort_option: 
   :quick_edit_type: none
@@ -2869,6 +3126,7 @@
   :hierarchy_structure: false
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -2895,6 +3153,8 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"help_texts","children_routes":[],"collections":[],"actions":[{"name":"save_help_modal_attributes","action_resource":"collection","action_type":"post"}]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
 - :title: project
   :description: Name of external application
   :resource: true
@@ -2923,9 +3183,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2957,9 +3219,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -2990,9 +3254,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3023,9 +3289,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3056,9 +3324,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3089,9 +3359,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3122,9 +3394,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3159,9 +3433,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3192,9 +3468,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3212,7 +3490,7 @@
     :type: sort_method
     :model: project
     :choices: 
-    :as_sort: false
+    :as_sort: true
     :original_name: name
     :true_label: 
     :attr_accessor: false
@@ -3225,9 +3503,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3258,9 +3538,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3292,9 +3574,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3313,15 +3597,15 @@
   - :name: retrieve_sidekiq_worker_status
     :description: 'Executes a Curl command to relevant applications to retrieve and
       update their sidekiq status and status of each worker. '
-    :code: "begin\r\n  http = Curl.get(status_url) do |http|\r\n    http.headers['Authorization']
-      = \"Token #{watchdog_token}\"\r\n    http.ssl_verify_host = false\r\n    http.ssl_verify_peer
-      = false\r\n  end\r\n\r\n  json = JSON.parse(http.body_str)\r\n\r\n  update!(application_hash:
-      json['application_hash'], server_status: 'online',\r\n    sidekiq_hash: json['sidekiq_hash'],
-      sidekiq_status: json['sidekiq_status'].downcase)\r\n\r\n  workers.map(&:really_destroy!)\r\n
-      \ json['worker_status'].each do |w|\r\n    workers.create!(name: w['worker'],
-      arguments: w['args'], last_run: w['last_run'], next_run: w['next_run'], status:
-      w['status'])\r\n  end\r\nrescue Curl::Err::ConnectionFailedError\r\n  update!(server_status:
-      'offline')\r\nend"
+    :code: "  workers.map(&:really_destroy!)\r\n\r\n  http = Curl.get(status_url)
+      do |http|\r\n    http.headers['Authorization'] = \"Token #{watchdog_token}\"\r\n
+      \   http.ssl_verify_host = false\r\n    http.ssl_verify_peer = false\r\n  end\r\n\r\n
+      \ json = JSON.parse(http.body_str)\r\n\r\n  update!(application_hash: json['application_hash'],
+      server_status: 'online',\r\n          sidekiq_hash: json['sidekiq_hash'], sidekiq_status:
+      json['sidekiq_status'].downcase)\r\n\r\n  json['worker_status'].each do |w|\r\n
+      \   workers.create!(name: w['worker'], arguments: w['args'], last_run: w['last_run'],
+      next_run: w['next_run'],\r\n                    status: w['status'])\r\n  end\r\nrescue
+      Curl::Err::ConnectionFailedError\r\n  update!(server_status: 'offline')"
     :column: false
     :type: instance_method
     :model: project
@@ -3339,9 +3623,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3372,9 +3658,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3421,9 +3709,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3454,9 +3744,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3503,9 +3795,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3536,9 +3830,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3569,9 +3865,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3602,9 +3900,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -3635,13 +3935,50 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
     :sort_order: 1044
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: worker_logs
+    :description: Worker Log Object Collections
+    :code: 
+    :column: false
+    :type: objects_collection
+    :model: project
+    :choices: 
+    :as_sort: false
+    :original_name: worker_log
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: has_many
+    :api_input: false
+    :api_output: false
+    :sort_order: 23377
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -3668,9 +4005,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: has_many
     :api_input: false
     :api_output: false
@@ -3695,6 +4034,19 @@
     :polymorphic_models: ''
     :imported_code: 
     :scope_code: 
+  - :parent_model: project
+    :child_model: worker_log
+    :relation: has_many
+    :optional: false
+    :name: ''
+    :dependant: restrict_with_error
+    :through_relation: 
+    :through_relation_type: 
+    :additional_params: ''
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: false
+    :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
   - :row: 1
@@ -3722,6 +4074,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 1
     :sort: 1
     :method_record: sidekiq_status
@@ -3747,6 +4105,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 2
     :sort: 2
     :method_record: watchdog_token
@@ -3772,6 +4136,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 2
     :sort: 3
     :method_record: status_url
@@ -3797,6 +4167,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 3
     :sort: 4
     :method_record: active
@@ -3822,6 +4198,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 5
     :method_record: server_status
@@ -3847,6 +4229,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 6
     :method_record: issue_email_last_sent_at
@@ -3872,6 +4260,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 7
     :method_record: application_hash
@@ -3897,6 +4291,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 8
     :method_record: sidekiq_hash
@@ -3922,6 +4322,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns:
   - :link: 
     :method_record: name
@@ -3944,10 +4350,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: 
+    :custom_row_class: 
   - :link: 
     :method_record: server_status
     :type: enum
@@ -3969,10 +4378,13 @@
     :method_record_type: enum
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: sidekiq_status
     :type: enum
@@ -3994,10 +4406,13 @@
     :method_record_type: enum
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: 
+    :custom_row_class: 
   - :link: 
     :method_record: application_hash
     :type: string
@@ -4019,10 +4434,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: sidekiq_hash
     :type: string
@@ -4044,10 +4462,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: issue_email_last_sent_at
     :type: datetime
@@ -4069,10 +4490,13 @@
     :method_record_type: datetime
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: active
     :type: boolean
@@ -4094,10 +4518,13 @@
     :method_record_type: boolean
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   :group_columns: []
   :show_fields:
   - :link: 
@@ -4220,14 +4647,42 @@
   :nested_models: []
   :sortable: false
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: name
   :parent_models: []
   :allow_create: true
-  :full_edit_page: false
+  :full_edit_create: false
+  :full_edit_page: true
   :total_sort_option: 
   :quick_edit_type: modal
   :include_show_screen: false
   :children_models:
+  - :parent_model: project
+    :model: worker_log
+    :shallow: false
+    :sort_option: 
+    :icon: ''
+    :title: Worker Logs
+    :expand: true
+    :custom_row_class: ''
+    :has_filters: true
+    :allow_create: false
+    :full_edit_create: false
+    :rows_limit: 25
+    :copy_button: true
+    :list_type: list
+    :csv_button: true
+    :excel_button: true
+    :pdf_button: true
+    :print_button: true
+    :hide_icon: false
+    :sort: 0
+    :alternate_list: 
+    :relationship: ''
+    :id: 865
+    :source_association: ''
   - :parent_model: project
     :model: worker
     :shallow: false
@@ -4235,8 +4690,10 @@
     :icon: ''
     :title: Workers
     :expand: false
+    :custom_row_class: 
     :has_filters: false
     :allow_create: false
+    :full_edit_create: false
     :rows_limit: 25
     :copy_button: false
     :list_type: list
@@ -4245,16 +4702,18 @@
     :pdf_button: false
     :print_button: false
     :hide_icon: false
-    :sort: 302
+    :sort: 1
     :alternate_list: 
     :relationship: ''
+    :id: 379
+    :source_association: ''
   :rows_limit: 25
   :copy_button: false
   :csv_button: false
   :excel_button: true
   :pdf_button: false
   :print_button: false
-  :sort_option: 
+  :sort_option: name
   :collapsible_default: ''
   :action_buttons: []
   :icon: sitemap
@@ -4262,6 +4721,7 @@
   :hierarchy_structure: false
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -4286,8 +4746,10 @@
   :api_fetch_all: false
   :multi_uploader: false
   :multi_upload_collection: 
-  :model_routes: '{"base_route":"projects","children_routes":[{"child_model":"workers","collection":""}],"collections":[],"actions":[]}'
-  :custom_display_name: 
+  :model_routes: '{"base_route":"projects","children_routes":[{"child_model":"workers","collection":""},{"child_model":"worker_logs","collection":""}],"collections":[],"actions":[]}'
+  :custom_display_name: ''
+  :api_serializers: []
+  :additional_custom_code: ''
 - :title: setting
   :description: Project Level Settings
   :resource: true
@@ -4316,9 +4778,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4349,9 +4813,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4382,9 +4848,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4415,9 +4883,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4448,9 +4918,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4460,14 +4932,7 @@
     :method_params: []
     :enum: 
     :state_machine: 
-    :image_uploader:
-      :name: signature
-      :description: 
-      :whitelist: jpg, jpeg, png
-      :types: []
-      :list_screen_image_size: 
-      :show_screen_image_size: 
-      :public: false
+    :image_uploader: 
   - :name: email_header
     :description: Header on emails
     :code: 
@@ -4488,9 +4953,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4500,14 +4967,7 @@
     :method_params: []
     :enum: 
     :state_machine: 
-    :image_uploader:
-      :name: signature
-      :description: 
-      :whitelist: jpg, jpeg, png
-      :types: []
-      :list_screen_image_size: 
-      :show_screen_image_size: 
-      :public: false
+    :image_uploader: 
   - :name: email_signature
     :description: Signature in emails
     :code: 
@@ -4528,9 +4988,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4540,14 +5002,7 @@
     :method_params: []
     :enum: 
     :state_machine: 
-    :image_uploader:
-      :name: signature
-      :description: 
-      :whitelist: jpg, jpeg, png
-      :types: []
-      :list_screen_image_size: 
-      :show_screen_image_size: 
-      :public: false
+    :image_uploader: 
   - :name: email_template
     :description: Email Template Reference
     :code: 
@@ -4568,9 +5023,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
@@ -4601,9 +5058,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4613,14 +5072,7 @@
     :method_params: []
     :enum: 
     :state_machine: 
-    :image_uploader:
-      :name: signature
-      :description: 
-      :whitelist: jpg, jpeg, png
-      :types: []
-      :list_screen_image_size: 
-      :show_screen_image_size: 
-      :public: false
+    :image_uploader: 
   - :name: updated
     :description: Decorator method of the combined updater and updated_at
     :code: 
@@ -4641,9 +5093,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4674,9 +5128,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4707,9 +5163,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -4774,6 +5232,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: email_footer
@@ -4799,6 +5263,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: email_signature
@@ -4824,6 +5294,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: sender_address
@@ -4849,6 +5325,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: email_template
@@ -4874,6 +5356,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns: []
   :group_columns: []
   :show_fields:
@@ -4945,9 +5433,13 @@
   :nested_models: []
   :sortable: 
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: 
   :parent_models: []
   :allow_create: false
+  :full_edit_create: false
   :full_edit_page: true
   :total_sort_option: 
   :quick_edit_type: none
@@ -4967,6 +5459,7 @@
   :hierarchy_structure: 
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -4993,6 +5486,8 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"settings","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
 - :title: user
   :description: User
   :resource: true
@@ -5021,9 +5516,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5054,9 +5551,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5087,9 +5586,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5120,9 +5621,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5153,9 +5656,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5186,9 +5691,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5219,9 +5726,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5252,9 +5761,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5285,9 +5796,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5320,9 +5833,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5353,9 +5868,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5398,9 +5915,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5431,9 +5950,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5464,9 +5985,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5497,9 +6020,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5538,6 +6063,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: last_name
@@ -5563,6 +6094,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: email
@@ -5588,6 +6125,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: password
@@ -5613,6 +6156,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: role
@@ -5638,6 +6187,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns:
   - :link: 
     :method_record: first_name
@@ -5660,10 +6215,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: 
+    :custom_row_class: 
   - :link: 
     :method_record: last_name
     :type: string
@@ -5685,10 +6243,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
     :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: email
     :type: string
@@ -5710,10 +6271,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
     :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: role
     :type: enum
@@ -5735,10 +6299,13 @@
     :method_record_type: enum
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   :group_columns: []
   :show_fields:
   - :link: 
@@ -5809,9 +6376,13 @@
   :nested_models: []
   :sortable: false
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: first_name
   :parent_models: []
   :allow_create: true
+  :full_edit_create: false
   :full_edit_page: false
   :total_sort_option: 
   :quick_edit_type: modal
@@ -5831,6 +6402,7 @@
   :hierarchy_structure: false
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -5867,9 +6439,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5902,9 +6476,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -5927,6 +6503,8 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"users","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
 - :title: worker
   :description: Workers
   :resource: true
@@ -5955,9 +6533,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
@@ -5988,9 +6568,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6021,9 +6603,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6054,9 +6638,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6087,9 +6673,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6120,9 +6708,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6153,9 +6743,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6186,9 +6778,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6219,9 +6813,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6252,9 +6848,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6285,9 +6883,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6318,9 +6918,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6351,9 +6953,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6384,9 +6988,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6438,6 +7044,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: name
@@ -6463,6 +7075,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: arguments
@@ -6488,6 +7106,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: last_run
@@ -6513,6 +7137,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: next_run
@@ -6538,6 +7168,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 5
     :method_record: status
@@ -6563,6 +7199,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns: []
   :group_columns: []
   :show_fields:
@@ -6652,8 +7294,10 @@
     :icon: ''
     :title: Workers
     :expand: false
+    :custom_row_class: 
     :has_filters: false
     :allow_create: false
+    :full_edit_create: false
     :rows_limit: 25
     :copy_button: false
     :list_type: list
@@ -6662,15 +7306,21 @@
     :pdf_button: false
     :print_button: false
     :hide_icon: false
-    :sort: 302
+    :sort: 1
     :alternate_list: 
     :relationship: ''
+    :id: 379
+    :source_association: ''
   :sortable: false
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: 
   :parent_models:
   - project
   :allow_create: true
+  :full_edit_create: false
   :full_edit_page: false
   :total_sort_option: 
   :quick_edit_type: modal
@@ -6690,6 +7340,7 @@
   :hierarchy_structure: false
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -6716,6 +7367,1823 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"workers","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 
+- :title: worker_log
+  :description: Logs of all check attempts
+  :resource: true
+  :pure_admin: true
+  :quick_edit: true
+  :userstamps: true
+  :timestamps: true
+  :method_records:
+  - :name: application_git
+    :description: Server - Application Git
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: application_git
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23380
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: arguments
+    :description: Arguments
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: arguments
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23384
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: by_sidekiq_status
+    :description: Filter by Sidekiq Status
+    :code: ''
+    :column: false
+    :type: scope_method
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: by_sidekiq_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23391
+    :technical_description: ''
+    :method_validations: []
+    :method_params:
+    - :param_type: String
+      :name: status
+      :description: Status
+      :sort: 1
+      :default_value: ''
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: by_worker_status
+    :description: Filter by Worker Status
+    :code: ''
+    :column: false
+    :type: scope_method
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: by_worker_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23390
+    :technical_description: ''
+    :method_validations: []
+    :method_params:
+    - :param_type: String
+      :name: status
+      :description: Status
+      :sort: 1
+      :default_value: ''
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created
+    :description: Decorator method of the combined creator and created_at
+    :code: 
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: created
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: created_at
+    :description: Timestamp of when record was created
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: created_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: creator
+    :description: The {User} who created the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: creator
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23373
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: date_from
+    :description: Date from
+    :code: ''
+    :column: false
+    :type: scope_method
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: date_from
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23392
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: date_to
+    :description: Date To
+    :code: ''
+    :column: false
+    :type: scope_method
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: date_to
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23393
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: deleter
+    :description: The {User} who deleted the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: deleter
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23375
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: last_run
+    :description: Worker Last Run
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: last_run
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23385
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: next_run
+    :description: Worker Next Run
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: next_run
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23388
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: overall_project_status
+    :description: Overall Project Status
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: overall_project_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23382
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: project
+    :description: Project Reference
+    :code: 
+    :column: true
+    :type: references
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: project
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: belongs_to
+    :api_input: false
+    :api_output: false
+    :sort_order: 23376
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: server_status
+    :description: Project - Server status
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: server_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23378
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sidekiq_git
+    :description: Project - Sidekiq Git
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: sidekiq_git
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23381
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: sidekiq_status
+    :description: Server Sidekiq Status
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: sidekiq_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23379
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated
+    :description: Decorator method of the combined updater and updated_at
+    :code: 
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: updated
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updated_at
+    :description: Timestamp of when record was updated last
+    :code: 
+    :column: true
+    :type: datetime
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: updated_at
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 1
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: updater
+    :description: The {User} who updated the record
+    :code: 
+    :column: true
+    :type: references
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: updater
+    :true_label: 
+    :attr_accessor: false
+    :false_label: 
+    :default_value: 
+    :callback: 
+    :change_on_method: false
+    :default_method: 
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: 
+    :return_type: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: 
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23374
+    :technical_description: 
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: worker_name
+    :description: Project - Worker Name
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: worker_name
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23383
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  - :name: worker_status
+    :description: Worker Status
+    :code: ''
+    :column: true
+    :type: string
+    :model: worker_log
+    :choices: 
+    :as_sort: false
+    :original_name: worker_status
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: 
+    :api_input: false
+    :api_output: false
+    :sort_order: 23386
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
+  :relationships:
+  - :parent_model: worker_log
+    :child_model: project
+    :relation: belongs_to
+    :optional: false
+    :name: ''
+    :dependant: 
+    :through_relation: 
+    :through_relation_type: 
+    :additional_params: 
+    :polymorphic_name: ''
+    :polymorphic_models: ''
+    :imported_code: 
+    :scope_code: 
+  :quick_edit_inputs: []
+  :form_inputs:
+  - :row: 1
+    :sort: 0
+    :method_record: project
+    :width: '3'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: project
+    :collection: 
+    :method_record_type: references
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 1
+    :sort: 1
+    :method_record: worker_name
+    :width: '5'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 1
+    :sort: 2
+    :method_record: arguments
+    :width: '4'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 2
+    :sort: 3
+    :method_record: last_run
+    :width: '3'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 2
+    :sort: 4
+    :method_record: next_run
+    :width: '3'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 2
+    :sort: 5
+    :method_record: worker_status
+    :width: '2'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 2
+    :sort: 6
+    :method_record: sidekiq_status
+    :width: '2'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 2
+    :sort: 7
+    :method_record: server_status
+    :width: '2'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 3
+    :sort: 8
+    :method_record: application_git
+    :width: '4'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 3
+    :sort: 9
+    :method_record: sidekiq_git
+    :width: '4'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 3
+    :sort: 10
+    :method_record: overall_project_status
+    :width: '4'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: read_only
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 4
+    :sort: 11
+    :method_record: created
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: ''
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 4
+    :sort: 12
+    :method_record: updated
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: ''
+    :input_size: 
+    :tab_index: 
+    :method_record_model: 
+    :collection: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  :table_columns:
+  - :link: 
+    :method_record: worker_name
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 0
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: arguments
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 1
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: last_run
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 2
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: next_run
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 3
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: worker_status
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 4
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: application_git
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 5
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: sidekiq_git
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 6
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: sidekiq_status
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 7
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: server_status
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 8
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: overall_project_status
+    :type: string
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 9
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: 
+    :full_edit_page: 
+    :editable: false
+    :collection_record: 
+    :method_record_type: string
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  :group_columns: []
+  :show_fields:
+  - :link: 
+    :method_record: project
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 0
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: server_status
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 1
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: sidekiq_status
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 2
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: application_git
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 3
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: sidekiq_git
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: overall_project_status
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 5
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: worker_name
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 6
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: arguments
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 7
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: last_run
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 8
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: worker_status
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 9
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: next_run
+    :type: string
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 10
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
+    :custom_code: 
+  :nested_models:
+  - :parent_model: project
+    :model: worker_log
+    :shallow: false
+    :sort_option: 
+    :icon: ''
+    :title: Worker Logs
+    :expand: true
+    :custom_row_class: ''
+    :has_filters: true
+    :allow_create: false
+    :full_edit_create: false
+    :rows_limit: 25
+    :copy_button: true
+    :list_type: list
+    :csv_button: true
+    :excel_button: true
+    :pdf_button: true
+    :print_button: true
+    :hide_icon: false
+    :sort: 0
+    :alternate_list: 
+    :relationship: ''
+    :id: 865
+    :source_association: ''
+  :sortable: false
+  :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
+  :to_s_alias: 
+  :parent_models:
+  - project
+  :allow_create: false
+  :full_edit_create: false
+  :full_edit_page: false
+  :total_sort_option: 
+  :quick_edit_type: modal
+  :include_show_screen: true
+  :children_models: []
+  :rows_limit: 25
+  :copy_button: false
+  :csv_button: false
+  :excel_button: true
+  :pdf_button: false
+  :print_button: false
+  :sort_option: 
+  :collapsible_default: ''
+  :action_buttons: []
+  :icon: ''
+  :hierarchy_sort_column: 
+  :hierarchy_structure: false
+  :is_email_template: false
+  :alternate_lists: []
+  :alternate_forms: []
+  :list_filters:
+  - :sort: 0
+    :name: Date From
+    :filter_label: Date From
+    :filter_type: date_filter
+    :scope_option: 
+    :sort_option: 
+    :filter_scope: date_from
+    :method_record: 
+    :hidden: false
+    :hint: ''
+    :method_type: 
+    :option_for_select: ''
+    :sort_option_type: 
+    :size: 
+    :filter_scope_to: 
+    :default_value: ''
+    :default_value_date_to: 
+    :referenced_model: 
+    :values: []
+    :display_identifier: 
+    :context_reference: 
+  - :sort: 1
+    :name: Date To
+    :filter_label: Date To
+    :filter_type: date_filter
+    :scope_option: 
+    :sort_option: 
+    :filter_scope: date_to
+    :method_record: 
+    :hidden: false
+    :hint: ''
+    :method_type: 
+    :option_for_select: ''
+    :sort_option_type: 
+    :size: 
+    :filter_scope_to: 
+    :default_value: ''
+    :default_value_date_to: 
+    :referenced_model: 
+    :values: []
+    :display_identifier: 
+    :context_reference: 
+  - :sort: 2
+    :name: Worker Status
+    :filter_label: Worker Status
+    :filter_type: select_filter
+    :scope_option: 
+    :sort_option: 
+    :filter_scope: by_worker_status
+    :method_record: 
+    :hidden: false
+    :hint: ''
+    :method_type: 
+    :option_for_select: ''
+    :sort_option_type: 
+    :size: 
+    :filter_scope_to: 
+    :default_value: ''
+    :default_value_date_to: 
+    :referenced_model: 
+    :values:
+    - :label: Running
+      :value: running
+      :position: 3
+    - :label: Not Ok
+      :value: not_ok
+      :position: 2
+    - :label: Ok
+      :value: ok
+      :position: 1
+    :display_identifier: 
+    :context_reference: 
+  - :sort: 3
+    :name: Sidekiq Status
+    :filter_label: Sidekiq Status
+    :filter_type: select_filter
+    :scope_option: 
+    :sort_option: 
+    :filter_scope: by_sidekiq_status
+    :method_record: 
+    :hidden: false
+    :hint: ''
+    :method_type: 
+    :option_for_select: ''
+    :sort_option_type: 
+    :size: 
+    :filter_scope_to: 
+    :default_value: ''
+    :default_value_date_to: 
+    :referenced_model: 
+    :values:
+    - :label: stopped
+      :value: stopped
+      :position: 2
+    - :label: Started
+      :value: started
+      :position: 1
+    :display_identifier: 
+    :context_reference: 
+  :index_screen_reference: 
+  :default_to_edit_screen: false
+  :form_screen_reference: 
+  :show_screen_reference: 
+  :inherited: false
+  :inherited_model: 
+  :change_on_list: false
+  :change_on_form: false
+  :change_on_show: false
+  :imported_model: 
+  :single_show_edit: true
+  :support_model: false
+  :liquid_tokens: []
+  :inherit_parent_form: 
+  :is_chat_feature: false
+  :display_name: Worker Log
+  :api_create: false
+  :api_update: false
+  :api_delete: false
+  :api_fetch: false
+  :api_fetch_all: false
+  :multi_uploader: false
+  :multi_upload_collection: 
+  :model_routes: '{"base_route":"worker_logs","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: ''
+  :api_serializers: []
+  :additional_custom_code: ''
 :controller_records:
 - :title: communication_record
   :admin: 
@@ -6725,6 +9193,7 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: 
+  :additional_custom_code: 
 - :title: email_template
   :admin: 
   :description: Controller for {EmailTemplate}
@@ -6733,6 +9202,7 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: 
+  :additional_custom_code: 
 - :title: help_text
   :admin: 
   :description: Controller for {HelpText}
@@ -6756,8 +9226,13 @@
     :input_parameters: 
     :api_action: false
     :comment: 
+    :api_serializer: 
+    :api_parent_model: 
+    :api_inputs: []
+    :api_http_responses: 
   :controller_filters: []
   :stylesheet_rules: 
+  :additional_custom_code: 
 - :title: project
   :admin: false
   :description: Controller for {Project}
@@ -6766,6 +9241,7 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: ''
+  :additional_custom_code: 
 - :title: setting
   :admin: 
   :description: Controller for {Setting}
@@ -6774,6 +9250,7 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: 
+  :additional_custom_code: 
 - :title: user
   :admin: 
   :description: Controller for {User}
@@ -6782,6 +9259,7 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: 
+  :additional_custom_code: 
 - :title: worker
   :admin: 
   :description: Controller for {Worker}
@@ -6790,40 +9268,29 @@
   :action_records: []
   :controller_filters: []
   :stylesheet_rules: 
-:user_id: 4
+  :additional_custom_code: 
+- :title: worker_log
+  :admin: 
+  :description: Controller for {WorkerLog}
+  :quick_edit: true
+  :project_id: 72
+  :action_records: []
+  :controller_filters: []
+  :stylesheet_rules: 
+  :additional_custom_code: 
+:user_id: 30
 :display_name: Watchdog
 :root_path_url: ''
 :project_changes:
-- :model: project
-  :method_record: sidekiq_hash
-  :method_type: string
-  :change_type: added_method
-  :past_value: 
-  :new_value: 
-- :model: project
-  :method_record: application_hash
-  :method_type: string
-  :change_type: added_method
-  :past_value: 
-  :new_value: 
-- :model: project
-  :method_record: issue_email_last_sent_at
+- :model: worker_log
+  :method_record: 
   :method_type: 
-  :change_type: updated_name
-  :past_value: issue_last_sent_at
-  :new_value: issue_email_last_sent_at
-- :model: project
-  :method_record: issue_email_last_sent_at
-  :method_type: datetime
-  :change_type: added_method
+  :change_type: added_model
   :past_value: 
   :new_value: 
-- :model: project
-  :method_record: server_status
-  :method_type: enum
-  :change_type: added_method
-  :past_value: 
-  :new_value: 
+:access_control_model: 
+:access_control_attributes: false
+:context_switching: false
 :menus:
 - :id: 1302
   :name: Project
@@ -6850,6 +9317,19 @@
   :model: User
   :params: 
   :menu_controller: users
+  :menu_action: 
+- :id: 4180
+  :name: Worker Log
+  :path: worker-logs
+  :custom_path: 
+  :description: Menu for Worker Log
+  :position: 
+  :icon: ''
+  :parent: 
+  :children?: false
+  :model: WorkerLog
+  :params: 
+  :menu_controller: worker_logs
   :menu_action: 
 :placeholders: []
 :tokens_models:
@@ -6881,9 +9361,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6914,9 +9396,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6947,9 +9431,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -6980,9 +9466,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7013,9 +9501,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7046,9 +9536,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7079,9 +9571,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7112,9 +9606,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7145,9 +9641,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7180,9 +9678,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7213,9 +9713,11 @@
     :inherited_model: false
     :imported_code: false
     :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: ''
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7258,9 +9760,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7291,9 +9795,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7324,9 +9830,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7357,9 +9865,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7398,6 +9908,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 1
     :method_record: last_name
@@ -7423,6 +9939,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 2
     :method_record: email
@@ -7448,6 +9970,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 3
     :method_record: password
@@ -7473,6 +10001,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   - :row: 
     :sort: 4
     :method_record: role
@@ -7498,6 +10032,12 @@
     :tab_title: 
     :display_identifier: 
     :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns:
   - :link: 
     :method_record: first_name
@@ -7520,10 +10060,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: 
+    :custom_row_class: 
   - :link: 
     :method_record: last_name
     :type: string
@@ -7545,10 +10088,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
     :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: email
     :type: string
@@ -7570,10 +10116,13 @@
     :method_record_type: string
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
     :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   - :link: 
     :method_record: role
     :type: enum
@@ -7595,10 +10144,13 @@
     :method_record_type: enum
     :scope_option: 
     :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
     :display_identifier: 
-    :display_format: ''
+    :display_format: 
     :custom_code: ''
     :display_priority: ''
+    :custom_row_class: 
   :group_columns: []
   :show_fields:
   - :link: 
@@ -7669,9 +10221,13 @@
   :nested_models: []
   :sortable: false
   :nested_form_ids: []
+  :nested_form_relations: []
+  :nested_form_names: []
+  :custom_row_class: 
   :to_s_alias: first_name
   :parent_models: []
   :allow_create: true
+  :full_edit_create: false
   :full_edit_page: false
   :total_sort_option: 
   :quick_edit_type: modal
@@ -7691,6 +10247,7 @@
   :hierarchy_structure: false
   :is_email_template: false
   :alternate_lists: []
+  :alternate_forms: []
   :list_filters: []
   :index_screen_reference: 
   :default_to_edit_screen: false
@@ -7727,9 +10284,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7762,9 +10321,11 @@
     :inherited_model: false
     :imported_code: 
     :return_type: 
+    :display_format_group: 
+    :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :return_display_format: 
+    :label: 
     :relation_type: 
     :api_input: false
     :api_output: false
@@ -7787,3 +10348,5 @@
   :multi_upload_collection: 
   :model_routes: '{"base_route":"users","children_routes":[],"collections":[],"actions":[]}'
   :custom_display_name: 
+  :api_serializers: []
+  :additional_custom_code: 

@@ -10,6 +10,8 @@
       </div>
       <div class="mvi-ibox-buttons">
         <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
           <% if can?(:create, HelpText) && @allow_create %>
             <%= link_to new_polymorphic_path([:help_text]),
               class: 'btn btn-new' do %>
@@ -19,9 +21,9 @@
         </div>
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: help_texts_path, table_name: 'help_texts',
-              xls: help_texts_path(format: :xls),
-              csv: help_texts_path(format: :csv) } %>
+                       locals: { path: help_texts_path, table_name: 'help_texts',
+                                 xls: polymorphic_path([HelpText], format: :xls),
+                                 csv: polymorphic_path([HelpText], format: :csv)} %>
         <% end %>
       </div>
     </div>
@@ -42,9 +44,6 @@
             <thead>
               <tr>
                 <!-- table headings here -->
-                <% if can?(:read, HelpText) %>
-                  <th class="minimal"></th>
-                <% end %>
               </tr>
             </thead>
             <tbody >
@@ -54,7 +53,8 @@
             </tbody>
           </table>
           <div class="page-entry">
-            <%= page_entries_info(@help_texts) %>
+            <%= page_entries_info(@help_texts,
+                                      entry_name: HelpText.new.decorate.display_name) %>
           </div>
           <%= paginate(@help_texts, remote: true) %>
         </div>

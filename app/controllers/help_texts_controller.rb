@@ -102,6 +102,7 @@ class HelpTextsController < ApplicationController
 
   private
 
+  # FIXME: update to new attribute access handling
   def help_text_params
     params.require(:help_text).permit(:name, :token, :permission, :content, :active, :parent_id)
   end

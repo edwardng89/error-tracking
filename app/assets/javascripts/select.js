@@ -11,7 +11,7 @@
 function selectHandling() {
   $('select.select2').each(function () {
     if (!$(this).hasClass('select2-hidden-accessible') && !$(this).data('select2')) {
-      var maximum_length = parseInt($(this).data('max-length')) || 50;
+      var maximum_length = parseInt($(this).data('max-length')) || 200;
       if (parseInt($(this).data('selection-length')) > maximum_length &&
         $(this).data('autocomplete-url') != undefined) {
         var identifier = $(this).data('text-identifier');

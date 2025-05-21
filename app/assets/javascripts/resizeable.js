@@ -17,8 +17,8 @@ function resizeable() {
     p.appendChild(resizerIcon);
     resizerIcon.addEventListener('mousedown', initDrag, false);
     resizer.addEventListener('mousedown', initDrag, false);
-    resizerIcon.addEventListener('touchstart', initDragMobile, false);
-    resizer.addEventListener('touchstart', initDragMobile, false);
+    resizerIcon.addEventListener('touchstart', initDragMobile, { once: false, passive: true });
+    resizer.addEventListener('touchstart', initDragMobile, { once: false, passive: true });
     var height = Cookie.getCookie('height' + fileName);
     if (height.length > 0) {
       QuickEdit.HEIGHT_MULTIPLIER = 0.9;

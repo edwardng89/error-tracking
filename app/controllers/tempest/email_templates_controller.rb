@@ -1,8 +1,11 @@
 ##
 # Controller for {EmailTemplate}
 class Tempest::EmailTemplatesController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :in_order, as: :sort, allow_blank: true, default: 'sort_order'
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -14,16 +17,17 @@ class Tempest::EmailTemplatesController < ApplicationController
 
   def index
     index_setup
-    @title = 'Email Templates'
+    @title ||= 'Email Templates'
 
     @email_templates = apply_scopes(@email_templates)
     respond_with(@email_templates) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @email_templates = @email_templates.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:email_templates])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -45,18 +49,24 @@ class Tempest::EmailTemplatesController < ApplicationController
       end
       format.js do
         @email_templates = @email_templates.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:email_templates])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @email_templates
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @email_template
+    @title = "View #{@email_template}"
 
     return unless request.xhr?
 
@@ -69,25 +79,33 @@ class Tempest::EmailTemplatesController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Email Template'
     return unless request.xhr?
 
-    render partial: 'quick_edit_form'
+    if @alternate_form.present?
+      render partial: "#{@alternate_form}_quick_edit_form"
+    else
+      render partial: 'quick_edit_form'
+    end
   end
 
   def create
-    @title = "Edit #{@email_template}"
+    @alt_list = email_template_params[:alt_list]
+    @alternate_form = email_template_params[:alternate_form]
 
     respond_to do |format|
       if @email_template.save
+        @title = "Edit #{@email_template}"
         format.html do
           if request.xhr?
-            row_partial = email_template_params[:alt_list].present? ? email_template_params[:alt_list] : 'email_template'
-            render partial: row_partial, locals: { "#{row_partial}": @email_template }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'email_template'
+            render partial: row_partial, locals: { "#{row_partial}": email_template },
+                   status: 200
           else
 
-            redirect_to edit_email_template_path(@email_template)
+            redirect_to edit_email_template_path(@email_template, alternate_form: @alternate_form)
 
           end
         end
@@ -95,11 +113,12 @@ class Tempest::EmailTemplatesController < ApplicationController
           render json: { 'record_id': @email_template&.id }
         end
       else
+        @title = 'New Email Template'
         format.html do
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
+            render partial: form_file, status: 422
           else
-            @title = 'New Email Template'
             render action: :new
           end
         end
@@ -115,27 +134,34 @@ class Tempest::EmailTemplatesController < ApplicationController
   def edit
     @title = "Edit #{@email_template}"
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
+
     return unless request.xhr?
 
     if params[:single_show_edit]
-      render partial: 'form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
     else
-      render partial: 'quick_edit_form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form')
     end
   end
 
   def update
+    @alt_list = email_template_params[:alt_list]
+    @alternate_form = email_template_params[:alternate_form]
+
     @title = "Edit #{@email_template}"
 
     respond_to do |format|
       if @email_template.update(email_template_params)
         format.html do
           if request.xhr?
-            row_partial = email_template_params[:alt_list].present? ? email_template_params[:alt_list] : 'email_template'
-            render partial: row_partial, locals: { "#{row_partial}": @email_template }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'email_template'
+            render partial: row_partial, locals: { "#{row_partial}": email_template },
+                   status: 200
           else
 
-            redirect_to edit_email_template_path(@email_template), notice: 'Email Template was successfully updated.'
+            redirect_to edit_email_template_path(@email_template, alternate_form: @alternate_form),
+                        notice: 'Email Template was successfully updated.'
 
           end
         end
@@ -146,10 +172,10 @@ class Tempest::EmailTemplatesController < ApplicationController
 
       else
         format.html do
+          form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            render partial: form_file, status: 422
           else
-            @title = "Edit #{@email_template}"
             render action: :edit
           end
         end
@@ -163,73 +189,13 @@ class Tempest::EmailTemplatesController < ApplicationController
   end
 
   # -- custom_actions_starts --
-  ##
-  # Send individual test email using template
-  def send_individual
-    email_addresses = params[:email_addresses].split(',') if params[:email_addresses].present?
-    valid_chars = "[a-z0-9!#\$%&'*+\/=?^_`{|}~-]"
-    email_regex = /^#{valid_chars}+(?:\.#{valid_chars
-                                        }+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
-
-    sent_addresses = []
-    if email_addresses.present?
-      email_addresses.each do |address|
-        address = address.gsub(' ', '')
-        next unless address.match(email_regex).present?
-
-        sent_addresses.push(address)
-        TestEmailMailer
-          .test_email(@email_template.id, params[:subject]
-            .presence || @email_template.subject, address).deliver
-      end
-      failed_to_send = email_addresses.reject { |e| sent_addresses.include?(e.gsub(' ', '')) }
-      flash[:notice] = "Email was sent to #{sent_addresses.join(', ')} #{ if failed_to_send.any?
-                                                                            'failed to send to' <<
-      failed_to_send.join(', ')
-                                                                          end }"
-    else
-      flash[:notice] = 'Email failed to send, no valid addresses to send this email to'
-    end
-    redirect_to email_template_path(@email_template)
-  end
-
-  ##
-  # Creates a copy of an email template
-  def copy_template
-    new_template = @email_template.dup
-    new_template.name = 'Copy of ' + @email_template.name
-    new_template.token = nil
-    new_template.save!
-
-    if @email_template.mosaico_project.present?
-      content = @email_template.mosaico_project.dup
-      content.email_template_id = new_template.id
-      content.save!
-    end
-
-    flash[:notice] = 'You are now editing the copy of the email template' if @email_template
-                                                                             .template_type == 'simple_editor'
-    redirect_to edit_email_template_path(new_template)
-  end
-
-  ##
-  # Access the editor for mosaico templates
-  def mosaico_editor
-    if @email_template.mosaico_project
-      redirect_to Mosaico.project_path(@email_template.mosaico_project)
-    else
-      redirect_to Mosaico.new_project_path(
-        template_name: 'versafix',
-        email_template_id: @email_template.id
-      )
-    end
-  end
   # -- custom_actions_ends --
 
   private
 
   def index_setup
     @allow_create = true
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -246,18 +212,24 @@ class Tempest::EmailTemplatesController < ApplicationController
   end
 
   def email_template_params
-    params.require(:email_template).permit(
-      :active,
-      :content,
-      :description,
-      :from_email,
-      :name,
-      :sort_order,
-      :subject,
-      :template_type,
-      :token,
-      :alt_list
-    )
+    full_attributes = %i[
+      active
+      content
+      description
+      from_email
+      name
+      sort_order
+      subject
+      template_type
+      token
+      alt_list
+      alternate_form
+    ]
+
+    params.require(:email_template)
+          .permit(*strong_accessible_params(@email_template,
+                                            EmailTemplate,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

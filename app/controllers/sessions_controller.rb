@@ -12,4 +12,12 @@ class SessionsController < Devise::SessionsController
     super
     flash.delete(:notice)
   end
+
+  after_action :unauthenticated
+
+  protected
+
+  def unauthenticated
+    flash[:alert] = t("devise.failure.#{request.env['warden'].message}") unless request.env['warden'].message.blank?
+  end
 end

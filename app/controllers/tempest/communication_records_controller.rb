@@ -1,7 +1,10 @@
 ##
 # Controller for {CommunicationRecord}
 class Tempest::CommunicationRecordsController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource
   respond_to :html
   has_scope :query
@@ -13,16 +16,17 @@ class Tempest::CommunicationRecordsController < ApplicationController
 
   def index
     index_setup
-    @title = 'Communication Records'
+    @title ||= 'Communication Records'
 
     @communication_records = apply_scopes(@communication_records)
     respond_with(@communication_records) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @communication_records = @communication_records.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([:communication_records])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -44,18 +48,24 @@ class Tempest::CommunicationRecordsController < ApplicationController
       end
       format.js do
         @communication_records = @communication_records.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([:communication_records])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @communication_records
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @communication_record
+    @title = "View #{@communication_record}"
 
     return unless request.xhr?
 
@@ -68,12 +78,14 @@ class Tempest::CommunicationRecordsController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Communication Record'
   end
 
   def create
-    @title = "Edit #{@communication_record}"
+    @alt_list = communication_record_params[:alt_list]
+    @alternate_form = communication_record_params[:alternate_form]
 
     respond_to do |format|
       if @communication_record.save
@@ -96,21 +108,25 @@ class Tempest::CommunicationRecordsController < ApplicationController
 
   def edit
     @title = "Edit #{@communication_record}"
-    render partial: 'form' if request.xhr? && params[:single_show_edit]
+    return unless request.xhr? && params[:single_show_edit]
+
+    render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
   end
 
   def update
+    @alt_list = communication_record_params[:alt_list]
+    @alternate_form = communication_record_params[:alternate_form]
+
     @title = "Edit #{@communication_record}"
 
     respond_to do |format|
       if @communication_record.update(communication_record_params)
         format.html do
-          redirect_to edit_communication_record_path(@communication_record),
+          redirect_to edit_communication_record_path(@communication_record, alternate_form: @alternate_form),
                       notice: 'Communication Record was successfully updated.'
         end
       else
         format.html do
-          @title = "Edit #{@communication_record}"
           render action: :edit
         end
       end
@@ -128,6 +144,7 @@ class Tempest::CommunicationRecordsController < ApplicationController
 
   def index_setup
     @allow_create = false
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -144,17 +161,23 @@ class Tempest::CommunicationRecordsController < ApplicationController
   end
 
   def communication_record_params
-    params.require(:communication_record).permit(
-      :body,
-      :communication_recordable_id,
-      :communication_recordable_type,
-      :from,
-      :received_at,
-      :sent_at,
-      :subject,
-      :to,
-      :alt_list
-    )
+    full_attributes = %i[
+      body
+      communication_recordable_id
+      communication_recordable_type
+      from
+      received_at
+      sent_at
+      subject
+      to
+      alt_list
+      alternate_form
+    ]
+
+    params.require(:communication_record)
+          .permit(*strong_accessible_params(@communication_record,
+                                            CommunicationRecord,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

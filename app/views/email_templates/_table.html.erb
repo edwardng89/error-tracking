@@ -10,22 +10,31 @@
       </div>
       <div class="mvi-ibox-buttons">
         <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
           <% if can?(:create, EmailTemplate) && @allow_create %>
-            <%= link_to '#', class: 'btn btn-new
-            modal-btn',
-                          data: {
-                            'form-url' => new_polymorphic_path([:email_template]),
-                            
-                   } do %>
-              Add New
+            <% if @full_edit_create %>
+              <%= link_to new_polymorphic_path([:email_template], alt_list: '' ),
+                            class: 'btn btn-add-new btn-new' do %>
+                Add New
+              <% end %>
+            <% else %>
+              <%= link_to '#', class: 'btn btn-new
+              modal-btn',
+                            data: {
+                              'form-url' => new_polymorphic_path([:email_template], alt_list: '' ),
+                              
+                     } do %>
+                Add New
+              <% end %>
             <% end %>
           <% end %>
         </div>
         <% if @show_buttons %>
           <%= render partial: 'shared/mvi_control_buttons',
-                     locals: { path: email_templates_path, table_name: 'email_templates',
-              xls: email_templates_path(format: :xls),
-              csv: email_templates_path(format: :csv) } %>
+                       locals: { path: email_templates_path, table_name: 'email_templates',
+                                 xls: polymorphic_path([EmailTemplate], format: :xls),
+                                 csv: polymorphic_path([EmailTemplate], format: :csv)} %>
         <% end %>
       </div>
     </div>
@@ -60,7 +69,8 @@
             </tbody>
           </table>
           <div class="page-entry">
-            <%= page_entries_info(@email_templates) %>
+            <%= page_entries_info(@email_templates,
+                                      entry_name: EmailTemplate.new.decorate.display_name) %>
           </div>
           <%= paginate(@email_templates, remote: true) %>
         </div>

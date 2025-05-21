@@ -7,7 +7,7 @@
       </div>
       <div class="mvi-ibox-buttons"><% unless @email_template.new_record? %>
           <% if @email_template.template_type == 'template_editor' %>
-            <%= link_to mosaico_editor_email_template_path(@email_template),
+            <%= link_to mosaico_editor_comm_template_path(@email_template),
                 class: 'btn btn-close pull-right',
                 data: { confirm: 'Warning any unsaved changes will be lost' } do %>
               Edit mosaico Template
@@ -17,7 +17,7 @@
           data-toggle='modal' data-target='#individual-email'>
             Send Individual Email…
           </button>
-          <%= link_to copy_template_email_template_path(@email_template), method: :post,
+          <%= link_to copy_template_comm_template_path(@email_template), method: :post,
     class: 'btn btn-close pull-right' do %>
             Copy
           <% end %>
@@ -41,6 +41,8 @@
     </div>
     <div class='ibox-content' data-hook="page-content-container">
       <%= render partial: 'fields', locals: { f: f } %>
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
     </div>
   </div>
 <% end %>

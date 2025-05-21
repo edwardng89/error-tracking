@@ -1,6 +1,8 @@
 ##
 # Name of external application
 class Tempest::Project < ApplicationRecord
+  # -- Additional custom code start --
+  # -- Additional custom code end --
   include ClassyEnum::ActiveRecord
   classy_enum_attr :sidekiq_status, class_name: 'SidekiqStatus', allow_blank: true,
                                     allow_nil: true
@@ -11,7 +13,10 @@ class Tempest::Project < ApplicationRecord
   acts_as_paranoid
   stampable optional: true
 
+  has_many :worker_logs, class_name: '::WorkerLog', dependent: :restrict_with_error
+
   has_many :workers, class_name: '::Worker'
+  accepts_nested_attributes_for :worker_logs
   accepts_nested_attributes_for :workers
   # -- Scope methods start --
   scope :query, lambda { |query|
@@ -34,7 +39,6 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   # @!scope class
   # Finds {Project}s by name or watchdog_token
   # @param query (String) Passed in query string
-
   # @return (Scope)
   scope :query, lambda { |query|
     where('projects.name ILIKE :query OR projects.watchdog_token ILIKE :query', query: "%#{query}%")
@@ -56,7 +60,7 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   # -- Instance methods start --
 
   ##
-  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and server status.
+  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and erver status.
   def issue_detected
     git_ok = application_hash == sidekiq_hash
     sidekiq_ok = sidekiq_status == 'started'

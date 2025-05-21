@@ -1,10 +1,12 @@
 ##
 # Controller for {Worker}
 class Tempest::WorkersController < ApplicationController
+  # -- additional_custom_code_start --
+  # -- additional_custom_code_end --
   has_scope :reverse_order, type: :boolean
+
   load_and_authorize_resource :project
   load_and_authorize_resource through: [:project], shallow: true
-
   respond_to :html
   has_scope :query
 
@@ -15,17 +17,17 @@ class Tempest::WorkersController < ApplicationController
 
   def index
     index_setup
-    @title = 'Workers'
+    @title ||= 'Workers'
 
     @workers = apply_scopes(@workers)
-    @title = 'Workers' if @project
     respond_with(@workers) do |format|
+      # index html group content starts here
+      # index html group content ends here
+
       format.html do
         @workers = @workers.page(params[:page]).per(@default_limit)
-        # index html group content starts here
-        # index html group content ends here
         if params[:commit] == 'Clear'
-          redirect_back(fallback_location: root_path)
+          redirect_to polymorphic_path([@project, :workers])
         elsif request.xhr?
           render partial: 'table'
         end
@@ -47,18 +49,24 @@ class Tempest::WorkersController < ApplicationController
       end
       format.js do
         @workers = @workers.page(params[:page]).per(@default_limit)
-        render 'index'
+        if params[:commit] == 'Clear'
+          redirect_to polymorphic_path([@project, :workers])
+        else
+          render 'index'
+        end
       end
       # -- index_formats_starts --
+
       format.xls do
         render xls: @workers
       end
+
       # -- index_formats_ends --
     end
   end
 
   def show
-    @title = @worker
+    @title = "View #{@worker}"
 
     return unless request.xhr?
 
@@ -71,25 +79,33 @@ class Tempest::WorkersController < ApplicationController
 
   def new
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
 
     @title = 'New Worker'
     return unless request.xhr?
 
-    render partial: 'quick_edit_form'
+    if @alternate_form.present?
+      render partial: "#{@alternate_form}_quick_edit_form"
+    else
+      render partial: 'quick_edit_form'
+    end
   end
 
   def create
-    @title = "Edit #{@worker}"
+    @alt_list = worker_params[:alt_list]
+    @alternate_form = worker_params[:alternate_form]
 
     respond_to do |format|
       if @worker.save
+        @title = "Edit #{@worker}"
         format.html do
           if request.xhr?
-            row_partial = worker_params[:alt_list].present? ? worker_params[:alt_list] : 'worker'
-            render partial: row_partial, locals: { "#{row_partial}": @worker }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'worker'
+            render partial: row_partial, locals: { "#{row_partial}": worker },
+                   status: 200
           else
 
-            redirect_to edit_worker_path(@worker)
+            redirect_to edit_worker_path(@worker, alternate_form: @alternate_form)
 
           end
         end
@@ -97,11 +113,12 @@ class Tempest::WorkersController < ApplicationController
           render json: { 'record_id': @worker&.id }
         end
       else
+        @title = 'New Worker'
         format.html do
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
+            render partial: form_file, status: 422
           else
-            @title = 'New Worker'
             render action: :new
           end
         end
@@ -117,27 +134,34 @@ class Tempest::WorkersController < ApplicationController
   def edit
     @title = "Edit #{@worker}"
     @alt_list = params[:alt_list]
+    @alternate_form = params[:alternate_form]
+
     return unless request.xhr?
 
     if params[:single_show_edit]
-      render partial: 'form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_form" : 'form')
     else
-      render partial: 'quick_edit_form'
+      render partial: (@alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form')
     end
   end
 
   def update
+    @alt_list = worker_params[:alt_list]
+    @alternate_form = worker_params[:alternate_form]
+
     @title = "Edit #{@worker}"
 
     respond_to do |format|
       if @worker.update(worker_params)
         format.html do
           if request.xhr?
-            row_partial = worker_params[:alt_list].present? ? worker_params[:alt_list] : 'worker'
-            render partial: row_partial, locals: { "#{row_partial}": @worker }, status: 200
+            row_partial = @alt_list.present? ? @alt_list : 'worker'
+            render partial: row_partial, locals: { "#{row_partial}": worker },
+                   status: 200
           else
 
-            redirect_to edit_worker_path(@worker), notice: 'Worker was successfully updated.'
+            redirect_to edit_worker_path(@worker, alternate_form: @alternate_form),
+                        notice: 'Worker was successfully updated.'
 
           end
         end
@@ -148,10 +172,10 @@ class Tempest::WorkersController < ApplicationController
 
       else
         format.html do
+          form_file = @alternate_form.present? ? "#{@alternate_form}_quick_edit_form" : 'quick_edit_form'
           if request.xhr?
-            render partial: 'quick_edit_form', status: 422
+            render partial: form_file, status: 422
           else
-            @title = "Edit #{@worker}"
             render action: :edit
           end
         end
@@ -171,6 +195,7 @@ class Tempest::WorkersController < ApplicationController
 
   def index_setup
     @allow_create = true
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -186,6 +211,7 @@ class Tempest::WorkersController < ApplicationController
     return unless @project
 
     @allow_create = false
+    @full_edit_create = false
     @default_limit = 25
     @allow_filter = false
     @pdf_button = false
@@ -199,15 +225,21 @@ class Tempest::WorkersController < ApplicationController
   end
 
   def worker_params
-    params.require(:worker).permit(
-      :application_id,
-      :arguments,
-      :last_run,
-      :name,
-      :next_run,
-      :status,
-      :alt_list
-    )
+    full_attributes = %i[
+      application_id
+      arguments
+      last_run
+      name
+      next_run
+      status
+      alt_list
+      alternate_form
+    ]
+
+    params.require(:worker)
+          .permit(*strong_accessible_params(@worker,
+                                            Worker,
+                                            full_attributes))
   end
 
   # -- private_actions_starts --

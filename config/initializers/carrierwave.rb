@@ -16,6 +16,7 @@ CarrierWave.configure do |config|
     config.storage = :fog
     config.fog_public = false
   else
+    config.asset_host = ENV['APP_SELF_URL'] || 'http://localhost:3000' # Need full path e.g. WickedPDF
     config.storage = :file
     config.root = "#{Rails.root}/public"
   end

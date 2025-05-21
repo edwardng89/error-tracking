@@ -1,6 +1,8 @@
 ##
 # Workers
 class Tempest::Worker < ApplicationRecord
+  # -- Additional custom code start --
+  # -- Additional custom code end --
   acts_as_paranoid
   stampable optional: true
 

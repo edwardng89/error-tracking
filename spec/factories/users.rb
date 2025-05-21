@@ -1,11 +1,10 @@
 FactoryBot.define do
   factory :user do
     sequence :email do |n|
-      "person#{n}@example.com"
+      "user#{n}@example.com"
     end
-    password { '*Azhwaagkb12142521' }
+    password { 'Rand*mPa$$w0rd12345' }
     first_name { 'MyString' }
-    last_name { 'MyString' }
     role { 'super_user' }
   end
 end
