@@ -24,6 +24,18 @@ GIT
       rails (>= 4.2.0)
 
 GIT
+  remote: https://github.com/mindvision/mosaico-rails.git
+  revision: d62da7edb507564e8b5170a89495e778955d3de1
+  branch: master
+  specs:
+    mosaico (1.1.5)
+      css-rewrite (~> 2.0)
+      generated-assets (~> 2.0)
+      mime-types
+      mini_magick
+      rails (>= 4.0)
+
+GIT
   remote: https://github.com/mindvision/userstamper.git
   revision: 95b08acc369373bae5ccc31c8ca72b286b7b6a07
   specs:
@@ -40,17 +52,6 @@ GIT
       mimemagic (~> 0.3)
       nokogiri (~> 1.8, >= 1.8.2)
       rubyzip (~> 1.2, >= 1.2.1)
-
-PATH
-  remote: ../mvi-tempest-builder
-  specs:
-    mvi-tempest-builder (5.6.0)
-      concurrent-ruby (= 1.3.4)
-      faraday
-      figaro
-      liquid
-      roo
-      thor
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/mvi-admin/quick-edit
@@ -71,6 +72,18 @@ GIT
       redis-rails (>= 3.1)
       statsd-ruby
       unicorn
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder
+  revision: cec18329fb2d4f582f3f1830ff54aa08726db16d
+  specs:
+    mvi-tempest-builder (5.6.1)
+      concurrent-ruby (= 1.3.4)
+      faraday
+      figaro
+      liquid
+      roo
+      thor
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/mvi_validators
@@ -120,11 +133,6 @@ GEM
       erubi (~> 1.4)
       rails-dom-testing (~> 2.0)
       rails-html-sanitizer (~> 1.1, >= 1.2.0)
-    active_model_serializers (0.10.15)
-      actionpack (>= 4.1)
-      activemodel (>= 4.1)
-      case_transform (>= 0.2)
-      jsonapi-renderer (>= 0.1.1.beta1, < 0.3)
     activejob (6.1.7.10)
       activesupport (= 6.1.7.10)
       globalid (>= 0.3.6)
@@ -156,20 +164,20 @@ GEM
       airbrake-ruby (~> 6.0)
     airbrake-ruby (6.2.2)
       rbtree3 (~> 0.6)
-    ast (2.4.2)
-    awesome_nested_set (3.8.0)
-      activerecord (>= 4.0.0, < 8.1)
-    aws-eventstream (1.3.0)
-    aws-partitions (1.1044.0)
-    aws-sdk-core (3.217.1)
+    ast (2.4.3)
+    aws-eventstream (1.3.2)
+    aws-partitions (1.1106.0)
+    aws-sdk-core (3.224.0)
       aws-eventstream (~> 1, >= 1.3.0)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
+      base64
       jmespath (~> 1, >= 1.6.1)
-    aws-sdk-kms (1.97.0)
+      logger
+    aws-sdk-kms (1.101.0)
       aws-sdk-core (~> 3, >= 3.216.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-s3 (1.179.0)
+    aws-sdk-s3 (1.186.1)
       aws-sdk-core (~> 3, >= 3.216.0)
       aws-sdk-kms (~> 1)
       aws-sigv4 (~> 1.5)
@@ -177,9 +185,10 @@ GEM
       aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.2.0)
     bcrypt (3.1.20)
+    benchmark (0.4.0)
     bigdecimal (3.1.9)
     bindex (0.8.1)
-    bootsnap (1.18.4)
+    bootsnap (1.18.6)
       msgpack (~> 1.2)
     bootstrap-editable-rails (0.0.9)
       railties (>= 3.1)
@@ -187,24 +196,26 @@ GEM
     breadcrumbs_on_rails (4.1.0)
       railties (>= 5.0)
     builder (3.3.0)
-    bullet (8.0.7)
-      activesupport (>= 3.0.0)
-      uniform_notifier (~> 1.11)
     byebug (11.1.3)
-    cancancan (3.5.0)
-    carrierwave (3.1.1)
+    cancancan (3.6.1)
+    carrierwave (3.1.2)
       activemodel (>= 6.0.0)
       activesupport (>= 6.0.0)
       addressable (~> 2.6)
       image_processing (~> 1.1)
       marcel (~> 1.0.0)
       ssrf_filter (~> 1.0)
-    case_transform (0.2)
-      activesupport
+    character_set (1.8.0)
     childprocess (5.1.0)
       logger (~> 1.5)
     classy_enum (4.0.0)
       activerecord (>= 3.2)
+    client_side_validations (22.3.1)
+      js_regex (~> 3.7)
+      rails (>= 6.1)
+    client_side_validations-simple_form (16.0.0)
+      client_side_validations (~> 22.0)
+      simple_form (~> 5.2)
     coffee-rails (5.0.0)
       coffee-script (>= 2.2.0)
       railties (>= 5.2.0)
@@ -219,10 +230,14 @@ GEM
     country_select (9.0.0)
       countries (> 5.0, < 7.0)
     crass (1.0.6)
-    curb (1.0.6)
+    css-rewrite (2.0.0)
+      crass
+      railties (>= 4.0)
+      sprockets (~> 3.0)
+    curb (1.0.9)
     database_cleaner (2.1.0)
       database_cleaner-active_record (>= 2, < 3)
-    database_cleaner-active_record (2.2.0)
+    database_cleaner-active_record (2.2.1)
       activerecord (>= 5.a)
       database_cleaner-core (~> 2.0.0)
     database_cleaner-core (2.0.1)
@@ -239,13 +254,13 @@ GEM
       railties (>= 4.1.0)
       responders
       warden (~> 1.2.3)
-    devise_invitable (2.0.9)
+    devise_invitable (2.0.10)
       actionmailer (>= 5.0)
       devise (>= 4.6)
     devise_zxcvbn (6.0.0)
       devise
       zxcvbn (~> 0.1.7)
-    diff-lcs (1.5.1)
+    diff-lcs (1.6.2)
     draper (4.0.4)
       actionpack (>= 5.0)
       activemodel (>= 5.0)
@@ -258,12 +273,13 @@ GEM
     erubi (1.13.1)
     et-orbi (1.2.11)
       tzinfo
-    excon (1.2.3)
+    excon (1.2.5)
+      logger
     execjs (2.10.0)
-    factory_bot (6.2.1)
-      activesupport (>= 5.0.0)
-    factory_bot_rails (6.2.0)
-      factory_bot (~> 6.2.0)
+    factory_bot (6.5.1)
+      activesupport (>= 6.1.0)
+    factory_bot_rails (6.4.4)
+      factory_bot (~> 6.5)
       railties (>= 5.0.0)
     faker (3.5.1)
       i18n (>= 1.8.11, < 2)
@@ -273,9 +289,9 @@ GEM
       logger
     faraday-net_http (3.4.0)
       net-http (>= 0.5.0)
-    ffi (1.17.1)
-    ffi (1.17.1-x86_64-darwin)
-    fog-aws (3.30.0)
+    ffi (1.17.2)
+    ffi (1.17.2-x86_64-darwin)
+    fog-aws (3.31.0)
       base64 (~> 0.2.0)
       fog-core (~> 2.6)
       fog-json (~> 1.1)
@@ -297,6 +313,10 @@ GEM
       raabro (~> 1.4)
     gelf (3.1.0)
       json
+    generated-assets (2.1.5)
+      railties (>= 3.2)
+      sprockets-rails
+      tzinfo
     globalid (1.2.1)
       activesupport (>= 6.1)
     has_scope (0.8.2)
@@ -306,8 +326,8 @@ GEM
     htmlentities (4.3.4)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
-    image_processing (1.13.0)
-      mini_magick (>= 4.9.5, < 5)
+    image_processing (1.14.0)
+      mini_magick (>= 4.9.5, < 6)
       ruby-vips (>= 2.0.17, < 3)
     jbuilder (2.13.0)
       actionview (>= 5.0.0)
@@ -316,11 +336,11 @@ GEM
     jquery-turbolinks (2.1.0)
       railties (>= 3.1.0)
       turbolinks
+    js_regex (3.13.0)
+      character_set (~> 1.4)
+      regexp_parser (~> 2.10)
+      regexp_property_values (~> 1.0)
     json (2.12.0)
-    json-schema (5.1.1)
-      addressable (~> 2.8)
-      bigdecimal (~> 3.1)
-    jsonapi-renderer (0.2.2)
     kaminari (1.2.2)
       activesupport (>= 4.1.0)
       kaminari-actionview (= 1.2.2)
@@ -334,13 +354,14 @@ GEM
       kaminari-core (= 1.2.2)
     kaminari-core (1.2.2)
     kgio (2.11.4)
-    language_server-protocol (3.17.0.4)
-    launchy (3.1.0)
+    language_server-protocol (3.17.0.5)
+    launchy (3.1.1)
       addressable (~> 2.8)
       childprocess (~> 5.0)
       logger (~> 1.6)
     letter_opener (1.10.0)
       launchy (>= 2.2, < 4)
+    lint_roller (1.1.0)
     liquid (5.8.6)
       bigdecimal
       strscan (>= 3.1.1)
@@ -363,20 +384,22 @@ GEM
       net-smtp
     marcel (1.0.4)
     method_source (1.1.0)
-    mime-types (3.6.0)
+    mime-types (3.7.0)
       logger
-      mime-types-data (~> 3.2015)
-    mime-types-data (3.2025.0107)
+      mime-types-data (~> 3.2025, >= 3.2025.0507)
+    mime-types-data (3.2025.0520)
     mimemagic (0.4.3)
       nokogiri (~> 1)
       rake
-    mini_magick (4.13.2)
+    mini_magick (5.2.0)
+      benchmark
+      logger
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
     minitest (5.25.5)
     momentjs-rails (2.29.4.1)
       railties (>= 3.1)
-    msgpack (1.7.5)
+    msgpack (1.8.0)
     multi_json (1.15.0)
     nested_form (0.3.2)
     net-http (0.6.0)
@@ -397,16 +420,17 @@ GEM
     nokogiri (1.17.2-x86_64-darwin)
       racc (~> 1.4)
     orm_adapter (0.5.0)
-    parallel (1.26.3)
+    parallel (1.27.0)
     paranoia (3.0.1)
       activerecord (>= 6, < 8.1)
-    parser (3.3.7.0)
+    parser (3.3.8.0)
       ast (~> 2.4.1)
       racc
     pg (1.5.9)
-    phonelib (0.10.3)
+    phonelib (0.10.9)
     polyglot (0.3.5)
-    public_suffix (6.0.1)
+    prism (1.4.0)
+    public_suffix (6.0.2)
     puma (5.6.9)
       nio4r (~> 2.0)
     raabro (1.4.0)
@@ -483,6 +507,7 @@ GEM
     redis-store (1.11.0)
       redis (>= 4, < 6)
     regexp_parser (2.10.0)
+    regexp_property_values (1.5.2)
     request_store (1.7.0)
       rack (>= 1.4)
     responders (3.1.1)
@@ -491,12 +516,12 @@ GEM
     roo (2.10.1)
       nokogiri (~> 1)
       rubyzip (>= 1.3.0, < 3.0.0)
-    rspec-core (3.13.2)
+    rspec-core (3.13.3)
       rspec-support (~> 3.13.0)
-    rspec-expectations (3.13.3)
+    rspec-expectations (3.13.4)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
-    rspec-mocks (3.13.2)
+    rspec-mocks (3.13.4)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-rails (6.1.5)
@@ -507,41 +532,29 @@ GEM
       rspec-expectations (~> 3.13)
       rspec-mocks (~> 3.13)
       rspec-support (~> 3.13)
-    rspec-support (3.13.2)
-    rswag (2.16.0)
-      rswag-api (= 2.16.0)
-      rswag-specs (= 2.16.0)
-      rswag-ui (= 2.16.0)
-    rswag-api (2.16.0)
-      activesupport (>= 5.2, < 8.1)
-      railties (>= 5.2, < 8.1)
-    rswag-specs (2.16.0)
-      activesupport (>= 5.2, < 8.1)
-      json-schema (>= 2.2, < 6.0)
-      railties (>= 5.2, < 8.1)
-      rspec-core (>= 2.14)
-    rswag-ui (2.16.0)
-      actionpack (>= 5.2, < 8.1)
-      railties (>= 5.2, < 8.1)
-    rubocop (1.71.1)
+    rspec-support (3.13.3)
+    rubocop (1.75.7)
       json (~> 2.3)
-      language_server-protocol (>= 3.17.0)
+      language_server-protocol (~> 3.17.0.2)
+      lint_roller (~> 1.1.0)
       parallel (~> 1.10)
       parser (>= 3.3.0.2)
       rainbow (>= 2.2.2, < 4.0)
       regexp_parser (>= 2.9.3, < 3.0)
-      rubocop-ast (>= 1.38.0, < 2.0)
+      rubocop-ast (>= 1.44.0, < 2.0)
       ruby-progressbar (~> 1.7)
       unicode-display_width (>= 2.4.0, < 4.0)
-    rubocop-ast (1.38.0)
-      parser (>= 3.3.1.0)
-    rubocop-rails (2.29.1)
+    rubocop-ast (1.44.1)
+      parser (>= 3.3.7.2)
+      prism (~> 1.4)
+    rubocop-rails (2.32.0)
       activesupport (>= 4.2.0)
+      lint_roller (~> 1.1)
       rack (>= 1.1)
-      rubocop (>= 1.52.0, < 2.0)
-      rubocop-ast (>= 1.31.1, < 2.0)
+      rubocop (>= 1.75.0, < 2.0)
+      rubocop-ast (>= 1.44.0, < 2.0)
     ruby-progressbar (1.13.0)
-    ruby-vips (2.2.2)
+    ruby-vips (2.2.3)
       ffi (~> 1.12)
       logger
     ruby2_keywords (0.0.5)
@@ -574,7 +587,7 @@ GEM
       activemodel (>= 5.2)
     spinjs-rails (1.4)
       rails (>= 3.1)
-    spring (4.2.1)
+    spring (4.3.0)
     sprockets (3.7.5)
       base64
       concurrent-ruby (~> 1.0)
@@ -583,7 +596,7 @@ GEM
       actionpack (>= 6.1)
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
-    ssrf_filter (1.2.0)
+    ssrf_filter (1.3.0)
     statsd-ruby (1.5.0)
     strscan (3.1.5)
     thor (1.3.2)
@@ -601,7 +614,6 @@ GEM
     unicorn (6.1.0)
       kgio (~> 2.6)
       raindrops (~> 0.7)
-    uniform_notifier (1.17.0)
     uri (1.0.3)
     warden (1.2.9)
       rack (>= 2.0.9)
@@ -628,18 +640,17 @@ PLATFORMS
 
 DEPENDENCIES
   ace-rails-ap
-  active_model_serializers
-  awesome_nested_set
   aws-sdk-s3
   axlsx!
   bootsnap (>= 1.4.4)
   bootstrap-editable-rails
   breadcrumbs_on_rails
-  bullet
   byebug
-  cancancan (~> 3.5.0)
+  cancancan
   carrierwave
   classy_enum
+  client_side_validations
+  client_side_validations-simple_form
   coffee-rails
   country_select
   curb
@@ -650,7 +661,7 @@ DEPENDENCIES
   devise_zxcvbn
   draper
   dropzonejs-rails
-  factory_bot_rails (~> 6.2.0)
+  factory_bot_rails
   faker
   faraday
   figaro!
@@ -664,10 +675,11 @@ DEPENDENCIES
   kaminari
   letter_opener
   liquid
-  listen
+  listen (~> 3.3)
   lograge
   mini_magick
   momentjs-rails
+  mosaico!
   mvi-tempest-builder!
   mvi_production!
   mvi_validators!
@@ -686,7 +698,6 @@ DEPENDENCIES
   redis-namespace
   roo
   rspec-rails
-  rswag
   rubocop
   rubocop-rails
   ruby-progressbar

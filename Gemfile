@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-gem 'cancancan', '~> 3.5.0'
+gem 'cancancan'
 gem 'classy_enum'
 gem 'database_cleaner'
 gem 'devise'
@@ -7,12 +7,13 @@ gem 'devise_invitable'
 gem 'devise_zxcvbn'
 gem 'draper'
 gem 'dropzonejs-rails'
-gem 'factory_bot_rails', '~> 6.2.0'
+gem 'factory_bot_rails'
 gem 'faker'
 gem 'fog-aws'
 gem 'has_scope'
 gem 'jquery-turbolinks'
 gem 'mini_magick'
+gem 'mosaico', github: 'mindvision/mosaico-rails', branch: 'master'
 gem 'nested_form'
 gem 'paranoia'
 gem 'phonelib'
@@ -24,7 +25,6 @@ gem 'sidekiq-scheduler'
 gem 'simple_form'
 gem 'userstamper', github: 'mindvision/userstamper'
 # gem 'fog-aws' # Was getting a duplicate in Elite
-gem 'awesome_nested_set'
 gem 'country_select'
 gem 'momentjs-rails' # TODO: change to CDN
 gem 'mvi_validators', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_validators'
@@ -42,12 +42,6 @@ group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'rack-mini-profiler', '~> 2.0'
   gem 'rails-controller-testing'
-
-  # Help limit n+1 in development and testing
-  # If we get false positives switch to Prosopite which handles false postives better but isn't as descriptive
-  gem 'bullet' # rails g bullet:install
-  # gem 'prosopite'
-  # gem 'pg_query'
 end
 
 group :development do
@@ -111,22 +105,15 @@ gem 'faraday'
 gem 'roo'
 
 # Methods to define a calendar
+gem 'client_side_validations-simple_form'
 gem 'simple_calendar'
+# To read config/application.yml for environment variables
+gem 'client_side_validations'
+gem 'figaro', git: 'https://github.com/ffdd/figaro.git', branch: 'main'
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 # Code Editor Syntax Highlighting
 gem 'ace-rails-ap'
-
-# For watchdog
-gem 'listen'
-
-# API Gems
-# FIXME update builder build_gemfile method to handle what gems to include based on project settings
-gem 'active_model_serializers'
-gem 'rswag'
-# To read config/application.yml for environment variables
-gem 'figaro', git: 'https://github.com/ffdd/figaro.git', branch: 'main'
-
-git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.0.1'
 
@@ -165,6 +152,7 @@ group :development do
   gem 'web-console', '>= 4.1.0'
   # Display performance information such as SQL time and flame graphs for each request in your browser.
   # Can be configured to work on production as well see: https://github.com/MiniProfiler/rack-mini-profiler/blob/master/README.md
+  gem 'listen', '~> 3.3'
   gem 'rack-mini-profiler', '~> 2.0'
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
@@ -173,6 +161,6 @@ end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
 
-gem 'mvi-tempest-builder', path: '../mvi-tempest-builder'
+gem 'mvi-tempest-builder', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_tempest_builder'
 
 gem 'curb'

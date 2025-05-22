@@ -6,6 +6,7 @@ class CreateWorkerLogs < ActiveRecord::Migration[6.1]
       t.string :application_git
       t.string :arguments
       t.string :last_run
+      t.text :message
       t.string :next_run
       t.string :overall_project_status
       t.integer :project_id
