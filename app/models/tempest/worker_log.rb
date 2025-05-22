@@ -27,6 +27,7 @@ OR worker_logs.worker_status ILIKE :query", query: "%#{query}%")
   # @param status (String) Status
   # @return (Scope)
   scope :by_sidekiq_status, lambda { |status|
+    where(sidekiq_status: status&.downcase)
   }
 
   ##
@@ -35,20 +36,31 @@ OR worker_logs.worker_status ILIKE :query", query: "%#{query}%")
   # @param status (String) Status
   # @return (Scope)
   scope :by_worker_status, lambda { |status|
+    where(worker_status: status)
   }
 
   ##
   # @!scope class
   # Date from
   # @return (Scope)
-  scope :date_from, lambda {
+  scope :date_from, lambda { |date|
+    where(created_at: date..)
   }
 
   ##
   # @!scope class
   # Date To
   # @return (Scope)
-  scope :date_to, lambda {
+  scope :date_to, lambda { |date|
+    where(created_at: ..date)
+  }
+
+  ##
+  # @!scope class
+  # Logs older than 3 months
+  # @return (Scope)
+  scope :older_than_three_months, lambda {
+    where(created_at: ..3.months.ago)
   }
   # -- Scope methods end --
 
@@ -56,6 +68,16 @@ OR worker_logs.worker_status ILIKE :query", query: "%#{query}%")
   # -- Sort methods end --
 
   # -- Instance methods start --
+  ##
+  # Return boolean to check if it is failed
+  # @return Boolean
+  def is_failing?
+    failure_values = ['offline', 'failing', 'stopped', 'not ok']
+    [server_status, sidekiq_status, worker_status, overall_project_status].any? do |status|
+      failure_values.include?(status.to_s.downcase)
+    end
+  end
+
   # -- Instance methods end --
 
   # -- Class methods start --

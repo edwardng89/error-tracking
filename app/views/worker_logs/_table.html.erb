@@ -58,11 +58,14 @@
             <thead>
               <tr>
                 <!-- table headings here -->
+                <% if can_access_attribute?(:created_at) %>
+                  <th class="text-left  ">Created At</th>
+                <% end %>
                 <% if can_access_attribute?(:worker_name) %>              
                   <th class="text-left  ">Worker Name</th>
                 <% end %>
-                <% if can_access_attribute?(:arguments) %>              
-                  <th class="text-left  ">Arguments</th>
+                <% if can_access_attribute?(:message) %>
+                  <th class="text-left  ">Custom Message</th>
                 <% end %>
                 <% if can_access_attribute?(:last_run) %>              
                   <th class="text-left  ">Last Run</th>

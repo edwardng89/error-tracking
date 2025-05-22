@@ -60,20 +60,36 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   # -- Instance methods start --
 
   ##
-  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and erver status.
+  # Checks the status of the projects vs sidekiq git hash, sidekiq status, worker statuses, and server status.
+  # And create Log record if issue detected.
   def issue_detected
     git_ok = application_hash == sidekiq_hash
     sidekiq_ok = sidekiq_status == 'started'
-    workers_ok = workers.pluck(:status).exclude?('NOT OK')
     server_ok = server_status == 'online'
 
-    !git_ok || !sidekiq_ok || !workers_ok || !server_ok
+    not_ok_workers = workers.where(status: 'NOT OK')
+    workers_ok = not_ok_workers.empty?
+
+    issue_detected = !git_ok || !sidekiq_ok || !workers_ok || !server_ok
+
+    if issue_detected
+      worker_logs.create(application_git: application_hash,
+                         server_status: server_status,
+                         sidekiq_git: sidekiq_hash,
+                         sidekiq_status: sidekiq_status,
+                         overall_project_status: 'FAILING',
+                         message: "Issue Detected - #{Time.zone.now}\n" \
+                           "Failing Workers: #{not_ok_workers.pluck(:name).join(', ')}")
+    end
+
+    issue_detected
   end
 
   alias_attribute :to_s, :name
 
   ##
-  # Executes a Curl command to relevant applications to retrieve and update their sidekiq status and status of each worker.
+  # Executes a Curl command to relevant applications to retrieve and update their sidekiq status
+  # and status of each worker. Create Logs for each worker status or .
   def retrieve_sidekiq_worker_status
     workers.map(&:really_destroy!)
 
@@ -89,10 +105,25 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
             sidekiq_hash: json['sidekiq_hash'], sidekiq_status: json['sidekiq_status'].downcase)
 
     json['worker_status'].each do |w|
+      worker_logs.create(application_git: json['application_hash'],
+                         server_status: 'online',
+                         sidekiq_git: json['sidekiq_hash'],
+                         sidekiq_status: json['sidekiq_status'].downcase,
+                         worker_name: w['worker'],
+                         arguments: w['args'],
+                         last_run: w['last_run'],
+                         next_run: w['next_run'],
+                         worker_status: w['status'])
+
       workers.create!(name: w['worker'], arguments: w['args'], last_run: w['last_run'], next_run: w['next_run'],
                       status: w['status'])
     end
-  rescue Curl::Err::ConnectionFailedError
+  rescue StandardError => e
+    worker_logs.create(
+      server_status: 'offline',
+      overall_project_status: 'FAILING',
+      message: "Issue Detected - #{Time.zone.now}\n#{e.class}: #{e.message}"
+    )
     update!(server_status: 'offline')
   end
   # -- Instance methods end --

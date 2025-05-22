@@ -1,13 +1,18 @@
-<tr  >
+<tr class="<%= 'failing-row' if worker_log.is_failing? %>" >
   <!-- table columns here  -->
+  <% if can_access_attribute?(:created_at) %>
+    <td class="text-left  ">
+      <%= worker_log.created_at %>
+    </td>
+  <% end %>
   <% if can_access_attribute?(:worker_name) %>
     <td class="text-left  ">
       <%= worker_log.worker_name %>
     </td>
   <% end %>
-  <% if can_access_attribute?(:arguments) %>
+  <% if can_access_attribute?(:message) %>
     <td class="text-left  ">
-      <%= worker_log.arguments %>
+      <%= worker_log.message %>
     </td>
   <% end %>
   <% if can_access_attribute?(:last_run) %>

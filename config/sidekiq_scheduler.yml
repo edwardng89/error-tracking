@@ -13,3 +13,9 @@ watchdog:
   class: WatchdogWorker
   queue: default
   description: 'Run every day at 9 am in the morning'
+logs_worker:
+  cron: "0 8 * * 1"   # Every Monday at 8 AM
+  class: "LogsWorker"
+  queue: default
+  description: "Delete WorkerLogs older than 3 months every Monday 8 AM"
+
