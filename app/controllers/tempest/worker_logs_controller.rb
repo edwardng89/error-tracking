@@ -3,6 +3,7 @@
 class Tempest::WorkerLogsController < ApplicationController
   # -- additional_custom_code_start --
   # -- additional_custom_code_end --
+  has_scope :in_order, as: :sort, allow_blank: true, default: 'by_created'
   has_scope :reverse_order, type: :boolean
 
   load_and_authorize_resource :project

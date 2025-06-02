@@ -65,6 +65,13 @@ OR worker_logs.worker_status ILIKE :query", query: "%#{query}%")
   # -- Scope methods end --
 
   # -- Sort methods start --
+  ##
+  # +SortOption+ Ordering by Created
+  # @!scope class
+  # @return (Sort Option)
+  sort_option :by_created, lambda {
+    order(created_at: :desc)
+  }
   # -- Sort methods end --
 
   # -- Instance methods start --
