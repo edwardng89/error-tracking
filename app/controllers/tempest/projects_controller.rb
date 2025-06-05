@@ -221,6 +221,8 @@ class Tempest::ProjectsController < ApplicationController
       :sidekiq_hash,
       :sidekiq_status,
       :status_url,
+      :connect_timeout,
+      :total_timeout,
       :watchdog_token,
       { worker_log_ids: [] },
       { worker_ids: [] },

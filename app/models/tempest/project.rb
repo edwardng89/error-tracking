@@ -93,10 +93,16 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   def retrieve_sidekiq_worker_status
     workers.map(&:really_destroy!)
 
+    connect_timeout = self.connect_timeout.presence || ENV['CONNECT_TIMEOUT']&.to_i
+    total_timeout = self.total_timeout.presence ||ENV['TOTAL_TIMEOUT']&.to_i
+
+    # can use http.verbose = true to debug when running locally
     http = Curl.get(status_url) do |http|
       http.headers['Authorization'] = "Token #{watchdog_token}"
       http.ssl_verify_host = false
       http.ssl_verify_peer = false
+      http.connect_timeout = connect_timeout
+      http.timeout = total_timeout
     end
 
     json = JSON.parse(http.body_str)
@@ -118,13 +124,26 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
       workers.create!(name: w['worker'], arguments: w['args'], last_run: w['last_run'], next_run: w['next_run'],
                       status: w['status'])
     end
-  rescue StandardError => e
+  rescue Curl::Err::HostResolutionError,
+    Curl::Err::ConnectionFailedError,
+    Curl::Err::GotNothingError => e
+
+    # These mean server is unreachable or unresponsive
     worker_logs.create(
       server_status: 'offline',
       overall_project_status: 'FAILING',
       message: "Issue Detected - #{Time.zone.now}\n#{e.class}: #{e.message}"
     )
     update!(server_status: 'offline')
+
+  rescue StandardError => e
+    # Any other error, JSON, token, etc.
+
+    worker_logs.create(
+      server_status: 'unknown',
+      overall_project_status: 'FAILING',
+      message: "Unexpected error - #{Time.zone.now}\n#{e.class}: #{e.message}"
+    )
   end
   # -- Instance methods end --
 

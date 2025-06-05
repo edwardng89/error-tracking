@@ -4,8 +4,8 @@
   </p>
 
   <table>
-    <%= project.status_row('Server Status', project.server_status.text) %>
-    <%= project.status_row('Sidekiq Status', project.sidekiq_status.text) %>
+    <%= project.status_row('Server Status', project.server_status&.text) %>
+    <%= project.status_row('Sidekiq Status', project.sidekiq_status&.text) %>
     <%= project.git_row('Application Git', project.application_hash) %>
     <%= project.git_row('Sidekiq Git', project.sidekiq_hash) %>
     <%= project.status_row('Overall Project Status', project.status) %>

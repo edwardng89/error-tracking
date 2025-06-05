@@ -146,6 +146,18 @@
         <% end %>
       </div>
       <div class="row mb20">
+        <% if can_access_attribute?(:message) %>
+          <div class="col-sm-12">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= label_tag 'message', 'Message' %>
+                <div class="read-only">
+                  <%= worker_log.message %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
       </div>
       <!-- nested form code here -->
       <%= f.hidden_field :alt_list, value: @alt_list %>

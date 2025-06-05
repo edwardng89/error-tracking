@@ -59,13 +59,39 @@
       </div>
       <div class="row mb20">
         <% if can_access_attribute?(:active) %>
-          <div class="col-sm-6">
+          <div class="col-sm-2">
             <div class="form-group">
               <div class="control-wrapper mvi-checkboxes">
                 <%= f.input :active, label: '<span></span> Active'.html_safe,
                   as: :boolean,
                   input_html: { class: ' form-control text-left' },
                   readonly: cannot_modify_attribute?(:active) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <% if can_access_attribute?(:connect_timeout) %>
+          <div class="col-sm-2">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :connect_timeout, label: '<span></span> Connection Timeout'.html_safe,
+                            hint: 'Time to establish connection (seconds)',
+                            input_html: { class: ' form-control text-left' },
+                            readonly: cannot_modify_attribute?(:connect_timeout) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <% if can_access_attribute?(:total_timeout) %>
+          <div class="col-sm-2">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :total_timeout, label: '<span></span> Total Timeout'.html_safe,
+                            hint: 'Total time limit in seconds',
+                            input_html: { class: ' form-control text-left' },
+                            readonly: cannot_modify_attribute?(:total_timeout) %>
               </div>
             </div>
           </div>

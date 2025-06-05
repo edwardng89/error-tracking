@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_05_21_072837) do
+ActiveRecord::Schema.define(version: 2025_06_04_003658) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -115,6 +115,8 @@ ActiveRecord::Schema.define(version: 2025_05_21_072837) do
     t.string "sidekiq_hash"
     t.string "server_status"
     t.datetime "issue_email_last_sent_at"
+    t.integer "total_timeout"
+    t.integer "connect_timeout"
   end
 
   create_table "settings", force: :cascade do |t|
