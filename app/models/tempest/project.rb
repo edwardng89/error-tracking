@@ -88,13 +88,21 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
   alias_attribute :to_s, :name
 
   ##
+  # Check if number of failures exceeds the maximum allowed
+  # @return Boolean
+  def failure_persisted?
+    max_failures = ENV['MAX_ALLOWED_FAILURES']&.to_i || 1
+    consecutive_failures > max_failures
+  end
+
+  ##
   # Executes a Curl command to relevant applications to retrieve and update their sidekiq status
   # and status of each worker. Create Logs for each worker status or .
   def retrieve_sidekiq_worker_status
     workers.map(&:really_destroy!)
 
     connect_timeout = self.connect_timeout.presence || ENV['CONNECT_TIMEOUT']&.to_i
-    total_timeout = self.total_timeout.presence ||ENV['TOTAL_TIMEOUT']&.to_i
+    total_timeout = self.total_timeout.presence || ENV['TOTAL_TIMEOUT']&.to_i
 
     # can use http.verbose = true to debug when running locally
     http = Curl.get(status_url) do |http|
@@ -107,8 +115,12 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
 
     json = JSON.parse(http.body_str)
 
-    update!(application_hash: json['application_hash'], server_status: 'online',
-            sidekiq_hash: json['sidekiq_hash'], sidekiq_status: json['sidekiq_status'].downcase)
+    # Update project with result. And reset failure counter.
+    update!(consecutive_failures: 0,
+            application_hash: json['application_hash'],
+            server_status: 'online',
+            sidekiq_hash: json['sidekiq_hash'],
+            sidekiq_status: json['sidekiq_status'].downcase)
 
     json['worker_status'].each do |w|
       worker_logs.create(application_git: json['application_hash'],
@@ -128,12 +140,16 @@ OR projects.watchdog_token ILIKE :query", query: "%#{query}%")
     Curl::Err::ConnectionFailedError,
     Curl::Err::GotNothingError => e
 
-    # These mean server is unreachable or unresponsive
+    # These errors mean server is unreachable or unresponsive
+    # Increment Consecutive Failures number
+    increment!(:consecutive_failures)
+
     worker_logs.create(
       server_status: 'offline',
       overall_project_status: 'FAILING',
-      message: "Issue Detected - #{Time.zone.now}\n#{e.class}: #{e.message}"
-    )
+      message: "Issue Detected - Attempt #{consecutive_failures} - #{Time.zone.now}\n
+#{e.class}: #{e.message}")
+
     update!(server_status: 'offline')
 
   rescue StandardError => e

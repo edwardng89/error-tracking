@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_06_04_003658) do
+ActiveRecord::Schema.define(version: 2025_06_12_001700) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -117,6 +117,7 @@ ActiveRecord::Schema.define(version: 2025_06_04_003658) do
     t.datetime "issue_email_last_sent_at"
     t.integer "total_timeout"
     t.integer "connect_timeout"
+    t.integer "consecutive_failures", default: 0
   end
 
   create_table "settings", force: :cascade do |t|
