@@ -1,4 +1,46 @@
 Rails.application.configure do
+  # Graylog definition
+  if ENV['GRAYLOG_URL'].present?
+    config.lograge.enabled = true
+    config.logger = GELF::Logger.new(ENV['GRAYLOG_URL'], 12201, 'WAN',
+                                     { host: ENV['APP_SELF_URL'], level: GELF::INFO })
+    config.lograge.custom_options = lambda do |event|
+      { current_user_id: event.payload[:uid],
+        current_user: event.payload[:current_user],
+        parameters: event.payload[:parameters],
+        referer: event.payload[:referer],
+        user_agent: event.payload[:user_agent],
+        user_ip: event.payload[:user_ip],
+        request_ip: event.payload[:request_ip],
+        exception: event.payload[:exception],
+        exception_object: event.payload[:exception_object] }
+    end
+  end
+
+  # Transient mailer setting
+  if ENV['TRANSIENT'] == 'true'
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = { :address => "localhost", :port => 1025 }
+  elsif ENV['EXTERNAL_SMTP'].present?
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: ENV['SMTP_SERVER'],
+      port: ENV['SMTP_PORT'],
+      domain: ENV['SMTP_DOMAIN'],
+      authentication: "plain",
+      enable_starttls_auto: true,
+      user_name: ENV['SMTP_USER'],
+      password: ENV['SMTP_PASSWORD']
+    }
+  end
+
+  Rails.application.routes.default_url_options = { host: ENV['APP_SELF_URL'] }
+  config.action_mailer.default_url_options = { host: ENV['APP_SELF_URL'] }
+
+  # Subdomain length to account for .com.au or .oz.to
+  # If for some reason we have a system that runs on .com then use a custom initialiser to set this to 1
+  config.action_dispatch.tld_length = 2
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.
