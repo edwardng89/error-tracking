@@ -1,0 +1,169 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  
+      <div class="row mb20">
+        <!-- fields go here -->
+        <% if can_access_attribute?(:omega_task_id) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :omega_task_id, label: '<span></span> Omega Task ID'.html_safe, placeholder: "Enter Omega or external task ID", hint: "Link to an external task in Omega or another system.",
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:omega_task_id) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:occurrences_count) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :occurrences_count, label: '<span></span> Occurrences Count'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:occurrences_count) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:grouped_error) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :grouped_error, label: '<span></span> group error'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:grouped_error) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:severity) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.input :severity,
+                  as: :select, collection: select_list(Severity.all,
+                                         f.object.severity, 'enum'), label: '<span></span> Severity'.html_safe, placeholder: "Select severity level", hint: "Choose how critical this error is (Info, Warning, or Critical).",
+                  input_html: { class: ' select2 form-control'  },
+                  disabled: cannot_modify_attribute?(:severity) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:first_occurrence_at) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :first_occurrence_at, as: :string, label: '<span></span> First Occurrence'.html_safe, hint: "The date and time when this error was first detected.",
+          input_html: { class: ' form-control ', value: f.object&.first_occurrence_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:first_occurrence_at) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:last_occurrence_at) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :last_occurrence_at, as: :string, label: '<span></span> Last Occurence'.html_safe, hint: "The most recent time this error was recorded.",
+          input_html: { class: ' form-control ', value: f.object&.last_occurrence_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:last_occurrence_at) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:user) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.association :user, collection: select_list(User.all, f.object.user, 'references', 'to_s'), label: '<span></span> User'.html_safe,
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: users_path,
+                    selection_length: User.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 200 }
+          }, disabled: cannot_modify_attribute?(:user) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:notified_at) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :notified_at, as: :string, label: '<span></span> Notified At'.html_safe,
+          input_html: { class: ' form-control ', value: f.object&.notified_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:notified_at) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:message) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :message, label: '<span></span> message'.html_safe,
+                  input_html: { class: ' form-control froala' },
+                  disabled: cannot_modify_attribute?(:message) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:project) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.association :project, collection: select_list(Project.all, f.object.project, 'references', 'to_s'), label: '<span></span> Project'.html_safe,
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: projects_path,
+                    selection_length: Project.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 200 }
+          }, disabled: cannot_modify_attribute?(:project) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:error_category) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.association :error_category, collection: select_list(ErrorCategory.all, f.object.error_category, 'references', 'to_s'), label: '<span></span> Error Category'.html_safe,
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: error_categories_path,
+                    selection_length: ErrorCategory.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 200 }
+          }, disabled: cannot_modify_attribute?(:error_category) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <!-- nested form code here -->
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

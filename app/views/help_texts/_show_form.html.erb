@@ -1,0 +1,59 @@
+<%= simple_form_for [@help_text], html: {class: 'help-text--show-form clearfix'} do |f| %>
+  <%= hidden_field_tag :context, params[:context] %>
+  <div class="help-text--show-form clearfix">
+    <div class="help-text--show-form--name">
+      <div class="js-show">
+        <h3 class="help-text--show--title-container--name">
+          <div class="help-text--show-form--links">
+            <% if can?(:update, controller_name.classify.constantize) %>
+              <%= link_to '', class: 'btn js-show js-edit-link' do %>
+                <i class="fas fa-pencil-alt"></i>
+              <% end %>
+            <% end %>
+          </div>
+          <%= @help_text.name %>
+        </h3>
+      </div>
+      <div class="js-edit" style="width: 100%">
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="form-group">
+              <%= f.input :name,
+                          input_html: {class: 'form-control', spellcheck: true} %>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="form-group selectdiv">
+              <%= f.association :parent, collection: select_list(HelpText.all, f.object.parent, 'references', 'to_s'),
+                                input_html: {class: 'select2 form-control', } %>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="help-text--show-form--links">
+              <%= link_to '', class: 'btn pull-right js-edit js-show-link btn-back' do %>
+                Back
+              <% end %>
+            </div>
+            <div class="js-edit clearfix">
+              <%= f.submit 'Save', class: 'btn btn-action pull-right help-text--show-form--submit btn-save' %>
+              <em class="form-error text-error pull-right"></em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="help-text--show-form--content">
+      <div class="js-show">
+        <%= @help_text.content.html_safe if @help_text.content.present? %>
+      </div>
+      <div class="js-edit">
+        <div class="form-group">
+          <%= f.input :content,
+                      input_html: {class: 'form-control'} do %>
+            <%= f.input :content %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

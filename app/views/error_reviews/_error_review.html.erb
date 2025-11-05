@@ -1,0 +1,62 @@
+<tr  >
+  <!-- table columns here  -->
+  <% if can_access_attribute?(:application_error) %>
+    <td class="text-left  ">
+      <%= error_review.application_error&.decorate&.to_s %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:duration_time) %>
+    <td class="text-right  ">
+      <%= error_review.duration_time %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:user_id) %>
+    <td class="text-left  ">
+      <%= error_review.user_id&.decorate&.to_s %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:user) %>
+    <td class="text-left  ">
+      <%= error_review.user&.decorate&.to_s %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:ended_at) %>
+    <td class="text-right  ">
+      <%= error_review.ended_at %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:started_at) %>
+    <td class="text-right  ">
+      <%= error_review.started_at %>
+    </td>
+  <% end %>
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  <% if can?(:update,  (error_review.respond_to?(:object) ? error_review.object : error_review) ) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([error_review], alt_list: 'error_review'  ) %>
+  <% elsif can?(:read,  (error_review.respond_to?(:object) ? error_review.object : error_review) )  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([error_review], alt_list: 'error_review' ) %>
+  <% end %>
+  <td class="minimal">
+    <%= link_to('<span class="fa-stack"><i class="fa fa-search fa-stack-1x"></i></span>'.html_safe,
+                polymorphic_path([error_review]),
+        title: 'Show error_review', class: 'index-link') %>
+    <% if can?(:update, (error_review.respond_to?(:object) ? error_review.object : error_review) ) %>
+      <%= link_to(full_icon.html_safe,
+                  edit_polymorphic_path([error_review]),
+          title: 'Edit error_review',
+          class: 'index-link') %>
+    <% end %>
+    <% if can?(:update, (error_review.respond_to?(:object) ? error_review.object : error_review) ) %>
+      <%= link_to icon.html_safe, '#', title: 'Edit error_review',
+                  class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name  } %>
+    <% end %>
+  </td>
+</tr>

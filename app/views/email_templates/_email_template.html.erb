@@ -1,0 +1,32 @@
+<tr id="<%= email_template.sortable_id %>" >
+  <!-- table columns here  -->
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  <% if can?(:update,  (email_template.respond_to?(:object) ? email_template.object : email_template) ) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([email_template], alt_list: 'email_template'  ) %>
+  <% elsif can?(:read,  (email_template.respond_to?(:object) ? email_template.object : email_template) )  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([email_template], alt_list: 'email_template' ) %>
+  <% end %>
+  <td class="minimal">
+    <%= link_to('<span class="fa-stack"><i class="fa fa-search fa-stack-1x"></i></span>'.html_safe,
+                polymorphic_path([email_template]),
+        title: 'Show email_template', class: 'index-link') %>
+    <% if can?(:update, (email_template.respond_to?(:object) ? email_template.object : email_template) ) %>
+      <%= link_to(full_icon.html_safe,
+                  edit_polymorphic_path([email_template]),
+          title: 'Edit email_template',
+          class: 'index-link') %>
+    <% end %>
+    <% if can?(:update, (email_template.respond_to?(:object) ? email_template.object : email_template) ) %>
+      <%= link_to icon.html_safe, '#', title: 'Edit email_template',
+                  class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name  } %>
+    <% end %>
+  </td>
+</tr>

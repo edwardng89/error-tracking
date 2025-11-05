@@ -25,3 +25,11 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+config/database.yml
+config/application.yml
+
+!/public/mosaico
+!/public/tmp/pdf
+
+!/public/tmp/pdf/.keep
+!/tmp/pdf/.keep

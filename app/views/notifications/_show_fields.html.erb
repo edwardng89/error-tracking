@@ -1,0 +1,52 @@
+<!-- fieldset code here -->  
+<div class="row mb20">
+  <!-- fields go here -->
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Project', 'Project:' %>
+          <div class="form-control read-only text-left">
+            <%= notification.project %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Severity', 'Severity:' %>
+          <div class="form-control read-only text-left">
+            <%= notification.severity %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Notify Email', 'Notify Email:' %>
+          <div class="form-control read-only text-left">
+            <%= notification.notify_email %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mb20">
+  <div class="col-lg-6">
+    <div class="form-group">
+      <div class="control-wrapper">
+        <div class='input'>
+          <%= label_tag 'Application Error', 'Application Error:' %>
+          <div class="form-control read-only text-left">
+            <%= notification.application_error %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- action list start -->
+<!-- action list end -->

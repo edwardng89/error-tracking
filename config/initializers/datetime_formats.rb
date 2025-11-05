@@ -1,0 +1,8 @@
+Date::DATE_FORMATS[:default] = '%d %b %Y'
+Time::DATE_FORMATS[:default] = '%d %b %Y at %I:%M %p'
+Time::DATE_FORMATS[:calendar_display] = '%a, %d %b %Y %-l:%M%P'
+Time::DATE_FORMATS[:calendar_display_no_time] = '%a, %d %b %Y'
+Date::DATE_FORMATS[:viewer] = '%B %Y'
+Date::DATE_FORMATS[:short] = '%d %b %y'
+Date::DATE_FORMATS[:short_no_year] = '%d %b'
+Date::DATE_FORMATS[:long] = '%d %b %Y'

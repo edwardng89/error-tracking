@@ -1,0 +1,25 @@
+<tr  >
+  <!-- table columns here  -->
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  <% if can?(:update,  (setting.respond_to?(:object) ? setting.object : setting) ) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([setting], alt_list: 'setting'  ) %>
+  <% elsif can?(:read,  (setting.respond_to?(:object) ? setting.object : setting) )  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([setting], alt_list: 'setting' ) %>
+  <% end %>
+  <td class="minimal">
+    <% if can?(:update, (setting.respond_to?(:object) ? setting.object : setting) ) %>
+      <%= link_to(full_icon.html_safe,
+                  edit_polymorphic_path([setting]),
+          title: 'Edit setting',
+          class: 'index-link') %>
+    <% end %>
+  </td>
+</tr>

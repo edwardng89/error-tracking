@@ -1,0 +1,69 @@
+<div class="ibox float-e-margins mvi-form-content">
+  <div class="ibox-header" style="justify-content: center">
+    <div class="mvi-ibox-title">
+      <span></span>
+    </div>
+  </div>
+  <div class='ibox-content' data-hook="page-content-container">
+    <div class="ibox">
+      <!-- ibox body  -->
+      <div class="ibox-body">
+        <div class="ibox-content">
+          <div class="row mb20">
+            <h3><%= image_tag 'Dialog Icons/Dialog Icon - Confirmation or Input Required.svg',
+                              height: 'auto', width: '50px' %><b>Record History</b></h3>
+          </div>
+          <div class="row">
+            <div class="form-horizontal">
+              <div class="ibox float-e-margins mvi-form-content">
+                <div class="error_messages"></div>
+                <div class="ibox-header">
+                  <div class="mvi-ibox-buttons">
+                    <%= link_to '#', class: 'btn btn-sm btn-close pull-right', data: { bs_dismiss: 'modal' } do %>
+                      Close
+                    <% end %>
+                  </div>
+                </div>
+                <div class='ibox-content' data-hook="page-content-container">
+                  <fieldset>
+                    <legend>History</legend>
+                    <table class='table table-bordered history-table'>
+                      <tr>
+                        <th>Date</th>
+                        <th>Operator</th>
+                        <th>Details</th>
+                      </tr>
+                      <% model = params[:source_class].constantize.find(params[:source_model]) %>
+                      <% if model.log_data.present? %>
+                        <% model.log_data.data['h'].each do |versioned_history| %>
+                          <tr>
+                            <td class="small-column history-date">
+                              <%# FIXME Would prefer to do this within logidize to keep things consistent through projects
+                  as dates are saved as strings and therefore are not converted correctly with .to_date %>
+                              <%= versioned_history['c']['updated_at']&.to_datetime&.in_time_zone&.strftime('%d %b %Y at %I:%M %p') %>
+                            </td>
+                            <% version = versioned_history['v'] %>
+                            <td class="small-column">
+                              <%= model.at(version: version).whodunnit %>
+                            </td>
+                            <td>
+                              <% if version > 1 %>
+                                <%= changes(model.at(version: version), version).join('').html_safe %>
+                              <% else %>
+                                Initial creation of the record
+                              <% end %>
+                            </td>
+                          </tr>
+                        <% end %>
+                      <% end %>
+                    </table>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

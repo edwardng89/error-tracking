@@ -1,16 +1,16 @@
 require_relative 'boot'
 
-require "rails"
+require 'rails'
 # Pick the frameworks you want:
-require "active_model/railtie"
-require "active_job/railtie"
-require "active_record/railtie"
-require "active_storage/engine"
-require "action_controller/railtie"
-require "action_mailer/railtie"
-require "action_view/railtie"
-require "action_cable/engine"
-require "sprockets/railtie"
+require 'active_model/railtie'
+require 'active_job/railtie'
+require 'active_record/railtie'
+require 'active_storage/engine'
+require 'action_controller/railtie'
+require 'action_mailer/railtie'
+require 'action_view/railtie'
+require 'action_cable/engine'
+require 'sprockets/railtie'
 # require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
@@ -19,6 +19,20 @@ Bundler.require(*Rails.groups)
 
 module Watchdog
   class Application < Rails::Application
+    config.autoload_paths += %W[#{config.root}/config/routes]
+
+    ##
+    # Make sure classy_enum enums get loaded
+    config.autoload_paths += %W[#{config.root}/app/enums]
+
+    ##
+    # Set timezone for project
+    config.time_zone = 'Adelaide'
+
+    ##
+    # Set encoding specifically for builds on Tempest Server
+    config.encoding = 'utf-8'
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 5.2
 

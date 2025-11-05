@@ -1,0 +1,114 @@
+<% if @main_list_screen %>
+  <!-- screen reference start -->
+<% end %>
+<div class="page-content <%= "#{controller.controller_name}_#{controller.action_name}" %>">
+  <!-- content box -->
+  <div class="ibox">
+    <div class="ibox-header">
+      <div class="mvi-ibox-title">
+        <h3><%= "<i class='fa fa-fw fa-#{@icon}'></i>".html_safe if @icon.present? %> <%= @title %></h3>
+      </div>
+      <div class="mvi-ibox-buttons">
+        <div class="ibox-tools">
+          <!-- list actions start-->
+          <!-- list actions end -->
+          <% if can?(:create, WorkerLog) && @allow_create %>
+            <% if @full_edit_create %>
+              <%= link_to new_polymorphic_path([@project, :worker_log], alt_list: '' ),
+                            class: 'btn btn-add-new btn-new' do %>
+                Add New
+              <% end %>
+            <% else %>
+              <%= link_to '#', class: 'btn btn-new
+              modal-btn',
+                            data: {
+                              'form-url' => new_polymorphic_path([@project, :worker_log], alt_list: '' ),
+                              
+                     } do %>
+                Add New
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+        <% if @show_buttons %>
+          <%= render partial: 'shared/mvi_control_buttons',
+                       locals: { path: worker_logs_path, table_name: 'worker_logs',
+                                 xls: polymorphic_path([@project, WorkerLog], format: :xls),
+                                 csv: polymorphic_path([@project, WorkerLog], format: :csv)} %>
+        <% end %>
+      </div>
+    </div>
+    <div class="ibox-body">
+      <div class="ibox-filters">
+        <div class="filters-inner mb20">
+          <div class="row">
+            <!-- Filter base start -->
+            <%= render partial: 'filters' %>
+            <!-- Filter base end -->
+          </div>
+        </div>
+      </div>
+      <div class="ibox-content pb20">
+        <div class="mvi-table-sticky">
+          <table class="table table-sm  table-striped table-hover  "
+          
+          
+          id="quick-edit-worker_log-table"
+          >
+            <thead>
+              <tr>
+                <!-- table headings here -->
+                <% if can_access_attribute?(:created_at) %>              
+                  <th class="text-right  ">Created At</th>
+                <% end %>
+                <% if can_access_attribute?(:worker_name) %>              
+                  <th class="text-left  ">Worker Name</th>
+                <% end %>
+                <% if can_access_attribute?(:message) %>              
+                  <th class="text-left  ">Message</th>
+                <% end %>
+                <% if can_access_attribute?(:last_run) %>              
+                  <th class="text-left  ">Last Run</th>
+                <% end %>
+                <% if can_access_attribute?(:next_run) %>              
+                  <th class="text-left  ">Next Run</th>
+                <% end %>
+                <% if can_access_attribute?(:worker_status) %>              
+                  <th class="text-left  ">Worker Status</th>
+                <% end %>
+                <% if can_access_attribute?(:application_git) %>              
+                  <th class="text-left  ">Application Git</th>
+                <% end %>
+                <% if can_access_attribute?(:sidekiq_git) %>              
+                  <th class="text-left  ">Sidekiq Git</th>
+                <% end %>
+                <% if can_access_attribute?(:sidekiq_status) %>              
+                  <th class="text-left  ">Sidekiq Status</th>
+                <% end %>
+                <% if can_access_attribute?(:server_status) %>              
+                  <th class="text-left  ">Server Status</th>
+                <% end %>
+                <% if can_access_attribute?(:overall_project_status) %>              
+                  <th class="text-left  ">Overall Project Status</th>
+                <% end %>
+                <% if can?(:read, WorkerLog) %>
+                  <th class="minimal"></th>
+                <% end %>
+              </tr>
+            </thead>
+            <tbody >
+              <%= render worker_logs %>
+              <!-- total row start -->
+              <!-- total row end -->
+            </tbody>
+          </table>
+          <div class="page-entry">
+            <%= page_entries_info(@worker_logs) %>
+          </div>
+          <%= paginate(@worker_logs, remote: true) %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /- content box -->
+</div>

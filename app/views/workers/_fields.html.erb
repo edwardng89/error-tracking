@@ -1,0 +1,91 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  
+      <div class="row mb20">
+        <!-- fields go here -->
+        <% if can_access_attribute?(:application) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.association :application, collection: select_list(Project.all, f.object.application, 'references', 'to_s'), label: '<span></span> Application'.html_safe,
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: projects_path,
+                    selection_length: Project.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 200 }
+          }, disabled: cannot_modify_attribute?(:application) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:name) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :name, label: '<span></span> Name'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:name) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:arguments) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :arguments, label: '<span></span> Arguments'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:arguments) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:last_run) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :last_run, as: :string, label: '<span></span> Last Run'.html_safe,
+          input_html: { class: ' form-control ', value: f.object&.last_run&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:last_run) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:next_run) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :next_run, as: :string, label: '<span></span> Next Run'.html_safe,
+          input_html: { class: ' form-control ', value: f.object&.next_run&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:next_run) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:status) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :status, label: '<span></span> Status'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:status) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <!-- nested form code here -->
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

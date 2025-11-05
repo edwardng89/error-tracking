@@ -1,0 +1,53 @@
+<tr  >
+  <!-- table columns here  -->
+  <% if can_access_attribute?(:application_error) %>
+    <td class="text-left  ">
+      <%= notification.application_error&.decorate&.to_s %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:notify_email) %>
+    <td class="text-left  ">
+      <%= notification.notify_email %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:severity) %>
+    <td class="text-left  ">
+      <%= notification.severity.respond_to?(:text) ? 
+          notification.severity.text : notification.severity.to_s %>
+    </td>
+  <% end %>
+  <% if can_access_attribute?(:project) %>
+    <td class="text-left  ">
+      <%= notification.project&.decorate&.to_s %>
+    </td>
+  <% end %>
+  <!-- action buttons start -->
+  <!-- action buttons end -->
+  <% if can?(:update,  (notification.respond_to?(:object) ? notification.object : notification) ) %>
+    <% icon = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>' %>
+    <% full_icon = '<i class="fas fa-edit" aria-hidden="true"></i>' %>
+    <% form_path = edit_polymorphic_path([notification], alt_list: 'notification'  ) %>
+  <% elsif can?(:read,  (notification.respond_to?(:object) ? notification.object : notification) )  %>
+    <% icon = '<i class="fas fa-search" aria-hidden="true"></i>' %>
+    <% full_icon = '
+      <span class="fa-stack">
+        <i class="fa fa-search fa-stack-1x"></i>
+      </span>' %>
+    <% form_path = polymorphic_path([notification], alt_list: 'notification' ) %>
+  <% end %>
+  <td class="minimal">
+    <%= link_to('<span class="fa-stack"><i class="fa fa-search fa-stack-1x"></i></span>'.html_safe,
+                polymorphic_path([notification]),
+        title: 'Show notification', class: 'index-link') %>
+    <% if can?(:update, (notification.respond_to?(:object) ? notification.object : notification) ) %>
+      <%= link_to(full_icon.html_safe,
+                  edit_polymorphic_path([notification]),
+          title: 'Edit notification',
+          class: 'index-link') %>
+    <% end %>
+    <% if can?(:update, (notification.respond_to?(:object) ? notification.object : notification) ) %>
+      <%= link_to icon.html_safe, '#', title: 'Edit notification',
+                  class: 'index-link modal-btn modal-edit', data: { 'form-url': form_path, alt_list: action_name  } %>
+    <% end %>
+  </td>
+</tr>

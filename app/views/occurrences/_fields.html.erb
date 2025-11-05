@@ -1,0 +1,59 @@
+<div class="ibox">
+  <!-- ibox body -->
+  <div class="ibox-body">
+    <div class="ibox-filters">
+      <p class="required-field">All fields marked with&nbsp;<span class="red-asterisk">*</span>&nbsp;are required</p>
+    </div>
+    <div class="ibox-content">
+      <!-- fieldset code here -->  
+      <div class="row mb20">
+        <!-- fields go here -->
+        <% if can_access_attribute?(:environment) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :environment, label: '<span></span> Environment'.html_safe,
+                input_html: { class: ' form-control', spellcheck: true  },
+                  disabled: cannot_modify_attribute?(:environment) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if can_access_attribute?(:occurred_at) %>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <div class="control-wrapper">
+                <%= f.input :occurred_at, as: :string, label: '<span></span> Occurred At'.html_safe, placeholder: "Exact time this error occurred",
+          input_html: { class: ' form-control ', value: f.object&.occurred_at&.strftime('%Y-%m-%dT%H:%M'),
+                        type: 'datetime-local' },
+          disabled: cannot_modify_attribute?(:occurred_at) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row mb20">
+        <% if can_access_attribute?(:application_error) %>
+          <div class="col-sm-6">
+            <div class="form-group selectdiv">
+              <div class="control-wrapper">
+                <%= f.association :application_error, collection: select_list(ApplicationError.all, f.object.application_error, 'references', 'to_s'), label: '<span></span> Application Error'.html_safe,
+          input_html: {
+            class: ' select2 form-control',
+            data: { autocomplete_url: application_errors_path,
+                    selection_length: ApplicationError.all.count,
+                    text_identifier: 'to_s',
+                    max_length: ENV['LIST_MAX_RECORDS'].to_i > 0 ? ENV['LIST_MAX_RECORDS'].to_i : 200 }
+          }, disabled: cannot_modify_attribute?(:application_error) %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <!-- nested form code here -->
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
+    </div>
+  </div>
+  <!-- /- ibox body -->
+</div>

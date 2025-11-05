@@ -1,0 +1,10 @@
+<span><em>Help does not yet exist in this context.</em></span>
+<% if can?(:update, HelpText) && can?(:update, controller_name.classify.constantize) %>
+  <a href="" class="pull-right help-text--modal--link-new btn">
+    <i class="fa fa-plus"></i> Create Contextual Help
+  </a>
+  <a href="" class="pull-right help-text--modal--link-new-general btn">
+    <i class="fa fa-plus"></i> Create General Help
+  </a>
+<% end %>
+<hr>

@@ -1,0 +1,15 @@
+.mvi-table-sticky thead th {
+  /* Makes the table header stick to the top of the viewport */
+  position: sticky !important;
+
+  /* This value MUST be the height of your main navigation menu (.gn-menu-main) */
+  top: 60px !important;;
+
+  /* Ensures the header appears above the scrolling table body content */
+  z-index: 10 !important;;
+
+  /* This is crucial: gives the sticky header a solid background so
+     the table content does not show through when scrolling underneath.
+     Uses the variable from mvi-theme.scss to match your theme. */
+  background-color: var(--table-header-bg) !important;;
+}

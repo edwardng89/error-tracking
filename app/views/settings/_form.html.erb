@@ -1,0 +1,34 @@
+<!-- screen reference start -->
+<%= simple_form_for [@setting], validate: true, html: { class: 'form-horizontal'  } do |f| %>
+  <div class="ibox float-e-margins mvi-form-content">
+    <div class="ibox-header">
+      <div class="mvi-ibox-title">
+        <%= render 'shared/title' %>
+      </div>
+      <div class="mvi-ibox-buttons">
+        <%= link_to settings_path, class: 'btn btn-back' do %>
+          Back
+        <% end %>
+        <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
+          Save
+        <% end %>
+        <% unless @setting.new_record? %>
+          <% if can?(:destroy, @setting) %>
+            <%= link_to polymorphic_path([@setting]), method: 'delete',
+                        class: 'btn btn-delete btn-with-confirm',
+                        data: { confirm: 'Are you sure you want to remove this record?' } do %>
+              Delete
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    <div class='ibox-content' data-hook="page-content-container">
+      <%= render partial: 'fields', locals: { f: f } %>
+      <%= f.hidden_field :alt_list, value: @alt_list %>
+      <%= f.hidden_field :alternate_form, value: @alternate_form %>
+    </div>
+  </div>
+<% end %>
+<!-- action buttons start -->
+<!-- child lists start -->

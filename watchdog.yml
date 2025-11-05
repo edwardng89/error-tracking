@@ -31,7 +31,7 @@
 :signup_and_confirm: false
 :trackable: true
 :models:
-- :title: applicationerror
+- :title: application_error
   :description: Tracks all errors and exceptions received from the project’s applications.
   :resource: true
   :pure_admin: true
@@ -45,7 +45,7 @@
       }'
     :column: false
     :type: scope_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: by_project
@@ -86,7 +86,7 @@
       }'
     :column: false
     :type: scope_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: by_severity
@@ -127,7 +127,7 @@
       status_id.present? }'
     :column: false
     :type: scope_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: by_status
@@ -167,7 +167,7 @@
     :code: 
     :column: true
     :type: string
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: created
@@ -202,7 +202,7 @@
     :code: 
     :column: true
     :type: datetime
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: created_at
@@ -237,7 +237,7 @@
     :code: 
     :column: true
     :type: references
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: creator
@@ -267,71 +267,36 @@
     :enum: 
     :state_machine: 
     :image_uploader: 
-  - :name: display_name
-    :description: Model Display Name to be available after build project
-    :code: "'Application Error'"
-    :column: false
-    :type: presentation_method
-    :model: applicationerror
-    :choices: 
-    :as_sort: false
-    :original_name: display_name
-    :true_label: 
-    :attr_accessor: false
-    :false_label: 
-    :default_value: 
-    :callback: 
-    :change_on_method: false
-    :default_method: 
-    :inherited_method: false
-    :inherited_model: false
-    :imported_code: 
-    :return_type: string
-    :display_format_group: 
-    :display_format_value: 
-    :display_format: 
-    :include_in_export: false
-    :label: 
-    :relation_type: 
-    :api_input: false
-    :api_output: false
-    :sort_order: 26971
-    :technical_description: 
-    :method_validations: []
-    :method_params: []
-    :enum: 
-    :state_machine: 
-    :image_uploader: 
   - :name: error_category
     :description: Error Category Reference
-    :code: 
+    :code: ''
     :column: true
     :type: references
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: error_category
-    :true_label: 
+    :true_label: ''
     :attr_accessor: false
-    :false_label: 
-    :default_value: 
-    :callback: 
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
     :change_on_method: false
-    :default_method: 
+    :default_method: ''
     :inherited_method: false
     :inherited_model: false
-    :imported_code: 
-    :return_type: 
+    :imported_code: false
+    :return_type: ''
     :display_format_group: 
     :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :label: 
+    :label: ''
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
-    :sort_order: 26994
-    :technical_description: 
+    :sort_order: 27045
+    :technical_description: ''
     :method_validations: []
     :method_params: []
     :enum: 
@@ -342,7 +307,7 @@
     :code: 
     :column: false
     :type: objects_collection
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: error_review
@@ -372,75 +337,12 @@
     :enum: 
     :state_machine: 
     :image_uploader: 
-  - :name: error_status
-    :description: the current status of the error (e.g., New, In Progress, Resolved).
-    :code: ''
-    :column: true
-    :type: references
-    :model: applicationerror
-    :choices: 
-    :as_sort: false
-    :original_name: error_status
-    :true_label: ''
-    :attr_accessor: false
-    :false_label: ''
-    :default_value: ''
-    :callback: ''
-    :change_on_method: false
-    :default_method: ''
-    :inherited_method: false
-    :inherited_model: false
-    :imported_code: false
-    :return_type: ''
-    :display_format_group: 
-    :display_format_value: 
-    :display_format: 
-    :include_in_export: true
-    :label: Error Status
-    :relation_type: 
-    :api_input: false
-    :api_output: false
-    :sort_order: 26974
-    :technical_description: ''
-    :method_validations: []
-    :method_params: []
-    :enum:
-      :name: error_status
-      :description: ''
-      :values:
-      - :name: new
-        :description: ''
-        :enum_label: New
-        :methods: []
-        :sort: 2627
-        :group: ''
-      - :name: in_progress
-        :description: ''
-        :enum_label: In Progress
-        :methods: []
-        :sort: 2628
-        :group: ''
-      - :name: resolved
-        :description: ''
-        :enum_label: Resolved
-        :methods: []
-        :sort: 2629
-        :group: ''
-      - :name: reopen
-        :description: ''
-        :enum_label: Reopen
-        :methods: []
-        :sort: 2630
-        :group: ''
-      :methods: []
-    :state_machine: 
-    :image_uploader: 
   - :name: first_occurrence_at
     :description: Timestamp of when this error was first recorded in the system
     :code: ''
     :column: true
     :type: datetime
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: first_occurrence_at
@@ -475,7 +377,7 @@
     :code: " self.grouped_error ||= Digest::MD5.hexdigest(message.to_s.downcase.strip)"
     :column: true
     :type: string
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: grouped_error
@@ -510,7 +412,7 @@
     :code: ''
     :column: true
     :type: datetime
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: last_occurrence_at
@@ -545,7 +447,7 @@
     :code: ''
     :column: true
     :type: text
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: message
@@ -580,7 +482,7 @@
     :code: 
     :column: false
     :type: objects_collection
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: notification
@@ -615,7 +517,7 @@
     :code: self.notified_at = Time.current if notification_sent
     :column: true
     :type: datetime
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: notified_at
@@ -650,7 +552,7 @@
     :code: 
     :column: false
     :type: objects_collection
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: occurrences
@@ -685,7 +587,7 @@
     :code: ''
     :column: true
     :type: integer
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: occurrences_count
@@ -720,7 +622,7 @@
     :code: ''
     :column: true
     :type: string
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: omega_task_id
@@ -752,34 +654,34 @@
     :image_uploader: 
   - :name: project
     :description: Project Reference
-    :code: ''
+    :code: 
     :column: true
     :type: references
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: project
-    :true_label: ''
+    :true_label: 
     :attr_accessor: false
-    :false_label: ''
-    :default_value: ''
-    :callback: ''
+    :false_label: 
+    :default_value: 
+    :callback: 
     :change_on_method: false
-    :default_method: ''
+    :default_method: 
     :inherited_method: false
     :inherited_model: false
-    :imported_code: false
-    :return_type: ''
+    :imported_code: 
+    :return_type: 
     :display_format_group: 
     :display_format_value: 
     :display_format: 
     :include_in_export: false
-    :label: Project
+    :label: 
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
-    :sort_order: 26984
-    :technical_description: ''
+    :sort_order: 27037
+    :technical_description: 
     :method_validations: []
     :method_params: []
     :enum: 
@@ -790,7 +692,7 @@
     :code: ''
     :column: true
     :type: enum
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: severity
@@ -849,7 +751,7 @@
       THEN 2\r\n                    ELSE 3\r\n                  END ASC\"))\r\n}"
     :column: false
     :type: sort_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: true
     :original_name: sort_by_severity
@@ -885,7 +787,7 @@
     :code: 'scope :sort_most_occurrences, -> { order(occurrences_count: :desc) }'
     :column: false
     :type: sort_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: sort_most_occurrences
@@ -921,7 +823,7 @@
     :code: 'scope :sort_newest, -> { order(last_occurred_at: :desc) }'
     :column: false
     :type: sort_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: sort_newest
@@ -957,7 +859,7 @@
     :code: 'scope :sort_oldest, -> { order(last_occurred_at: :asc) }'
     :column: false
     :type: sort_method
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: sort_oldest
@@ -992,7 +894,7 @@
     :code: 
     :column: true
     :type: string
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: updated
@@ -1027,7 +929,7 @@
     :code: 
     :column: true
     :type: datetime
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: updated_at
@@ -1062,7 +964,7 @@
     :code: 
     :column: true
     :type: references
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: updater
@@ -1097,7 +999,7 @@
     :code: 
     :column: true
     :type: references
-    :model: applicationerror
+    :model: application_error
     :choices: 
     :as_sort: false
     :original_name: user
@@ -1128,7 +1030,7 @@
     :state_machine: 
     :image_uploader: 
   :relationships:
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: error_category
     :relation: belongs_to
     :optional: true
@@ -1141,7 +1043,7 @@
     :polymorphic_models: ''
     :imported_code: false
     :scope_code: ''
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: project
     :relation: belongs_to
     :optional: true
@@ -1154,7 +1056,7 @@
     :polymorphic_models: ''
     :imported_code: false
     :scope_code: ''
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: user
     :relation: belongs_to
     :optional: true
@@ -1167,7 +1069,7 @@
     :polymorphic_models: ''
     :imported_code: false
     :scope_code: ''
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: error_review
     :relation: has_many
     :optional: true
@@ -1180,7 +1082,7 @@
     :polymorphic_models: ''
     :imported_code: false
     :scope_code: ''
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: notification
     :relation: has_many
     :optional: true
@@ -1193,7 +1095,7 @@
     :polymorphic_models: ''
     :imported_code: false
     :scope_code: ''
-  - :parent_model: applicationerror
+  - :parent_model: application_error
     :child_model: occurrences
     :relation: has_many
     :optional: true
@@ -1208,37 +1110,6 @@
     :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
-  - :row: 1
-    :sort: 0
-    :method_record: project
-    :width: '6'
-    :label: Project
-    :hint: ''
-    :return_type: ''
-    :placeholder: ''
-    :input_type: ''
-    :input_size: 
-    :tab_index: 
-    :method_record_model: project
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
   - :row: 1
     :sort: 1
     :method_record: omega_task_id
@@ -1322,37 +1193,6 @@
     :data_attributes: 
     :fieldset_title: 
     :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
-  - :row: 2
-    :sort: 4
-    :method_record: error_status
-    :width: '6'
-    :label: Error Status
-    :hint: ''
-    :return_type: ''
-    :placeholder: ''
-    :input_type: ''
-    :input_size: 
-    :tab_index: 
-    :method_record_model: 
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: error_status
     :image_size: 
     :tab_title: 
     :display_identifier: 
@@ -1549,15 +1389,46 @@
     :nested_model: ''
     :allow_create: 
     :context_reference: 
-  - :row: 5
-    :sort: 11
-    :method_record: error_category
+  - :row: 
+    :sort: 12
+    :method_record: project
     :width: '6'
     :label: 
     :hint: 
     :return_type: 
     :placeholder: 
-    :input_type: ''
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: project
+    :collection: 
+    :method_record_type: references
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  - :row: 
+    :sort: 13
+    :method_record: error_category
+    :width: '6'
+    :label: ''
+    :hint: ''
+    :return_type: ''
+    :placeholder: ''
+    :input_type: 
     :input_size: 
     :tab_index: 
     :method_record_model: error_category
@@ -1642,10 +1513,10 @@
     :type: references
     :width: 
     :sortable: false
-    :label: Project
+    :label: 
     :image_size: 
     :totals_by: 
-    :sort: 2
+    :sort: 1
     :inline_editing_type: 
     :text_colour: 
     :cell_colour: 
@@ -1655,6 +1526,34 @@
     :full_edit_page: true
     :editable: false
     :collection_record: project
+    :method_record_type: references
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
+  - :link: 
+    :method_record: error_category
+    :type: references
+    :width: 
+    :sortable: false
+    :label: ''
+    :image_size: 
+    :totals_by: 
+    :sort: 1
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: modal
+    :full_edit_page: true
+    :editable: false
+    :collection_record: error_category
     :method_record_type: references
     :scope_option: 
     :sort_option: 
@@ -1750,34 +1649,6 @@
     :display_priority: 
     :custom_row_class: 
   - :link: 
-    :method_record: error_category
-    :type: references
-    :width: 
-    :sortable: false
-    :label: 
-    :image_size: 
-    :totals_by: 
-    :sort: 6
-    :inline_editing_type: 
-    :text_colour: 
-    :cell_colour: 
-    :font_size: 
-    :truncate: 
-    :quick_edit_type: modal
-    :full_edit_page: true
-    :editable: false
-    :collection_record: error_category
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :display_format_group: 
-    :display_format_value: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-    :display_priority: 
-    :custom_row_class: 
-  - :link: 
     :method_record: occurrences_count
     :type: integer
     :width: 
@@ -1862,34 +1733,6 @@
     :display_priority: 
     :custom_row_class: 
   - :link: 
-    :method_record: error_status
-    :type: references
-    :width: 
-    :sortable: false
-    :label: Error Status
-    :image_size: 
-    :totals_by: 
-    :sort: 10
-    :inline_editing_type: 
-    :text_colour: 
-    :cell_colour: 
-    :font_size: 
-    :truncate: 
-    :quick_edit_type: 
-    :full_edit_page: 
-    :editable: false
-    :collection_record: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :display_format_group: 
-    :display_format_value: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-    :display_priority: 
-    :custom_row_class: 
-  - :link: 
     :method_record: notified_at
     :type: datetime
     :width: 
@@ -1940,19 +1783,6 @@
     :label: Severity
     :row: 
     :sort: 1
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: ''
-    :custom_code: 
-  - :link: 
-    :method_record: error_status
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: Error Status
-    :row: 
-    :sort: 2
     :image_size: 
     :tab_title: 
     :display_identifier: 
@@ -2037,19 +1867,6 @@
     :display_format: ''
     :custom_code: 
   - :link: 
-    :method_record: project
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: Project
-    :row: 
-    :sort: 9
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: ''
-    :custom_code: 
-  - :link: 
     :method_record: user
     :type: references
     :width: '6'
@@ -2063,17 +1880,30 @@
     :display_format: 
     :custom_code: 
   - :link: 
-    :method_record: error_category
+    :method_record: project
     :type: references
     :width: '6'
     :fieldset_title: 
     :label: 
     :row: 
-    :sort: 12
+    :sort: 13
     :image_size: 
     :tab_title: 
     :display_identifier: 
     :display_format: 
+    :custom_code: 
+  - :link: 
+    :method_record: error_category
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: ''
+    :row: 
+    :sort: 14
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: ''
     :custom_code: 
   :nested_models: []
   :sortable: false
@@ -2121,7 +1951,7 @@
   :liquid_tokens: []
   :inherit_parent_form: 
   :is_chat_feature: false
-  :display_name: ApplicationError
+  :display_name: Application Error
   :api_create: false
   :api_update: false
   :api_delete: false
@@ -2129,8 +1959,8 @@
   :api_fetch_all: false
   :multi_uploader: false
   :multi_upload_collection: 
-  :model_routes: '{"base_route":"applicationerrors","children_routes":[],"collections":[],"actions":[]}'
-  :custom_display_name: Application Error
+  :model_routes: '{"base_route":"application_errors","children_routes":[],"collections":[],"actions":[]}'
+  :custom_display_name: ''
   :api_serializers: []
   :additional_custom_code: ''
 - :title: communication_record
@@ -4365,15 +4195,50 @@
   :userstamps: true
   :timestamps: true
   :method_records:
+  - :name: application_error
+    :description: Application Error References
+    :code: ''
+    :column: false
+    :type: references
+    :model: error_category
+    :choices: 
+    :as_sort: false
+    :original_name: application_error
+    :true_label: ''
+    :attr_accessor: false
+    :false_label: ''
+    :default_value: ''
+    :callback: ''
+    :change_on_method: false
+    :default_method: ''
+    :inherited_method: false
+    :inherited_model: false
+    :imported_code: false
+    :return_type: ''
+    :display_format_group: 
+    :display_format_value: 
+    :display_format: 
+    :include_in_export: false
+    :label: ''
+    :relation_type: has_many
+    :api_input: false
+    :api_output: false
+    :sort_order: 27046
+    :technical_description: ''
+    :method_validations: []
+    :method_params: []
+    :enum: 
+    :state_machine: 
+    :image_uploader: 
   - :name: application_errors
-    :description: ApplicationError Object Collections
+    :description: Application Error Object Collections
     :code: 
     :column: false
     :type: objects_collection
     :model: error_category
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -4393,7 +4258,7 @@
     :relation_type: has_many
     :api_input: false
     :api_output: false
-    :sort_order: 26993
+    :sort_order: 27044
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -4683,7 +4548,7 @@
     :image_uploader: 
   :relationships:
   - :parent_model: error_category
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: has_many
     :optional: true
     :name: ''
@@ -4840,14 +4705,14 @@
   :timestamps: true
   :method_records:
   - :name: application_error
-    :description: ApplicationError Reference
+    :description: Application Error Reference
     :code: 
     :column: true
     :type: references
     :model: error_review
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -4867,7 +4732,7 @@
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
-    :sort_order: 27010
+    :sort_order: 27050
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -5078,41 +4943,6 @@
     :api_input: false
     :api_output: false
     :sort_order: 27008
-    :technical_description: ''
-    :method_validations: []
-    :method_params: []
-    :enum: 
-    :state_machine: 
-    :image_uploader: 
-  - :name: project_error_id
-    :description: Links this review to the related error.
-    :code: ''
-    :column: true
-    :type: references
-    :model: error_review
-    :choices: 
-    :as_sort: false
-    :original_name: applicationerror
-    :true_label: ''
-    :attr_accessor: false
-    :false_label: ''
-    :default_value: ''
-    :callback: ''
-    :change_on_method: false
-    :default_method: ''
-    :inherited_method: false
-    :inherited_model: false
-    :imported_code: false
-    :return_type: ''
-    :display_format_group: 
-    :display_format_value: 
-    :display_format: 
-    :include_in_export: false
-    :label: Application Error
-    :relation_type: belongs_to
-    :api_input: false
-    :api_output: false
-    :sort_order: 27013
     :technical_description: ''
     :method_validations: []
     :method_params: []
@@ -5331,7 +5161,7 @@
     :image_uploader: 
   :relationships:
   - :parent_model: error_review
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: belongs_to
     :optional: true
     :name: ''
@@ -5421,37 +5251,6 @@
     :allow_create: 
     :context_reference: 
   - :row: 
-    :sort: 2
-    :method_record: application_error
-    :width: '6'
-    :label: 
-    :hint: 
-    :return_type: 
-    :placeholder: 
-    :input_type: 
-    :input_size: 
-    :tab_index: 
-    :method_record_model: applicationerror
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
-  - :row: 
     :sort: 3
     :method_record: user
     :width: '6'
@@ -5463,37 +5262,6 @@
     :input_size: 
     :tab_index: 
     :method_record_model: user
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
-  - :row: 
-    :sort: 4
-    :method_record: project_error_id
-    :width: '6'
-    :label: Application Error
-    :hint: ''
-    :return_type: ''
-    :placeholder: ''
-    :input_type: 
-    :input_size: 
-    :tab_index: 
-    :method_record_model: applicationerror
     :collection: 
     :method_record_type: references
     :scope_option: 
@@ -5575,7 +5343,66 @@
     :nested_model: ''
     :allow_create: 
     :context_reference: 
+  - :row: 
+    :sort: 7
+    :method_record: application_error
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: application_error
+    :collection: 
+    :method_record_type: references
+    :scope_option: 
+    :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
+    :display_format_group: 
+    :display_format_value: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
   :table_columns:
+  - :link: 
+    :method_record: application_error
+    :type: references
+    :width: 
+    :sortable: false
+    :label: 
+    :image_size: 
+    :totals_by: 
+    :sort: 1
+    :inline_editing_type: 
+    :text_colour: 
+    :cell_colour: 
+    :font_size: 
+    :truncate: 
+    :quick_edit_type: modal
+    :full_edit_page: true
+    :editable: false
+    :collection_record: application_error
+    :method_record_type: references
+    :scope_option: 
+    :sort_option: 
+    :display_format_group: 
+    :display_format_value: 
+    :display_identifier: 
+    :display_format: 
+    :custom_code: 
+    :display_priority: 
+    :custom_row_class: 
   - :link: 
     :method_record: duration_time
     :type: integer
@@ -5633,34 +5460,6 @@
     :display_priority: 
     :custom_row_class: 
   - :link: 
-    :method_record: project_error_id
-    :type: references
-    :width: 
-    :sortable: false
-    :label: Application Error
-    :image_size: 
-    :totals_by: 
-    :sort: 1
-    :inline_editing_type: 
-    :text_colour: 
-    :cell_colour: 
-    :font_size: 
-    :truncate: 
-    :quick_edit_type: modal
-    :full_edit_page: true
-    :editable: false
-    :collection_record: applicationerror
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :display_format_group: 
-    :display_format_value: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-    :display_priority: 
-    :custom_row_class: 
-  - :link: 
     :method_record: user
     :type: references
     :width: 
@@ -5678,34 +5477,6 @@
     :full_edit_page: false
     :editable: false
     :collection_record: user
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :display_format_group: 
-    :display_format_value: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-    :display_priority: 
-    :custom_row_class: 
-  - :link: 
-    :method_record: application_error
-    :type: references
-    :width: 
-    :sortable: false
-    :label: 
-    :image_size: 
-    :totals_by: 
-    :sort: 1
-    :inline_editing_type: 
-    :text_colour: 
-    :cell_colour: 
-    :font_size: 
-    :truncate: 
-    :quick_edit_type: modal
-    :full_edit_page: true
-    :editable: false
-    :collection_record: applicationerror
     :method_record_type: references
     :scope_option: 
     :sort_option: 
@@ -5801,19 +5572,6 @@
     :display_format: ''
     :custom_code: 
   - :link: 
-    :method_record: application_error
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: 
-    :row: 
-    :sort: 2
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-  - :link: 
     :method_record: user
     :type: references
     :width: '6'
@@ -5825,19 +5583,6 @@
     :tab_title: 
     :display_identifier: 
     :display_format: 
-    :custom_code: 
-  - :link: 
-    :method_record: project_error_id
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: Application Error
-    :row: 
-    :sort: 4
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: ''
     :custom_code: 
   - :link: 
     :method_record: user_id
@@ -5864,6 +5609,19 @@
     :tab_title: 
     :display_identifier: 
     :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: application_error
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 7
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: 
     :custom_code: 
   :nested_models: []
   :sortable: false
@@ -6833,14 +6591,14 @@
   :timestamps: true
   :method_records:
   - :name: application_error
-    :description: ApplicationError Reference
+    :description: Application Error Reference
     :code: 
     :column: true
     :type: references
     :model: notification
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -6860,7 +6618,7 @@
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
-    :sort_order: 27035
+    :sort_order: 27051
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -7241,22 +6999,22 @@
     :image_uploader: 
   :relationships:
   - :parent_model: notification
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: belongs_to
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: 
     :through_relation: 
     :through_relation_type: 
-    :additional_params: 
+    :additional_params: ''
     :polymorphic_name: ''
     :polymorphic_models: ''
-    :imported_code: 
-    :scope_code: 
+    :imported_code: false
+    :scope_code: ''
   - :parent_model: notification
     :child_model: project
     :relation: belongs_to
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: 
     :through_relation: 
@@ -7268,7 +7026,7 @@
     :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
-  - :row: 
+  - :row: 1
     :sort: 0
     :method_record: project
     :width: '6'
@@ -7276,7 +7034,7 @@
     :hint: 
     :return_type: 
     :placeholder: 
-    :input_type: 
+    :input_type: ''
     :input_size: 
     :tab_index: 
     :method_record_model: project
@@ -7299,15 +7057,15 @@
     :nested_model: ''
     :allow_create: 
     :context_reference: 
-  - :row: 
-    :sort: 2
+  - :row: 1
+    :sort: 1
     :method_record: severity
     :width: '6'
     :label: Severity
     :hint: ''
     :return_type: ''
     :placeholder: ''
-    :input_type: 
+    :input_type: ''
     :input_size: 
     :tab_index: 
     :method_record_model: 
@@ -7330,15 +7088,15 @@
     :nested_model: ''
     :allow_create: 
     :context_reference: 
-  - :row: 
-    :sort: 3
+  - :row: 1
+    :sort: 2
     :method_record: notify_email
     :width: '6'
     :label: Notify Email
     :hint: ''
     :return_type: ''
     :placeholder: ''
-    :input_type: 
+    :input_type: ''
     :input_size: 
     :tab_index: 
     :method_record_model: 
@@ -7362,7 +7120,7 @@
     :allow_create: 
     :context_reference: 
   - :row: 
-    :sort: 4
+    :sort: 3
     :method_record: application_error
     :width: '6'
     :label: 
@@ -7372,7 +7130,7 @@
     :input_type: 
     :input_size: 
     :tab_index: 
-    :method_record_model: applicationerror
+    :method_record_model: application_error
     :collection: 
     :method_record_type: references
     :scope_option: 
@@ -7410,7 +7168,7 @@
     :quick_edit_type: modal
     :full_edit_page: true
     :editable: false
-    :collection_record: applicationerror
+    :collection_record: application_error
     :method_record_type: references
     :scope_option: 
     :sort_option: 
@@ -7626,14 +7384,14 @@
   :timestamps: true
   :method_records:
   - :name: application_error
-    :description: ApplicationError Reference
+    :description: Application Error Reference
     :code: 
     :column: true
     :type: references
     :model: occurrences
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -7653,7 +7411,7 @@
     :relation_type: belongs_to
     :api_input: false
     :api_output: false
-    :sort_order: 27001
+    :sort_order: 27052
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -7871,41 +7629,6 @@
     :enum: 
     :state_machine: 
     :image_uploader: 
-  - :name: project_error_id
-    :description: Links this occurrence to the related application error
-    :code: ''
-    :column: true
-    :type: references
-    :model: occurrences
-    :choices: 
-    :as_sort: false
-    :original_name: applicationerror
-    :true_label: ''
-    :attr_accessor: false
-    :false_label: ''
-    :default_value: ''
-    :callback: ''
-    :change_on_method: false
-    :default_method: ''
-    :inherited_method: false
-    :inherited_model: false
-    :imported_code: false
-    :return_type: ''
-    :display_format_group: 
-    :display_format_value: 
-    :display_format: 
-    :include_in_export: false
-    :label: Application Error
-    :relation_type: belongs_to
-    :api_input: false
-    :api_output: false
-    :sort_order: 27002
-    :technical_description: ''
-    :method_validations: []
-    :method_params: []
-    :enum: 
-    :state_machine: 
-    :image_uploader: 
   - :name: sort_newest
     :description: Returns all application errors ordered by the most recent occurrence
       date
@@ -8085,7 +7808,7 @@
     :image_uploader: 
   :relationships:
   - :parent_model: occurrences
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: belongs_to
     :optional: true
     :name: ''
@@ -8099,68 +7822,6 @@
     :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
-  - :row: 1
-    :sort: 0
-    :method_record: project_error_id
-    :width: '6'
-    :label: Application Error
-    :hint: ''
-    :return_type: ''
-    :placeholder: ''
-    :input_type: ''
-    :input_size: 
-    :tab_index: 
-    :method_record_model: applicationerror
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
-  - :row: 1
-    :sort: 1
-    :method_record: application_error
-    :width: '6'
-    :label: 
-    :hint: 
-    :return_type: 
-    :placeholder: 
-    :input_type: ''
-    :input_size: 
-    :tab_index: 
-    :method_record_model: applicationerror
-    :collection: 
-    :method_record_type: references
-    :scope_option: 
-    :sort_option: 
-    :link: 
-    :extra_classes: 
-    :data_attributes: 
-    :fieldset_title: 
-    :enum_type: 
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :custom_code: 
-    :display_format_group: 
-    :display_format_value: 
-    :nested_model_id: 
-    :nested_model: ''
-    :allow_create: 
-    :context_reference: 
   - :row: 1
     :sort: 2
     :method_record: environment
@@ -8223,35 +7884,38 @@
     :nested_model: ''
     :allow_create: 
     :context_reference: 
-  :table_columns:
-  - :link: 
-    :method_record: project_error_id
-    :type: references
-    :width: 
-    :sortable: false
-    :label: Application Error
-    :image_size: 
-    :totals_by: 
-    :sort: 0
-    :inline_editing_type: 
-    :text_colour: 
-    :cell_colour: 
-    :font_size: 
-    :truncate: 
-    :quick_edit_type: modal
-    :full_edit_page: true
-    :editable: false
-    :collection_record: applicationerror
+  - :row: 
+    :sort: 4
+    :method_record: application_error
+    :width: '6'
+    :label: 
+    :hint: 
+    :return_type: 
+    :placeholder: 
+    :input_type: 
+    :input_size: 
+    :tab_index: 
+    :method_record_model: application_error
+    :collection: 
     :method_record_type: references
     :scope_option: 
     :sort_option: 
+    :link: 
+    :extra_classes: 
+    :data_attributes: 
+    :fieldset_title: 
+    :enum_type: 
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :custom_code: 
     :display_format_group: 
     :display_format_value: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-    :display_priority: 
-    :custom_row_class: 
+    :nested_model_id: 
+    :nested_model: ''
+    :allow_create: 
+    :context_reference: 
+  :table_columns:
   - :link: 
     :method_record: application_error
     :type: references
@@ -8269,7 +7933,7 @@
     :quick_edit_type: modal
     :full_edit_page: true
     :editable: false
-    :collection_record: applicationerror
+    :collection_record: application_error
     :method_record_type: references
     :scope_option: 
     :sort_option: 
@@ -8352,32 +8016,6 @@
     :display_format: ''
     :custom_code: 
   - :link: 
-    :method_record: application_error
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: 
-    :row: 
-    :sort: 1
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: 
-    :custom_code: 
-  - :link: 
-    :method_record: project_error_id
-    :type: references
-    :width: '6'
-    :fieldset_title: 
-    :label: Application Error
-    :row: 
-    :sort: 2
-    :image_size: 
-    :tab_title: 
-    :display_identifier: 
-    :display_format: ''
-    :custom_code: 
-  - :link: 
     :method_record: environment
     :type: string
     :width: '6'
@@ -8389,6 +8027,19 @@
     :tab_title: 
     :display_identifier: 
     :display_format: ''
+    :custom_code: 
+  - :link: 
+    :method_record: application_error
+    :type: references
+    :width: '6'
+    :fieldset_title: 
+    :label: 
+    :row: 
+    :sort: 4
+    :image_size: 
+    :tab_title: 
+    :display_identifier: 
+    :display_format: 
     :custom_code: 
   :nested_models: []
   :sortable: false
@@ -8528,14 +8179,14 @@
     :state_machine: 
     :image_uploader: 
   - :name: application_errors
-    :description: ApplicationError Object Collections
+    :description: Application Error Object Collections
     :code: 
     :column: false
     :type: objects_collection
     :model: project
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -9657,31 +9308,31 @@
     :image_uploader: 
   :relationships:
   - :parent_model: project
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: has_many
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: restrict_with_error
     :through_relation: 
     :through_relation_type: 
-    :additional_params: 
+    :additional_params: ''
     :polymorphic_name: ''
     :polymorphic_models: ''
-    :imported_code: 
-    :scope_code: 
+    :imported_code: false
+    :scope_code: ''
   - :parent_model: project
     :child_model: notification
     :relation: has_many
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: restrict_with_error
     :through_relation: 
     :through_relation_type: 
-    :additional_params: 
+    :additional_params: ''
     :polymorphic_name: ''
     :polymorphic_models: ''
-    :imported_code: 
-    :scope_code: 
+    :imported_code: false
+    :scope_code: ''
   - :parent_model: project
     :child_model: worker
     :relation: has_many
@@ -11475,14 +11126,14 @@
   :timestamps: true
   :method_records:
   - :name: application_errors
-    :description: ApplicationError Object Collections
+    :description: Application Error Object Collections
     :code: 
     :column: false
     :type: objects_collection
     :model: user
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -11502,7 +11153,7 @@
     :relation_type: has_many
     :api_input: false
     :api_output: false
-    :sort_order: 26987
+    :sort_order: 27042
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -12085,7 +11736,7 @@
     :image_uploader: 
   :relationships:
   - :parent_model: user
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: has_many
     :optional: true
     :name: ''
@@ -12100,16 +11751,16 @@
   - :parent_model: user
     :child_model: error_review
     :relation: has_many
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: restrict_with_error
     :through_relation: 
     :through_relation_type: 
-    :additional_params: 
+    :additional_params: ''
     :polymorphic_name: ''
     :polymorphic_models: ''
-    :imported_code: 
-    :scope_code: 
+    :imported_code: false
+    :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
   - :row: 
@@ -15483,15 +15134,15 @@
   :api_serializers: []
   :additional_custom_code: ''
 :controller_records:
-- :title: applicationerror
-  :admin: 
+- :title: application_error
+  :admin: false
   :description: Controller for {Applicationerror}
   :quick_edit: true
   :project_id: 72
   :action_records: []
   :controller_filters: []
-  :stylesheet_rules: 
-  :additional_custom_code: 
+  :stylesheet_rules: ''
+  :additional_custom_code: ''
 - :title: communication_record
   :admin: 
   :description: Controller for {CommunicationRecord}
@@ -15673,7 +15324,7 @@
   :change_type: added_method
   :past_value: 
   :new_value: 
-- :model: applicationerror
+- :model: application_error
   :method_record: 
   :method_type: 
   :change_type: added_model
@@ -15691,16 +15342,16 @@
 :menus:
 - :id: 4482
   :name: Application Error
-  :path: applicationerrors
+  :path: application-errors
   :custom_path: 
   :description: Menu for ApplicationError
   :position: 
   :icon: bug
   :parent: 
   :children?: false
-  :model: Applicationerror
+  :model: ApplicationError
   :params: 
-  :menu_controller: applicationerrors
+  :menu_controller: application_errors
   :menu_action: 
 - :id: 4483
   :name: Error Category
@@ -15804,14 +15455,14 @@
   :timestamps: true
   :method_records:
   - :name: application_errors
-    :description: ApplicationError Object Collections
+    :description: Application Error Object Collections
     :code: 
     :column: false
     :type: objects_collection
     :model: user
     :choices: 
     :as_sort: false
-    :original_name: applicationerror
+    :original_name: application_error
     :true_label: 
     :attr_accessor: false
     :false_label: 
@@ -15831,7 +15482,7 @@
     :relation_type: has_many
     :api_input: false
     :api_output: false
-    :sort_order: 26987
+    :sort_order: 27042
     :technical_description: 
     :method_validations: []
     :method_params: []
@@ -16414,7 +16065,7 @@
     :image_uploader: 
   :relationships:
   - :parent_model: user
-    :child_model: applicationerror
+    :child_model: application_error
     :relation: has_many
     :optional: true
     :name: ''
@@ -16429,16 +16080,16 @@
   - :parent_model: user
     :child_model: error_review
     :relation: has_many
-    :optional: false
+    :optional: true
     :name: ''
     :dependant: restrict_with_error
     :through_relation: 
     :through_relation_type: 
-    :additional_params: 
+    :additional_params: ''
     :polymorphic_name: ''
     :polymorphic_models: ''
-    :imported_code: 
-    :scope_code: 
+    :imported_code: false
+    :scope_code: ''
   :quick_edit_inputs: []
   :form_inputs:
   - :row: 
