@@ -1,0 +1,42 @@
+<p>Hello,</p>
+
+<p>The issue below has been resolved:</p>
+
+<table cellpadding="6" cellspacing="0" 
+       style="border-collapse: collapse; width: 100%; max-width: 600px; 
+              font-family: Arial, sans-serif; font-size: 14px; 
+              border: 1px solid #e5e5e5;">
+  
+  <tr style="background: #f7f7f7;">
+    <td style="width: 180px; font-weight: bold; border-bottom: 1px solid #e5e5e5;">Error Message</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.message %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Category</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.error_category&.name || "Uncategorized" %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Group Key</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.grouped_error %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Occurrences</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.occurrences_count %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">First Seen</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.first_occurrence_at %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa;">Last Seen</td>
+    <td><%= @error.last_occurrence_at %></td>
+  </tr>
+
+</table>
+
+<p style="margin-top: 20px;">Kind regards,<br>MindVision Team</p>

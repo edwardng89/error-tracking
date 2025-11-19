@@ -1,0 +1,47 @@
+<p>Hi,</p>
+
+<p>Watchdog has detected a new error in your project 
+<strong><%= @project.name %></strong>.</p>
+
+<table cellpadding="6" cellspacing="0" 
+       style="border-collapse: collapse; width: 100%; max-width: 600px; 
+              font-family: Arial, sans-serif; font-size: 14px; 
+              border: 1px solid #e5e5e5; margin-top: 10px;">
+
+  <tr style="background: #f7f7f7;">
+    <td style="width: 180px; font-weight: bold; border-bottom: 1px solid #e5e5e5;">Type</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.error_category&.name || "N/A" %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Message</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.message %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Grouped Error</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.grouped_error %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">First Occurrence</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.first_occurrence_at %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa; border-bottom: 1px solid #e5e5e5;">Last Occurrence</td>
+    <td style="border-bottom: 1px solid #e5e5e5;"><%= @error.last_occurrence_at %></td>
+  </tr>
+
+  <tr>
+    <td style="font-weight: bold; background: #fafafa;">Total Occurrences</td>
+    <td><%= @error.occurrences_count %></td>
+  </tr>
+
+</table>
+
+<p style="margin-top: 20px;">
+Watchdog will notify you again if new patterns or repeated errors are detected.
+</p>
+
+<p>Regards,<br>MindVision Team</p>

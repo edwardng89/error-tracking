@@ -24,6 +24,7 @@ module Watchdog
     ##
     # Make sure classy_enum enums get loaded
     config.autoload_paths += %W[#{config.root}/app/enums]
+    config.active_job.queue_adapter = :sidekiq
 
     ##
     # Set timezone for project

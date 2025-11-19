@@ -1,0 +1,43 @@
+<div class="ibox mb20" style="background:#f5f9ff; border:1px solid #d6e4ff;">
+  <div class="ibox-title" style="border-bottom:1px solid #d6e4ff;">
+    <h5><i class="fa fa-bar-chart"></i> Error Summary</h5>
+  </div>
+
+  <div class="ibox-content" style="padding:15px 25px;">
+    <div class="row">
+      <div class="col-sm-3">
+        <div class="error-stat">
+          <div class="stat-label">Total Errors</div>
+          <div class="stat-value"><%= @stats[:total_errors] %></div>
+        </div>
+      </div>
+
+      <div class="col-sm-3">
+        <div class="error-stat">
+          <div class="stat-label">Total Occurrences</div>
+          <div class="stat-value"><%= @stats[:total_occurrences] %></div>
+        </div>
+      </div>
+
+      <div class="col-sm-3">
+        <div class="error-stat">
+          <div class="stat-label">Active Last 24h</div>
+          <div class="stat-value">
+            <%= @stats[:active_last_24h_errors] %> errors /
+            <%= @stats[:active_last_24h_occ] %> occ
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-3">
+        <div class="error-stat">
+          <div class="stat-label">Active Last 7 Days</div>
+          <div class="stat-value">
+            <%= @stats[:active_last_7d_errors] %> errors /
+            <%= @stats[:active_last_7d_occ] %> occ
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

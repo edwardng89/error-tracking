@@ -14,6 +14,7 @@ class Tempest::ApplicationController < ActionController::Base
   before_action :ensure_password_change
 
   before_action :log_requests
+  rescue_from StandardError, with: :log_and_render_error
 
   ##
   # Setup attributes for checking within each action
@@ -77,13 +78,12 @@ class Tempest::ApplicationController < ActionController::Base
     payload[:user_ip] = request.remote_ip if request.remote_ip.present?
     payload[:request_ip] = request.ip if request.ip.present?
   end
-
   ##
   # create_settings when none exist
   def create_settings
-    return unless can?(:manage, Setting)
+    return unless can?(:manage, Tempest::Setting)
+    Tempest::Setting.create if Tempest::Setting.all.first.nil?
 
-    Setting.create if Setting.all.first.nil?
   end
 
   before_action :set_help_token
@@ -237,6 +237,22 @@ class Tempest::ApplicationController < ActionController::Base
     end
   end
 
+  def log_and_render_error(exception)
+    # Attach context
+    Thread.current[:current_user_id] = current_user&.id
+    Thread.current[:current_project_id] = @project&.id if defined?(@project)
+
+    # Send to Airbrake (our local interceptor will handle storage)
+    Airbrake.notify(exception)
+
+    # Render friendly message or just re-raise (your choice)
+    if Rails.env.production?
+      render file: Rails.root.join('public', '500.html'), status: 500, layout: false
+    else
+      raise exception
+    end
+  end
+
   # There is always a Home crumb
   # FIXME: Need control over this in Tempest as it may be referred to as Home or Dashboard or something else
   # FIXME: If we aren't going to use this anymore (not convinced we should unless we are confident all users
@@ -324,7 +340,6 @@ class Tempest::ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[first_name last_name email password
                                                          password_confirmation role])
   end
-
   ##
   # Take the permitted params for the action and combine with attributes defined in the controller to
   # eliminate those the current user doesn't have access to

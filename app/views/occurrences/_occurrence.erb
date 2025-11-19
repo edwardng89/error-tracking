@@ -1,0 +1,35 @@
+<tr id="occurrence_<%= occurrence.id %>">
+
+  <!-- Application Error -->
+  <td class="text-left">
+    <% if occurrence.application_error.present? %>
+      <%= strip_tags(occurrence.application_error.message).squish %>
+    <% else %>
+      <span class="text-muted">No error</span>
+    <% end %>
+  </td>
+
+  <!-- Environment -->
+  <td class="text-left">
+    <%= occurrence.environment.presence || content_tag(:span, "N/A", class: "text-muted") %>
+  </td>
+
+  <!-- Occurred At -->
+  <td class="text-right">
+    <% if occurrence.occurred_at.present? %>
+      <%= l occurrence.occurred_at, format: :long %>
+    <% else %>
+      <span class="text-muted">N/A</span>
+    <% end %>
+  </td>
+
+  <!-- Edit Button -->
+  <td class="minimal">
+    <%= link_to "Edit",
+                edit_occurrence_path(occurrence),
+                remote: true,
+                class: "btn btn-primary btn-sm modal-btn",
+                data: { "form-url": edit_occurrence_path(occurrence) } %>
+  </td>
+
+</tr>

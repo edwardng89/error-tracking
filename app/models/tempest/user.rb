@@ -45,6 +45,10 @@ OR users.password ILIKE :query", query: "%#{query}%")
   def to_liquid
     UserMergeField.new(self)
   end
+
+  def name
+    [first_name, last_name].reject(&:blank?).join(" ").presence || email
+  end
   # -- Instance methods end --
 
   # -- Class methods start --

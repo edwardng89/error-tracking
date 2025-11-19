@@ -1,6 +1,6 @@
 ##
 # How many times errors happened
-class Tempest::Occurrences < ApplicationRecord
+class Tempest::Occurrence < ApplicationRecord
   # -- Additional custom code start --
   # -- Additional custom code end --
   acts_as_paranoid

@@ -1,40 +1,53 @@
 <!-- screen reference start -->
-<%= simple_form_for [@occurrences], validate: true, html: { class: 'form-horizontal'  } do |f| %>
+<%= simple_form_for @occurrence, validate: true, html: { class: 'form-horizontal' } do |f| %>
   <div class="ibox float-e-margins mvi-form-content">
     <div class="ibox-header">
       <div class="mvi-ibox-title">
         <%= render 'shared/title' %>
       </div>
+
       <div class="mvi-ibox-buttons">
+        <!-- Back -->
         <%= link_to occurrences_path, class: 'btn btn-back' do %>
           Back
         <% end %>
+
+        <!-- Save -->
         <%= button_tag(type: 'submit', class: 'btn btn-save') do %>
           Save
         <% end %>
-        <% unless @occurrences.new_record? %>
-          <% if can?(:destroy, @occurrences) %>
-            <%= link_to polymorphic_path([@occurrences]), method: 'delete',
+
+        <!-- Delete -->
+        <% unless @occurrence.new_record? %>
+          <% if can?(:destroy, @occurrence) %>
+            <%= link_to polymorphic_path(@occurrence),
+                        method: :delete,
                         class: 'btn btn-delete btn-with-confirm',
                         data: { confirm: 'Are you sure you want to remove this record?' } do %>
               Delete
             <% end %>
           <% end %>
         <% end %>
+
+        <%# Show View button (disabled for now) %>
         <%#= link_to 'Show View', '#',
                     class: 'btn btn-view single-show-edit',
-                    data: {'form-url': polymorphic_path([@occurrences])} %>
+                    data: { 'form-url': polymorphic_path(@occurrence) } %>
       </div>
     </div>
+
     <div class='ibox-content' data-hook="page-content-container">
+      <!-- Fields -->
       <%= render partial: 'fields', locals: { f: f } %>
+
+      <!-- Hidden fields -->
       <%= f.hidden_field :alt_list, value: @alt_list %>
       <%= f.hidden_field :alternate_form, value: @alternate_form %>
     </div>
   </div>
 <% end %>
-<!-- action buttons start -->
-<!-- child lists start -->
-<% if @occurrences.persisted? %>
+
+<!-- Child lists -->
+<% if @occurrence.persisted? %>
   <%= render partial: 'nested_list' %>
 <% end %>

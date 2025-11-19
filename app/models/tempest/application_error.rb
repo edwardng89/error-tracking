@@ -75,7 +75,7 @@ OR application_errors.omega_task_id ILIKE :query", query: "%#{query}%")
   }
 
   ##
-  # +SortOption+ Orders application errors by the number of recorded occurrences (highest first)
+  # SortOption+ Orders application errors by the number of recorded occurrences (highest first)
   # @!scope class
   # @return (Sort Option)
   sort_option :sort_most_occurrences, lambda {
@@ -83,7 +83,7 @@ OR application_errors.omega_task_id ILIKE :query", query: "%#{query}%")
   }
 
   ##
-  # +SortOption+ Returns all application errors ordered by the most recent occurrence date
+  # SortOption+ Returns all application errors ordered by the most recent occurrence date
   # @!scope class
   # @return (Sort Option)
   sort_option :sort_newest, lambda {
@@ -98,6 +98,24 @@ OR application_errors.omega_task_id ILIKE :query", query: "%#{query}%")
     scope :sort_oldest, -> { order(last_occurred_at: :asc) }
   }
   # -- Sort methods end --
+  def to_s
+    raw = message.to_s
+
+    # 1) Remove HTML tags like <p>...</p>
+    text = ActionController::Base.helpers.strip_tags(raw)
+
+    # 2) Turn &#39; &amp; etc. into real characters
+    text = CGI.unescapeHTML(text)
+
+    # 3) Tidy spaces (and optionally truncate if you want)
+    text.squish
+    # or: text.squish.truncate(120)
+  end
+
+  def solved?
+    # Change this logic to anything you want
+    deleted_at.present?
+  end
 
   # -- Instance methods start --
   # -- Instance methods end --

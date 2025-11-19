@@ -132,7 +132,14 @@ gem 'client_side_validations'
 gem 'figaro', git: 'https://github.com/ffdd/figaro.git', branch: 'main'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.0.1'
+ruby '3.2.2'
+
+gem 'observer'
+gem 'benchmark'
+gem 'mutex_m'
+
+gem 'airbrake'
+gem 'dotenv-rails', groups: [:development, :test]
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails', branch: 'main'
 gem 'rails', '~> 6.1.4', '>= 6.1.4.6'

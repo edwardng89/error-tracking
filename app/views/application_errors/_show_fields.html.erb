@@ -103,7 +103,7 @@
         <div class='input'>
           <%= label_tag 'Message', 'message:' %>
           <div class="form-control read-only text-left">
-            <%= application_error.message %></div>
+             <%= truncate(application_error.message, length: 150) %></div>
         </div>
       </div>
     </div>

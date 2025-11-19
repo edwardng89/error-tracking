@@ -2,7 +2,7 @@
   <!-- table columns here  -->
   <% if can_access_attribute?(:user) %>
     <td class="text-left  ">
-      <%= application_error.user&.decorate&.to_s %>
+       <%= application_error.user&.name %>
     </td>
   <% end %>
   <% if can_access_attribute?(:omega_task_id) %>
@@ -57,6 +57,22 @@
       <%= application_error.notified_at %>
     </td>
   <% end %>
+  <% if can?(:update, application_error) %>
+    <td class="text-center">
+
+      <% if application_error.object.solved? %>
+        <span class="badge badge-success">Solved</span>
+
+      <% else %>
+        <%= link_to '<i class="fa fa-check"></i>'.html_safe,
+              mark_as_solved_application_error_path(application_error.object),
+              method: :patch,
+              data: { confirm: "Mark this error as solved?" },
+              class: "btn btn-xs btn-primary",
+              title: "Mark as solved" %>
+      <% end %>
+    </td>
+<% end %>
   <!-- action buttons start -->
   <!-- action buttons end -->
   <% if can?(:update,  (application_error.respond_to?(:object) ? application_error.object : application_error) ) %>

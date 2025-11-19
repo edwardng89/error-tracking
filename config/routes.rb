@@ -20,10 +20,17 @@ Rails.application.routes.draw do
   get '/action_modal', to: 'application#action_modal', as: :action_modal
 
   patch '/destroy_uploads', to: 'application#destroy_uploads', as: :destroy_uploads
+  post '/application_errors', to: 'application_errors#create'
+  # handle Airbrake-style requests
+  post '/api/v3/projects/:project_id/notices', to: 'tempest/application_errors#receive_airbrake'
 
   get 'dashboard/index'
   devise_for :users, skip: :registrations, controllers: { sessions: 'sessions' }
-  resources :application_errors, shallow: true
+  resources :application_errors, shallow: true do 
+    member do
+      patch :mark_as_solved
+    end
+  end
   resources :communication_records, shallow: true
   resources :email_templates, shallow: true
   resources :error_categories, shallow: true

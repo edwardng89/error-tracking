@@ -36,7 +36,7 @@
               <% end %>
             </li>
           <% end %>
-          <% if can?(:read, Occurrences)  %>
+          <% if can?(:read, Occurrence)  %>
             <li class="menu-option <%= is_active_controller('occurrences') %>">
               <%= link_to occurrences_path do %>
                 <i class="fa fa-fw fa-angle-double-right"></i>

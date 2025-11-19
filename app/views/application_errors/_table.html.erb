@@ -39,6 +39,7 @@
       </div>
     </div>
     <div class="ibox-body">
+      <%= render partial: "summary_block" %>
       <div class="ibox-filters">
         <div class="filters-inner mb20">
           <div class="row">
@@ -79,16 +80,19 @@
                   <th class="text-left  ">message</th>
                 <% end %>
                 <% if can_access_attribute?(:occurrences_count) %>              
-                  <th class="text-right  ">Occurrences Count</th>
+                  <th class="text-left  ">Occurrences Count</th>
                 <% end %>
                 <% if can_access_attribute?(:first_occurrence_at) %>              
-                  <th class="text-right  ">First Occurrence</th>
+                  <th class="text-left  ">First Occurrence</th>
                 <% end %>
                 <% if can_access_attribute?(:last_occurrence_at) %>              
                   <th class="text-right  ">Last Occurence</th>
                 <% end %>
                 <% if can_access_attribute?(:notified_at) %>              
                   <th class="text-right  ">Notified At</th>
+                <% end %>
+                <% if can?(:solve, ApplicationError) %>
+                  <th class="text-center">Solved</th>
                 <% end %>
                 <% if can?(:read, ApplicationError) %>
                   <th class="minimal"></th>
